@@ -1,7 +1,7 @@
 # Avaliação das fontes de dados (Etapa 02 / DATA-001…006)
 
 - **Data da investigação:** 2026-12-06
-- **Status:** parcial. A API-Football ainda não foi testada, porque a chave não está no `.env`.
+- **Status:** concluída, aguardando a decisão de escopo do Gate 02 (ver seção 6).
 - **Evidências reproduzíveis:** `scripts/probe_sources.py` e `docs/data_sources/evidence/*.json`.
   Os arquivos de evidência guardam apenas metadados (contagens e nomes de campos), sem dados brutos.
 
@@ -10,7 +10,9 @@
 1. **football-data.org** cobre 100% das partidas da Série A de 2023 a 2026 (4 × 380 jogos, todos `FINISHED`; a temporada 2026 terminou em 02/12).
    No plano gratuito, entrega apenas o **nível da partida**: placar final e do 1º tempo, rodada, data, árbitro (parcial) e estádio.
    **Não** entrega gols por jogador, escalações nem estatísticas.
-2. As estatísticas por partida e por jogador (finalizações, posse, escalações, minutos) dependem da **API-Football**, que ainda está pendente de teste.
+2. **A API-Football gratuita só libera as temporadas de 2022 a 2024.** Em 2023 e 2024 a cobertura é completa: eventos, escalações e estatísticas de partida e de jogador.
+   **Em 2025 e 2026 o acesso é bloqueado** com a mensagem `Free plans do not have access to this season`.
+   Portanto, as estatísticas detalhadas de 2026 não estão disponíveis em nenhuma fonte gratuita com termos claros.
 3. Os dois datasets do GitHub (**brasileirao-dataset** e **quintalinha-dados**) **não têm licença** e obtêm 2024–2026 de endpoints não oficiais do Sofascore e da ESPN.
    **Não são recomendados** para ingestão.
 4. **openfootball** (CC0, domínio público) serve para validar placares de forma cruzada. Seu 2026 está incompleto: 277 de 380 jogos.
@@ -22,22 +24,22 @@
 |---|---|---|---|---|---|---|
 | Tipo | API REST oficial | API REST oficial | Repositório GitHub | Repositório GitHub | Repositório GitHub | Site institucional |
 | Autenticação | Token gratuito | Chave gratuita | Não | Não | Não | Não |
-| Testado | ✅ | ⏳ chave ausente | ✅ (metadados) | ✅ (estrutura) | ✅ | Termos lidos |
-| Série A 2023 | 380/380 | ⏳ | Sim | Desde 2012 (histórico) | Só `.txt` (repo `brazil`) | — |
-| Série A 2024 | 380/380 | ⏳ | Sim | Sim | Só `.txt` | — |
-| Série A 2025 | 380/380 | ⏳ | Sim | Sim | 380/380 | — |
-| Série A 2026 | **380/380** (encerrada) | ⏳ | Sim | 380/380 | **277/380** | — |
-| Placar final / 1º tempo | ✅ / ✅ | ⏳ | ✅ / — | ✅ / ✅ | ✅ / ✅ | ✅ |
-| Árbitro | Parcial (2023 e 2026) | ⏳ | — | ✅ | — | ✅ (súmulas) |
-| Estádio | ✅ (detalhe da partida) | ⏳ | ✅ | ✅ | — | ✅ |
-| Gols por jogador / minuto | ❌ (só artilharia agregada) | ⏳ | ✅ | ✅ | — | ✅ (súmulas) |
-| Assistências | Agregadas (`/scorers`) | ⏳ | — | — | — | — |
-| Cartões | ❌ | ⏳ | ✅ | ✅ | — | ✅ |
-| Escalações / formação | ❌ | ⏳ | ✅ (2024+) | ✅ | — | ✅ |
-| Finalizações / posse | ❌ | ⏳ | ✅ | ✅ | — | — |
-| xG | ❌ | ⏳ (a verificar) | ❌ | ❌ | ❌ | ❌ |
-| Técnicos | ❌ | ⏳ | ✅ | — | — | — |
-| Limite de uso | 10 req/min (observado no cabeçalho) | 100 req/dia (documentado pela fonte) | — | — | — | — |
+| Testado | ✅ | ✅ | ✅ (metadados) | ✅ (estrutura) | ✅ | Termos lidos |
+| Série A 2023 | 380/380 | 380/380 | Sim | Desde 2012 (histórico) | Só `.txt` (repo `brazil`) | — |
+| Série A 2024 | 380/380 | 380/380 | Sim | Sim | Só `.txt` | — |
+| Série A 2025 | 380/380 | ❌ bloqueada no plano gratuito | Sim | Sim | 380/380 | — |
+| Série A 2026 | **380/380** (encerrada) | ❌ bloqueada no plano gratuito | Sim | 380/380 | **277/380** | — |
+| Placar final / 1º tempo | ✅ / ✅ | ✅ / ✅ (2023–2024) | ✅ / — | ✅ / ✅ | ✅ / ✅ | ✅ |
+| Árbitro | Parcial (2023 e 2026) | ✅ (2023–2024) | — | ✅ | — | ✅ (súmulas) |
+| Estádio | ✅ (detalhe da partida) | ✅ (2023–2024) | ✅ | ✅ | — | ✅ |
+| Gols por jogador / minuto | ❌ (só artilharia agregada) | ✅ eventos (2023–2024) | ✅ | ✅ | — | ✅ (súmulas) |
+| Assistências | Agregadas (`/scorers`) | ✅ (2023–2024) | — | — | — | — |
+| Cartões | ❌ | ✅ (2023–2024) | ✅ | ✅ | — | ✅ |
+| Escalações / formação | ❌ | ✅ (2023–2024) | ✅ (2024+) | ✅ | — | ✅ |
+| Finalizações / posse | ❌ | ✅ (2023–2024) | ✅ | ✅ | — | — |
+| xG | ❌ | Não verificado (consumiria cota) | ❌ | ❌ | ❌ | ❌ |
+| Técnicos | ❌ | ✅ (endpoint `coachs`) | ✅ | — | — | — |
+| Limite de uso | 10 req/min (observado no cabeçalho) | 100 req/dia e 10 req/min (observado no cabeçalho) | — | — | — | — |
 | Origem dos dados | Própria | Própria | Adão Duque (2003–2023) + **API não oficial do Sofascore** (2024+) | openfootball + **ESPN** + football-data.co.uk | Comunidade | Oficial |
 | Licença | Termos não localizados (`/terms` → 404) | Termos inacessíveis (403) | **Nenhuma** | **Nenhuma** | **CC0-1.0** | **Reprodução proibida** |
 | Redistribuição no GitHub | ❓ Não confirmada | ❓ Não confirmada | ❌ | ❌ | ✅ | ❌ |
@@ -54,6 +56,13 @@ Legenda: ✅ disponível · ❌ indisponível · ⏳ pendente de teste · ❓ n�
 - `GET /v4/matches/{id}` adiciona `venue`, mas não traz `goals`, `lineup` nem `statistics` no plano gratuito.
 - `GET /v4/competitions/BSA/scorers?season=2025` → 200, com `goals, assists, penalties, playedMatches` por jogador (agregado da temporada).
 - **Limite de requisições observado:** cabeçalho `x-requests-available-minute`. Exceder o limite devolveu `429 "You reached your request limit"`. O script passou a espaçar as chamadas em 6,5 s.
+
+### API-Football (`evidence/api-football.json`)
+- `GET /status` → plano `Free`, limite de 100 requisições por dia.
+- `GET /leagues?id=71` (Serie A) → cobertura declarada para 2023–2026: `events, lineups, statistics_fixtures, statistics_players, players, top_scorers, top_assists, top_cards, standings`.
+- `GET /fixtures?league=71&season=2023` e `season=2024` → 380 jogos `FT` em cada uma, 38 do Cruzeiro.
+- `season=2025` e `season=2026` → `errors.plan: "Free plans do not have access to this season, try from 2022 to 2024."`
+- Cabeçalhos observados: `x-ratelimit-limit: 10` (por minuto) e `x-ratelimit-requests-limit: 100` (por dia). A sonda consumiu 5 requisições.
 
 ### brasileirao-dataset (leeofernandes1980)
 - 195 arquivos: CSVs históricos, data lake bronze/silver/gold e dashboard em Next.js. Último *push* em 06/12/2026.
@@ -77,24 +86,40 @@ Legenda: ✅ disponível · ❌ indisponível · ⏳ pendente de teste · ❓ n�
 ## 4. Limitações e riscos
 - **Termos do football-data.org e da API-Football não confirmados.** Até a confirmação, os dados obtidos dessas APIs ficam apenas localmente (`data/` está no `.gitignore`).
   O repositório publica código e o pipeline que reproduz a coleta.
-- Sem a API-Football, ficam **indisponíveis**:
-  - estatísticas por partida (finalizações, posse);
-  - eventos (gols por minuto, cartões);
-  - escalações;
+- **2026 só no nível de partida** em fontes gratuitas e com termos claros. Ficam **indisponíveis para 2026**:
+  - finalizações e posse;
+  - gols por minuto, cartões e escalações;
   - minutos jogados e métricas por 90 minutos.
-- **xG**: nenhuma fonte com licença clara o oferece até agora. Ele será marcado como indisponível, salvo se a API-Football o incluir.
+  Esses indicadores existem para 2023 e 2024 (API-Football gratuita).
+- **xG**: nenhuma fonte gratuita confirmada. Será marcado como indisponível.
 - Os nomes de clubes variam entre fontes (ex.: "Cruzeiro EC" × "Cruzeiro"). A Silver precisará de uma tabela de mapeamento testada.
 
-## 5. Recomendação técnica (preliminar, para o Gate 02)
-| Papel | Fonte | Justificativa |
-|---|---|---|
-| **Espinha dorsal (partidas, 2023–2026)** | football-data.org | API documentada, cobertura completa e verificada, identificadores estáveis |
-| **Enriquecimento (estatísticas, eventos, jogadores)** | API-Football | Única API oficial candidata para esse nível de detalhe. **Depende do teste** de temporadas acessíveis no plano gratuito |
-| **Validação cruzada de placares** | openfootball (CC0) | Domínio público, pode ser versionada como fixture de teste |
-| **Conferência manual pontual** | CBF | Fonte oficial. Não será armazenada nem publicada |
-| **Descartadas** | brasileirao-dataset, quintalinha-dados | Sem licença e derivadas de endpoints não oficiais (Sofascore/ESPN) |
+## 5. O que 2026 permite analisar com o nível de partida
+Placar final, placar do 1º tempo, rodada, data, mandante e visitante sustentam:
+- desempenho geral, pontos, aproveitamento, saldo de gols e jogos sem sofrer gols;
+- classificação reconstruída rodada a rodada, com critérios de desempate;
+- forma recente, sequências de resultados, melhores e piores períodos, 1º × 2º turno;
+- mando de campo comparado à média da liga;
+- viradas a partir do placar do intervalo (não "após sofrer o primeiro gol", que exige eventos);
+- desempenho por faixa de adversário (posição na tabela) e por dias de descanso (datas dos jogos);
+- comparação com 2023, 2024 e 2025;
+- artilharia e assistências agregadas da temporada (`/scorers` do football-data.org).
 
-## 6. Pendências para fechar o Gate 02
-1. Preencher `API_FOOTBALL_KEY` no `.env` e executar `python scripts/probe_sources.py api-football`.
-2. Confirmar os termos de uso do football-data.org e da API-Football no painel de cada conta, para saber se a redistribuição é permitida.
-3. Decidir o escopo de páginas do Power BI conforme o resultado do item 1.
+## 6. Decisão necessária (Gate 02)
+| Opção | O que entrega | Custo | Risco |
+|---|---|---|---|
+| **A. Somente fontes gratuitas** | 2026 no nível de partida + análises da seção 5; estatísticas detalhadas apenas em 2023–2024 | Zero | Páginas "Ofensiva", "Defensiva" e "Jogadores" de 2026 ficam limitadas |
+| **B. Plano pago da API-Football por 1 mês** | Estatísticas, eventos, escalações e jogadores de 2025–2026 | Mensalidade a confirmar no site (exige sua aprovação) | Termos de redistribuição ainda não confirmados |
+| C. Datasets sem licença (Sofascore/ESPN) | Estatísticas de 2026 | Zero | **Não recomendado**: sem licença e coleta não oficial |
+
+## 7. Recomendação técnica
+| Papel | Fonte |
+|---|---|
+| **Espinha dorsal (partidas 2023–2026)** | football-data.org |
+| **Estatísticas detalhadas** | API-Football: 2023–2024 no plano gratuito; 2025–2026 somente com a opção B |
+| **Validação cruzada de placares** | openfootball (CC0), que pode ser versionada como fixture de teste |
+| **Conferência manual pontual** | CBF, sem armazenar nem publicar |
+| **Descartadas** | brasileirao-dataset, quintalinha-dados |
+
+Recomendação: **opção A**. Ela cumpre a regra "sem dados fictícios e sem fontes duvidosas", e a limitação vira conteúdo honesto para o LinkedIn ("o que dá para descobrir só com placares").
+A opção B pode ser adotada depois sem retrabalho, porque o pipeline será por fonte e por temporada.

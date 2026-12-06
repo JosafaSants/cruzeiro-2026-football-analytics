@@ -1,0 +1,155 @@
+{
+  "source": "API-Football (api-sports.io)",
+  "base": "https://v3.football.api-sports.io",
+  "status": {
+    "http": 200,
+    "errors": [],
+    "plan": "Free",
+    "requests": {
+      "current": 0,
+      "limit_day": 100
+    }
+  },
+  "league_71": {
+    "http": 200,
+    "errors": [],
+    "name": "Serie A",
+    "seasons": {
+      "2023": {
+        "current": false,
+        "coverage": {
+          "fixtures": {
+            "events": true,
+            "lineups": true,
+            "statistics_fixtures": true,
+            "statistics_players": true
+          },
+          "standings": true,
+          "players": true,
+          "top_scorers": true,
+          "top_assists": true,
+          "top_cards": true,
+          "injuries": false,
+          "predictions": true,
+          "odds": false
+        }
+      },
+      "2024": {
+        "current": false,
+        "coverage": {
+          "fixtures": {
+            "events": true,
+            "lineups": true,
+            "statistics_fixtures": true,
+            "statistics_players": true
+          },
+          "standings": true,
+          "players": true,
+          "top_scorers": true,
+          "top_assists": true,
+          "top_cards": true,
+          "injuries": true,
+          "predictions": true,
+          "odds": false
+        }
+      },
+      "2025": {
+        "current": false,
+        "coverage": {
+          "fixtures": {
+            "events": true,
+            "lineups": true,
+            "statistics_fixtures": true,
+            "statistics_players": true
+          },
+          "standings": true,
+          "players": true,
+          "top_scorers": true,
+          "top_assists": true,
+          "top_cards": true,
+          "injuries": true,
+          "predictions": true,
+          "odds": false
+        }
+      },
+      "2026": {
+        "current": true,
+        "coverage": {
+          "fixtures": {
+            "events": true,
+            "lineups": true,
+            "statistics_fixtures": true,
+            "statistics_players": true
+          },
+          "standings": true,
+          "players": true,
+          "top_scorers": true,
+          "top_assists": true,
+          "top_cards": true,
+          "injuries": true,
+          "predictions": true,
+          "odds": true
+        }
+      }
+    },
+    "rate_headers": {
+      "x-ratelimit-limit": "10",
+      "x-ratelimit-remaining": "8",
+      "x-ratelimit-requests-limit": "100",
+      "x-ratelimit-requests-remaining": "98"
+    }
+  },
+  "fixtures": {
+    "2023": {
+      "http": 200,
+      "errors": [],
+      "results": 380,
+      "status_counts": {
+        "FT": 380
+      },
+      "cruzeiro_matches": 38,
+      "rate_headers": {
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "7",
+        "x-ratelimit-requests-limit": "100",
+        "x-ratelimit-requests-remaining": "97"
+      }
+    },
+    "2024": {
+      "http": 200,
+      "errors": [],
+      "results": 380,
+      "status_counts": {
+        "FT": 380
+      },
+      "cruzeiro_matches": 38,
+      "rate_headers": {
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "6",
+        "x-ratelimit-requests-limit": "100",
+        "x-ratelimit-requests-remaining": "96"
+      }
+    },
+    "2025": {
+      "http": 200,
+      "errors": {
+        "plan": "Free plans do not have access to this season, try from 2022 to 2024."
+      },
+      "results": 0,
+      "status_counts": {},
+      "cruzeiro_matches": 0,
+      "rate_headers": {}
+    },
+    "2026": {
+      "http": 200,
+      "errors": {
+        "plan": "Free plans do not have access to this season, try from 2022 to 2024."
+      },
+      "results": 0,
+      "status_counts": {},
+      "cruzeiro_matches": 0,
+      "rate_headers": {}
+    }
+  },
+  "probed_at_utc": "2026-12-06T13:02:37.730881+00:00"
+}
