@@ -1,7 +1,7 @@
 # Progresso
 
 ## Situação atual
-- **Etapa:** 03 — Análise exploratória · **Gate 02:** aprovado em 2026-12-06 (opção A, ADR 0003).
+- **Etapa:** 05 — Pipelines (Silver/Gold) · **Gate 03:** aprovado em 2026-12-06 (arquitetura + ADR 0004).
 - **Última atualização:** 2026-12-06.
 
 ## Gates
@@ -9,7 +9,7 @@
 |---|---|---|
 | 01 | Repositório, ambiente e planejamento | Concluído |
 | 02 | Fontes de dados investigadas e validadas | Concluído |
-| 03 | EDA e arquitetura | Pendente |
+| 03 | EDA e arquitetura | Concluído |
 | 04 | Pipelines implementados e testados | Pendente |
 | 05 | Modelagem dimensional e indicadores | Pendente |
 | 06 | Power BI funcional e validado | Pendente |

@@ -1,6 +1,6 @@
 # ADR 0004 — Armazenamento: Parquet + DuckDB, sem Delta Lake
 
-- **Status:** Proposto (Gate 03)
+- **Status:** Aceito (Gate 03)
 - **Data:** 2026-12-06
 
 ## Contexto

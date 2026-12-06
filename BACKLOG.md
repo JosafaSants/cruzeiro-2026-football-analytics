@@ -32,9 +32,9 @@ Status: Pendente · Em andamento · Em validação · Concluído · Bloqueado
 
 | ID | Descrição | Status |
 |---|---|---|
-| DATA-010 | EDA: volumes, chaves, nulos, duplicidades, divergências, cobertura | Em validação (`docs/data_quality/initial_report.md`) |
-| DATA-011 | Relatório de qualidade inicial + dicionário preliminar | Em validação (`docs/data_dictionary/bronze_preliminary.md`) |
-| ENG-001 | ADR de arquitetura Medallion (Parquet + DuckDB; avaliar Delta Lake) | Pendente |
+| DATA-010 | EDA: volumes, chaves, nulos, duplicidades, divergências, cobertura | Concluído (`docs/data_quality/initial_report.md`) |
+| DATA-011 | Relatório de qualidade inicial + dicionário preliminar | Concluído (`docs/data_dictionary/bronze_preliminary.md`) |
+| ENG-001 | ADR de arquitetura Medallion (Parquet + DuckDB; avaliar Delta Lake) | Concluído (ADR 0004, `docs/architecture/overview.md`) |
 | ENG-002 | Cliente HTTP com rate limit, retry/backoff, paginação | Concluído (`ingestion/http.py`, testes) |
 | ENG-003 | Ingestão Bronze com linhagem e registro de execução | Em andamento (API-Football: 22/76 jogos do Cruzeiro, lotes de 20) |
 | ENG-004 | Transformações Silver (tipagem, dedup, normalização de IDs) | Pendente |
