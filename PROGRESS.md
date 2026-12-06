@@ -1,14 +1,14 @@
 # Progresso
 
 ## Situação atual
-- **Etapa:** 02 — Fontes de dados · **Gate 01:** aprovado em 2026-12-06.
+- **Etapa:** 03 — Análise exploratória · **Gate 02:** aprovado em 2026-12-06 (opção A, ADR 0003).
 - **Última atualização:** 2026-12-06.
 
 ## Gates
 | Gate | Descrição | Status |
 |---|---|---|
 | 01 | Repositório, ambiente e planejamento | Concluído |
-| 02 | Fontes de dados investigadas e validadas | Pendente |
+| 02 | Fontes de dados investigadas e validadas | Concluído |
 | 03 | EDA e arquitetura | Pendente |
 | 04 | Pipelines implementados e testados | Pendente |
 | 05 | Modelagem dimensional e indicadores | Pendente |
@@ -44,3 +44,7 @@
 - Repositório público criado: https://github.com/JosafaSants/cruzeiro-2026-football-analytics (tópicos configurados).
 - Power BI Authoring MCP (Microsoft, v1.0.1) configurado; EULA aceita pelo autor; conexão com o Power BI Desktop local validada (`ListLocalInstances` + `Connect`).
 - Skill `i-have-adhd` instalada no ambiente do autor (fora do repositório).
+### 2026-12-06 — Fechamento do Gate 02
+- Fontes testadas: football-data.org (2023–2026, nível de partida), API-Football (gratuita: só 2022–2024), openfootball (CC0), CBF (termos) e datasets do GitHub (sem licença).
+- Decisão: opção A, somente fontes gratuitas (`docs/decisions/0003-fontes-de-dados.md`).
+- Os indicadores de 2026 que dependem de estatísticas, eventos ou escalações ficam classificados como indisponíveis.

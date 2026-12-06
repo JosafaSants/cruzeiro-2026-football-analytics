@@ -24,7 +24,8 @@
 ## Escopo
 - Brasileirão Série A 2026 (Cruzeiro como foco; demais clubes para comparação) + 2023–2025 para histórico.
 - Partidas de 2026 apenas até a última rodada efetivamente disputada na data de atualização.
-- Mineiro, Copa do Brasil e competições internacionais: avaliar após o Gate 02.
+- Mineiro, Copa do Brasil e competições internacionais: fora do escopo atual.
+- **Fontes (ADR 0003):** football-data.org (partidas 2023–2026), API-Football gratuita (estatísticas/eventos/jogadores 2023–2024), openfootball (validação). Em 2026, indicadores de estatísticas, eventos ou escalações = indisponíveis.
 
 ## Arquitetura (alvo, sujeita ao Gate 03)
 Fontes públicas → ingestão Python (httpx + tenacity) → **Bronze** (bruto + linhagem) → **Silver** (Polars/DuckDB, Parquet tipado) → **Gold** (esquema estrela em Parquet + DuckDB) → Power BI (PBIP/TMDL, Import).

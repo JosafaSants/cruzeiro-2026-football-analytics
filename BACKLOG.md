@@ -21,12 +21,12 @@ Status: Pendente · Em andamento · Em validação · Concluído · Bloqueado
 
 | ID | Descrição | Critérios de aceitação | Status |
 |---|---|---|---|
-| DATA-001 | Avaliar football-data.org (cobertura BSA 2023–2026, limites, termos) | Teste real com token gratuito; evidências registradas | Pendente |
-| DATA-002 | Avaliar API-Football (plano free: temporadas acessíveis, estatísticas, eventos, escalações) | Teste real; limites e termos documentados | Pendente |
-| DATA-003 | Avaliar brasileirao-dataset (GitHub) | Cobertura, licença, atualização | Pendente |
-| DATA-004 | Avaliar quintalinha-dados (GitHub) | Cobertura, licença, granularidade | Pendente |
-| DATA-005 | Avaliar CBF (tabela/súmulas como fonte de validação oficial) | Viabilidade e termos de uso | Pendente |
-| DATA-006 | Matriz comparativa e recomendação | `docs/data_sources/source_evaluation.md` | Pendente |
+| DATA-001 | Avaliar football-data.org (cobertura BSA 2023–2026, limites, termos) | Teste real com token gratuito; evidências registradas | Concluído |
+| DATA-002 | Avaliar API-Football (plano free: temporadas acessíveis, estatísticas, eventos, escalações) | Teste real; limites e termos documentados | Concluído |
+| DATA-003 | Avaliar brasileirao-dataset (GitHub) | Cobertura, licença, atualização | Concluído (descartada) |
+| DATA-004 | Avaliar quintalinha-dados (GitHub) | Cobertura, licença, granularidade | Concluído (descartada) |
+| DATA-005 | Avaliar CBF (tabela/súmulas como fonte de validação oficial) | Viabilidade e termos de uso | Concluído (só conferência manual) |
+| DATA-006 | Matriz comparativa e recomendação | `docs/data_sources/source_evaluation.md` | Concluído (ADR 0003) |
 
 ## Etapas futuras (detalhar ao abrir cada gate)
 
