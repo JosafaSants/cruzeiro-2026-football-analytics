@@ -1,0 +1,44 @@
+# --- Segredos / Secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Dados / Data (camadas geradas pelo pipeline; redistribuição depende de licença) ---
+data/bronze/**
+data/silver/**
+data/gold/**
+!data/**/README.md
+*.duckdb
+*.duckdb.wal
+logs/
+
+# --- Power BI (PBIP: versionar definição, não cache/dados locais) ---
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix.bak
+
+# --- SO / IDE ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/

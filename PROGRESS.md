@@ -1,0 +1,41 @@
+# Progresso
+
+## Situação atual
+- **Etapa:** 01 — Setup · **Gate 01:** aguardando aprovação.
+- **Última atualização:** 2026-12-06.
+
+## Gates
+| Gate | Descrição | Status |
+|---|---|---|
+| 01 | Repositório, ambiente e planejamento | Em validação |
+| 02 | Fontes de dados investigadas e validadas | Pendente |
+| 03 | EDA e arquitetura | Pendente |
+| 04 | Pipelines implementados e testados | Pendente |
+| 05 | Modelagem dimensional e indicadores | Pendente |
+| 06 | Power BI funcional e validado | Pendente |
+| 07 | Documentação e portfólio | Pendente |
+| 08 | Publicação | Pendente |
+
+## Diário
+
+### 2026-12-06 — Etapa 01
+**Ambiente encontrado**
+| Item | Situação |
+|---|---|
+| Windows 10 Pro 19045 | OK |
+| Git 2.56.1 | OK — sem `user.name`/`user.email` globais |
+| GitHub CLI | Ausente → instalado 2.106.1 (winget) — **não autenticado** |
+| Python | Atalho quebrado (C:\Python314 inexistente) → instalado 3.12.10 (winget, escopo usuário) |
+| Power BI Desktop | 2.160.1233.0 (Microsoft Store) — suporta PBIP/PBIR/TMDL |
+| VS Code | OK |
+| .NET SDK | Presente |
+
+**Feito:** estrutura do repositório, código base (config, logging JSON, diagnóstico), testes, CI, documentos de governança e planejamento, ambiente virtual, repositório Git com arquivos preparados (staged).
+
+**Validações:** `ruff check` OK · `ruff format` OK · `mypy --strict` OK (5 arquivos) · `pytest` 28/28 · `check-env` 13/13 · detector de segredos validado com token sintético.
+
+**Problemas resolvidos:**
+- Caminho da pasta de trabalho temporária excede 260 caracteres (Windows `LongPathsEnabled=0`): `pip` falhou ao instalar dentro de `.venv` e o Git falhou ao indexar. Solução: venv em `%USERPROFILE%\.venvs\cfa` e `core.longpaths=true` neste repositório. Em uma pasta definitiva de caminho curto, o `.venv` padrão funciona normalmente.
+- Varredura de segredos passou a usar `git grep --cached` (verifica exatamente o conteúdo que seria publicado).
+
+**Impedimentos:** login no GitHub CLI pelo autor (`gh auth login`) para obter o e-mail noreply (1º commit) e verificar/criar o repositório remoto.

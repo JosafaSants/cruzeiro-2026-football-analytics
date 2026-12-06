@@ -1,0 +1,51 @@
+# Backlog
+
+Status: Pendente · Em andamento · Em validação · Concluído · Bloqueado
+
+## Etapa 01 — Setup (Gate 01)
+
+| ID | Descrição | Objetivo | Dependências | Critérios de aceitação | Status | Evidências | Arquivos | Impedimentos |
+|---|---|---|---|---|---|---|---|---|
+| SETUP-001 | Diagnóstico do ambiente | Saber o que está disponível | — | Git, gh, Python, Power BI verificados | Concluído | `python main.py check-env` | `src/cruzeiro_analytics/utils/environment.py` | — |
+| SETUP-002 | Instalar ferramentas ausentes | Ambiente funcional | SETUP-001 | Python 3.12 e gh instalados via winget | Concluído | `gh --version`, `python --version` | — | — |
+| SETUP-003 | Estrutura do repositório | Organização profissional | — | Diretórios com conteúdo real; sem arquivos vazios | Concluído | `tests/test_repository_hygiene.py` | árvore do repo | — |
+| SETUP-004 | Documentos de governança | Repositório profissional | SETUP-003 | README pt/en, LICENSE, CONTRIBUTING, SECURITY, CHANGELOG | Em validação | revisão do autor | raiz | — |
+| SETUP-005 | Planejamento e CLAUDE.md | Contexto permanente | — | PROJECT_PLAN, BACKLOG, PROGRESS, CLAUDE.md | Em validação | revisão do autor | raiz | — |
+| SETUP-006 | Ambiente virtual + dependências | Reprodutibilidade | SETUP-002 | `.venv` criado, `requirements.lock.txt` gerado | Concluído | `pip freeze` | `pyproject.toml`, `requirements.lock.txt` | — |
+| SETUP-007 | Testes e CI iniciais | Qualidade desde o início | SETUP-006 | pytest, ruff e mypy passando localmente; workflow CI | Concluído | saída do pytest | `tests/`, `.github/workflows/ci.yml` | — |
+| SETUP-008 | Repositório Git local + 1º commit | Versionamento | SETUP-003..007 | branch `main`, commit semântico | Em validação | `git status` (arquivos staged) | — | Commit aguarda e-mail noreply do GitHub (SETUP-009) |
+| SETUP-009 | Autenticação gh | Criar repo remoto | SETUP-002 | `gh auth status` autenticado | Bloqueado | — | — | Requer login interativo do autor |
+| SETUP-010 | Verificar/criar repo remoto | Publicação controlada | SETUP-009 | Nome livre confirmado; criação só após aprovação | Pendente | — | — | Aguarda SETUP-009 e Gate 01 |
+
+## Etapa 02 — Fontes de dados (Gate 02)
+
+| ID | Descrição | Critérios de aceitação | Status |
+|---|---|---|---|
+| DATA-001 | Avaliar football-data.org (cobertura BSA 2023–2026, limites, termos) | Teste real com token gratuito; evidências registradas | Pendente |
+| DATA-002 | Avaliar API-Football (plano free: temporadas acessíveis, estatísticas, eventos, escalações) | Teste real; limites e termos documentados | Pendente |
+| DATA-003 | Avaliar brasileirao-dataset (GitHub) | Cobertura, licença, atualização | Pendente |
+| DATA-004 | Avaliar quintalinha-dados (GitHub) | Cobertura, licença, granularidade | Pendente |
+| DATA-005 | Avaliar CBF (tabela/súmulas como fonte de validação oficial) | Viabilidade e termos de uso | Pendente |
+| DATA-006 | Matriz comparativa e recomendação | `docs/data_sources/source_evaluation.md` | Pendente |
+
+## Etapas futuras (detalhar ao abrir cada gate)
+
+| ID | Descrição | Status |
+|---|---|---|
+| DATA-010 | EDA: volumes, chaves, nulos, duplicidades, divergências, cobertura | Pendente |
+| DATA-011 | Relatório de qualidade inicial + dicionário preliminar | Pendente |
+| ENG-001 | ADR de arquitetura Medallion (Parquet + DuckDB; avaliar Delta Lake) | Pendente |
+| ENG-002 | Cliente HTTP com rate limit, retry/backoff, paginação | Pendente |
+| ENG-003 | Ingestão Bronze com linhagem e registro de execução | Pendente |
+| ENG-004 | Transformações Silver (tipagem, dedup, normalização de IDs) | Pendente |
+| ENG-005 | Cargas incrementais idempotentes + reprocessamento | Pendente |
+| MODEL-001 | Esquema estrela Gold (dimensões e fatos validados contra os campos reais) | Pendente |
+| MODEL-002 | Classificação histórica por rodada com critérios de desempate | Pendente |
+| MODEL-003 | Análises esportivas (desempenho, evolução, ofensivo, defensivo, mando, jogadores, avançadas) | Pendente |
+| BI-001 | Projeto PBIP + TMDL + tema azul/branco | Pendente |
+| BI-002 | Catálogo de medidas DAX documentadas | Pendente |
+| BI-003 | Páginas do relatório (até 7) | Pendente |
+| TEST-001 | Testes de dados (unicidade, nulos, relacionamentos, placares, pontuação) | Pendente |
+| TEST-002 | Reconciliação DAX × SQL | Pendente |
+| DOC-001 | Documentação completa (arquitetura, dicionário, ADRs, guia de reprodução) | Pendente |
+| BRAND-001 | Materiais dos 10 posts LinkedIn (sem descobertas antecipadas) | Pendente |

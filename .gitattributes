@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.parquet binary
+*.duckdb binary
+*.pbix binary
+*.png binary
+*.jpg binary
