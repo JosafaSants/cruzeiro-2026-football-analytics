@@ -13,9 +13,9 @@ Status: Pendente · Em andamento · Em validação · Concluído · Bloqueado
 | SETUP-005 | Planejamento e CLAUDE.md | Contexto permanente | — | PROJECT_PLAN, BACKLOG, PROGRESS, CLAUDE.md | Em validação | revisão do autor | raiz | — |
 | SETUP-006 | Ambiente virtual + dependências | Reprodutibilidade | SETUP-002 | `.venv` criado, `requirements.lock.txt` gerado | Concluído | `pip freeze` | `pyproject.toml`, `requirements.lock.txt` | — |
 | SETUP-007 | Testes e CI iniciais | Qualidade desde o início | SETUP-006 | pytest, ruff e mypy passando localmente; workflow CI | Concluído | saída do pytest | `tests/`, `.github/workflows/ci.yml` | — |
-| SETUP-008 | Repositório Git local + 1º commit | Versionamento | SETUP-003..007 | branch `main`, commit semântico | Em validação | `git status` (arquivos staged) | — | Commit aguarda e-mail noreply do GitHub (SETUP-009) |
-| SETUP-009 | Autenticação gh | Criar repo remoto | SETUP-002 | `gh auth status` autenticado | Bloqueado | — | — | Requer login interativo do autor |
-| SETUP-010 | Verificar/criar repo remoto | Publicação controlada | SETUP-009 | Nome livre confirmado; criação só após aprovação | Pendente | — | — | Aguarda SETUP-009 e Gate 01 |
+| SETUP-008 | Repositório Git local + 1º commit | Versionamento | SETUP-003..007 | branch `main`, commit semântico | Concluído | `git log` (commit 6339951, e-mail noreply) | — | — |
+| SETUP-009 | Autenticação gh | Criar repo remoto | SETUP-002 | `gh auth status` autenticado | Concluído | conta JosafaSants autenticada | — | — |
+| SETUP-010 | Verificar/criar repo remoto | Publicação controlada | SETUP-009 | Nome livre confirmado; criação só após aprovação | Em validação | `gh repo view` → repositório inexistente (nome livre) | — | Aguarda aprovação do Gate 01 |
 
 ## Etapa 02 — Fontes de dados (Gate 02)
 
