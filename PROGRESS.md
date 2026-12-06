@@ -1,13 +1,13 @@
 # Progresso
 
 ## Situação atual
-- **Etapa:** 01 — Setup · **Gate 01:** aguardando aprovação.
+- **Etapa:** 02 — Fontes de dados · **Gate 01:** aprovado em 2026-12-06.
 - **Última atualização:** 2026-12-06.
 
 ## Gates
 | Gate | Descrição | Status |
 |---|---|---|
-| 01 | Repositório, ambiente e planejamento | Em validação |
+| 01 | Repositório, ambiente e planejamento | Concluído |
 | 02 | Fontes de dados investigadas e validadas | Pendente |
 | 03 | EDA e arquitetura | Pendente |
 | 04 | Pipelines implementados e testados | Pendente |
@@ -39,3 +39,8 @@
 - Varredura de segredos passou a usar `git grep --cached` (verifica exatamente o conteúdo que seria publicado).
 
 **Impedimentos:** login no GitHub CLI pelo autor (`gh auth login`) para obter o e-mail noreply (1º commit) e verificar/criar o repositório remoto.
+
+### 2026-12-06 — Fechamento do Gate 01
+- Repositório público criado: https://github.com/JosafaSants/cruzeiro-2026-football-analytics (tópicos configurados).
+- Power BI Authoring MCP (Microsoft, v1.0.1) configurado; EULA aceita pelo autor; conexão com o Power BI Desktop local validada (`ListLocalInstances` + `Connect`).
+- Skill `i-have-adhd` instalada no ambiente do autor (fora do repositório).
