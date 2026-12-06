@@ -48,3 +48,8 @@
 - Fontes testadas: football-data.org (2023–2026, nível de partida), API-Football (gratuita: só 2022–2024), openfootball (CC0), CBF (termos) e datasets do GitHub (sem licença).
 - Decisão: opção A, somente fontes gratuitas (`docs/decisions/0003-fontes-de-dados.md`).
 - Os indicadores de 2026 que dependem de estatísticas, eventos ou escalações ficam classificados como indisponíveis.
+
+### 2026-12-06 — Etapa 03 (em andamento)
+- Ingestão Bronze idempotente com envelope de linhagem (`python main.py ingest`). Dados em `CFA_DATA_DIR`, fora do Git.
+- O plano gratuito da API-Football recusa o parâmetro `ids` (lotes). Os detalhes passaram a ser baixados um jogo por requisição, só dos jogos do Cruzeiro, em execuções de até 20 requisições (`--max-requests`, com retomada).
+- EDA: football-data.org consistente; 0 divergências de placar com a API-Football (2023) e com o openfootball (2025–2026); árbitro com cobertura irregular; xG disponível na API-Football.

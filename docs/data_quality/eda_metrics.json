@@ -1,0 +1,317 @@
+{
+  "volumes": {
+    "football_data": [
+      [
+        2023,
+        380,
+        380
+      ],
+      [
+        2024,
+        380,
+        380
+      ],
+      [
+        2025,
+        380,
+        380
+      ],
+      [
+        2026,
+        380,
+        380
+      ]
+    ],
+    "api_football": [
+      [
+        2023,
+        380,
+        380
+      ]
+    ],
+    "api_football_details": [
+      [
+        2023,
+        22,
+        22
+      ]
+    ],
+    "openfootball": [
+      [
+        2025,
+        380,
+        353
+      ],
+      [
+        2026,
+        380,
+        261
+      ]
+    ]
+  },
+  "status": {
+    "football_data": [
+      [
+        2023,
+        "FINISHED",
+        380
+      ],
+      [
+        2024,
+        "FINISHED",
+        380
+      ],
+      [
+        2025,
+        "FINISHED",
+        380
+      ],
+      [
+        2026,
+        "FINISHED",
+        380
+      ]
+    ],
+    "api_football": [
+      [
+        2023,
+        "FT",
+        380
+      ]
+    ]
+  },
+  "nulls_football_data": [
+    [
+      2023,
+      0,
+      0,
+      125
+    ],
+    [
+      2024,
+      0,
+      0,
+      356
+    ],
+    [
+      2025,
+      0,
+      0,
+      358
+    ],
+    [
+      2026,
+      0,
+      0,
+      137
+    ]
+  ],
+  "nulls_api_football": [
+    [
+      2023,
+      0,
+      0,
+      0
+    ]
+  ],
+  "score_consistency_fd": [
+    [
+      2023,
+      0,
+      0
+    ],
+    [
+      2024,
+      0,
+      0
+    ],
+    [
+      2025,
+      0,
+      0
+    ],
+    [
+      2026,
+      0,
+      0
+    ]
+  ],
+  "round_integrity_fd": [
+    [
+      2023,
+      20,
+      38,
+      1
+    ],
+    [
+      2024,
+      20,
+      38,
+      1
+    ],
+    [
+      2025,
+      20,
+      38,
+      1
+    ],
+    [
+      2026,
+      20,
+      38,
+      1
+    ]
+  ],
+  "duplicate_fixtures_fd": [],
+  "team_map_fd_af": {
+    "América FC": "America Mineiro",
+    "Botafogo FR": "Botafogo",
+    "CA Mineiro": "Atletico-MG",
+    "CA Paranaense": "Atletico Paranaense",
+    "CR Flamengo": "Flamengo",
+    "CR Vasco da Gama": "Vasco DA Gama",
+    "Coritiba FBC": "Coritiba",
+    "Cruzeiro EC": "Cruzeiro",
+    "Cuiabá EC": "Cuiaba",
+    "EC Bahia": "Bahia",
+    "Fluminense FC": "Fluminense",
+    "Fortaleza EC": "Fortaleza EC",
+    "Goiás EC": "Goias",
+    "Grêmio FBPA": "Gremio",
+    "RB Bragantino": "RB Bragantino",
+    "SC Corinthians Paulista": "Corinthians",
+    "SC Internacional": "Internacional",
+    "SE Palmeiras": "Palmeiras",
+    "Santos FC": "Santos",
+    "São Paulo FC": "Sao Paulo"
+  },
+  "reconciliation_fd_af": [
+    [
+      2023,
+      380,
+      0,
+      0,
+      6
+    ]
+  ],
+  "team_map_fd_of": {
+    "Botafogo FR": "Botafogo FR",
+    "CA Mineiro": "CA Mineiro",
+    "CA Paranaense": "CA Paranaense",
+    "CR Flamengo": "CR Flamengo",
+    "CR Vasco da Gama": "CR Vasco da Gama",
+    "Ceará SC": "Ceará SC",
+    "Chapecoense AF": "Chapecoense AF",
+    "Clube do Remo": "Clube do Remo",
+    "Coritiba FBC": "Coritiba FBC",
+    "Cruzeiro EC": "Cruzeiro EC",
+    "EC Bahia": "EC Bahia",
+    "EC Juventude": "EC Juventude",
+    "EC Vitória": "EC Vitória",
+    "Fluminense FC": "Fluminense FC",
+    "Fortaleza EC": "Fortaleza EC",
+    "Grêmio FBPA": "Grêmio FBPA",
+    "Mirassol FC": "Mirassol FC",
+    "RB Bragantino": "RB Bragantino",
+    "SC Corinthians Paulista": "SC Corinthians Paulista",
+    "SC Internacional": "SC Internacional",
+    "SC Recife": "SC Recife",
+    "SE Palmeiras": "SE Palmeiras",
+    "Santos FC": "Santos FC",
+    "São Paulo FC": "São Paulo FC"
+  },
+  "reconciliation_fd_of": [
+    [
+      2025,
+      353,
+      0,
+      0
+    ],
+    [
+      2026,
+      261,
+      0,
+      0
+    ]
+  ],
+  "api_football_details_coverage": [
+    [
+      2023,
+      22,
+      22,
+      22,
+      22,
+      22,
+      0
+    ]
+  ],
+  "api_football_stat_types": [
+    "Ball Possession",
+    "Blocked Shots",
+    "Corner Kicks",
+    "Fouls",
+    "Goalkeeper Saves",
+    "Offsides",
+    "Passes %",
+    "Passes accurate",
+    "Red Cards",
+    "Shots insidebox",
+    "Shots off Goal",
+    "Shots on Goal",
+    "Shots outsidebox",
+    "Total Shots",
+    "Total passes",
+    "Yellow Cards",
+    "expected_goals"
+  ],
+  "cruzeiro_fd": [
+    [
+      2023,
+      "Cruzeiro EC",
+      14,
+      38,
+      47,
+      11,
+      14,
+      13,
+      35,
+      32
+    ],
+    [
+      2024,
+      "Cruzeiro EC",
+      9,
+      38,
+      52,
+      14,
+      10,
+      14,
+      43,
+      41
+    ],
+    [
+      2025,
+      "Cruzeiro EC",
+      3,
+      38,
+      70,
+      19,
+      13,
+      6,
+      55,
+      31
+    ],
+    [
+      2026,
+      "Cruzeiro EC",
+      3,
+      38,
+      72,
+      22,
+      6,
+      10,
+      63,
+      52
+    ]
+  ]
+}

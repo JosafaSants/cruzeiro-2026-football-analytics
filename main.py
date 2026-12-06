@@ -12,6 +12,7 @@ import argparse
 import sys
 
 from cruzeiro_analytics.config import get_settings
+from cruzeiro_analytics.ingestion.sources import INGESTORS, ingest_api_football
 from cruzeiro_analytics.utils.environment import run_checks
 from cruzeiro_analytics.utils.logging import configure_logging
 
@@ -31,11 +32,30 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="cruzeiro-analytics", description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check-env", help="Verifica ferramentas, bibliotecas e diretórios.")
+    ingest = sub.add_parser("ingest", help="Extrai uma fonte para a camada Bronze.")
+    ingest.add_argument("--source", required=True, choices=sorted(INGESTORS))
+    ingest.add_argument("--season", required=True, type=int, nargs="+")
+    ingest.add_argument(
+        "--max-requests", type=int, default=20, help="Teto de requisições (só api-football)."
+    )
     args = parser.parse_args(argv)
 
     configure_logging(get_settings().log_level)
     if args.command == "check-env":
         return cmd_check_env()
+    if args.command == "ingest":
+        budget = args.max_requests
+        for season in args.season:
+            if args.source == "api-football":
+                files = ingest_api_football(get_settings(), season, max_requests=budget)
+                budget -= len(files)
+            else:
+                files = INGESTORS[args.source](get_settings(), season)
+            print(f"{args.source} {season}: {len(files)} arquivo(s) na Bronze")
+            if budget <= 0:
+                print("Teto de requisições atingido; rode de novo para continuar.")
+                break
+        return 0
     parser.error(f"Comando desconhecido: {args.command}")
     return 2
 
