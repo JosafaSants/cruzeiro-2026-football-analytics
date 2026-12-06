@@ -42,3 +42,6 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# --- Passagem de sessão (local) ---
+HANDOFF.md
