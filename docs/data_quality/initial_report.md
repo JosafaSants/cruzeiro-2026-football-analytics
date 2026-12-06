@@ -39,7 +39,7 @@
 4. **openfootball incompleto:** 353/380 jogos com placar final em 2025 e 261/380 em 2026. Serve apenas para validação cruzada.
 5. **Estádio:** não vem na lista de partidas do football-data.org; só vem no detalhe de cada jogo (1 requisição por jogo).
    - Para os jogos do Cruzeiro de 2023–2024 vem da API-Football.
-   - Decisão pendente: buscar o estádio no football-data.org em lotes ou declará-lo indisponível nas demais partidas.
+   - **Decisão (2026-12-06):** o estádio fica **indisponível** nas partidas que não são do Cruzeiro. Não será buscado jogo a jogo.
 
 ## 3. Conferência de sanidade (não é resultado analítico)
 Classificação calculada a partir do football-data.org, com desempate simplificado (pontos, vitórias, saldo, gols pró):
@@ -59,4 +59,3 @@ Os critérios de desempate oficiais completos serão implementados na Gold (MODE
   ```powershell
   python main.py ingest --source api-football --season 2023 2024 --max-requests 20
   ```
-- Decidir sobre o estádio das partidas que não são do Cruzeiro (item 2.5).

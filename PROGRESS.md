@@ -53,3 +53,5 @@
 - Ingestão Bronze idempotente com envelope de linhagem (`python main.py ingest`). Dados em `CFA_DATA_DIR`, fora do Git.
 - O plano gratuito da API-Football recusa o parâmetro `ids` (lotes). Os detalhes passaram a ser baixados um jogo por requisição, só dos jogos do Cruzeiro, em execuções de até 20 requisições (`--max-requests`, com retomada).
 - EDA: football-data.org consistente; 0 divergências de placar com a API-Football (2023) e com o openfootball (2025–2026); árbitro com cobertura irregular; xG disponível na API-Football.
+- Estádio: indisponível nas partidas que não são do Cruzeiro (decisão do autor).
+- Projeto movido para pasta definitiva de caminho curto. `.venv` voltou para dentro do projeto e os dados para `data/`; os contornos do limite de 260 caracteres deixaram de ser necessários.
