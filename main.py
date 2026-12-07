@@ -5,6 +5,7 @@ Uso:
     python main.py ingest ...     # fontes → Bronze
     python main.py silver         # Bronze → Silver (Parquet) + testes de dados
     python main.py gold           # Silver → Gold (esquema estrela) + testes de dados
+    python main.py analytics      # Gold → relatório local de análises (data/analytics)
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ from __future__ import annotations
 import argparse
 import sys
 
+from cruzeiro_analytics.analytics.report import REPORT_NAME, run_analytics
 from cruzeiro_analytics.config import get_settings
 from cruzeiro_analytics.ingestion.sources import INGESTORS, ingest_api_football
 from cruzeiro_analytics.transformation.gold import GoldCheckError, build_gold
@@ -43,6 +45,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub.add_parser("silver", help="Reconstrói a Silver a partir da Bronze e roda os testes.")
     sub.add_parser("gold", help="Reconstrói a Gold a partir da Silver e roda os testes.")
+    sub.add_parser("analytics", help="Roda as análises sobre a Gold e grava o relatório local.")
     args = parser.parse_args(argv)
 
     configure_logging(get_settings().log_level)
@@ -57,6 +60,10 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         for name, rows in counts.items():
             print(f"{name:<25} {rows:>7} linha(s)")
+        return 0
+    if args.command == "analytics":
+        results = run_analytics(get_settings())
+        print(f"{len(results)} análise(s) em data/analytics/{REPORT_NAME} (interno até o Gate 05)")
         return 0
     if args.command == "ingest":
         budget = args.max_requests

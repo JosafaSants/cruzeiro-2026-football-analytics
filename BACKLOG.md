@@ -37,11 +37,11 @@ Status: Pendente · Em andamento · Em validação · Concluído · Bloqueado
 | ENG-001 | ADR de arquitetura Medallion (Parquet + DuckDB; avaliar Delta Lake) | Concluído (ADR 0004, `docs/architecture/overview.md`) |
 | ENG-002 | Cliente HTTP com rate limit, retry/backoff, paginação | Concluído (`ingestion/http.py`, testes) |
 | ENG-003 | Ingestão Bronze com linhagem e registro de execução | Em andamento (API-Football: 22/76 jogos do Cruzeiro, lotes de 20) |
-| ENG-004 | Transformações Silver (tipagem, dedup, normalização de IDs) | Em validação (`python main.py silver`, 10 tabelas, `tests/test_silver.py`) |
-| ENG-005 | Cargas incrementais idempotentes + reprocessamento | Pendente |
-| MODEL-001 | Esquema estrela Gold (dimensões e fatos validados contra os campos reais) | Em validação (`python main.py gold`, `sql/gold/`, `tests/test_gold.py`) |
+| ENG-004 | Transformações Silver (tipagem, dedup, normalização de IDs) | Concluído (`python main.py silver`, 10 tabelas, `tests/test_silver.py`) |
+| ENG-005 | Cargas incrementais idempotentes + reprocessamento | Concluído (Bronze incremental; Silver e Gold reconstruídas por completo) |
+| MODEL-001 | Esquema estrela Gold (dimensões e fatos validados contra os campos reais) | Em validação (`python main.py gold`, `sql/gold/`, `tests/test_gold.py`, `docs/data_dictionary/gold.md`) |
 | MODEL-002 | Classificação histórica por rodada com critérios de desempate | Em validação (`docs/business_rules/classificacao.md`; falta conferir com a CBF) |
-| MODEL-003 | Análises esportivas (desempenho, evolução, ofensivo, defensivo, mando, jogadores, avançadas) | Pendente |
+| MODEL-003 | Análises esportivas (desempenho, evolução, ofensivo, defensivo, mando, jogadores, avançadas) | Em andamento (8 análises em `sql/analytics/`; jogadores e xG aguardam os lotes da API-Football) |
 | BI-001 | Projeto PBIP + TMDL + tema azul/branco | Pendente |
 | BI-002 | Catálogo de medidas DAX documentadas | Pendente |
 | BI-003 | Páginas do relatório (até 7) | Pendente |

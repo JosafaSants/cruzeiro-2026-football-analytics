@@ -26,6 +26,7 @@ data/bronze/**
 data/silver/**
 data/gold/**
 data/_runs.jsonl
+data/analytics/
 !data/**/README.md
 *.duckdb
 *.duckdb.wal

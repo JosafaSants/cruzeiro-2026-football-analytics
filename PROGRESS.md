@@ -1,7 +1,7 @@
 # Progresso
 
 ## Situação atual
-- **Etapa:** 05 — Pipelines (Silver/Gold) · **Gate 03:** aprovado em 2026-12-06 (arquitetura + ADR 0004).
+- **Etapa:** 07 — Análises esportivas · **Gate 04:** aprovado em 2026-12-07 (pipelines Bronze, Silver e Gold).
 - **Última atualização:** 2026-12-07.
 
 ## Gates
@@ -10,7 +10,7 @@
 | 01 | Repositório, ambiente e planejamento | Concluído |
 | 02 | Fontes de dados investigadas e validadas | Concluído |
 | 03 | EDA e arquitetura | Concluído |
-| 04 | Pipelines implementados e testados | Em andamento |
+| 04 | Pipelines implementados e testados | Concluído |
 | 05 | Modelagem dimensional e indicadores | Pendente |
 | 06 | Power BI funcional e validado | Pendente |
 | 07 | Documentação e portfólio | Pendente |
@@ -71,3 +71,18 @@
 - Resultado: 152 rodadas × 20 clubes em `fato_classificacao`. A posição final do Cruzeiro confere com o EDA (2023: 14º · 2024: 9º · 2025: 3º · 2026: 3º).
 - Achado: na rodada 38 de 2026, Grêmio e Mirassol empatam até no confronto direto e dividem o 15º lugar. Isso confere com o noticiário, onde a decisão ficou para cartões ou sorteio.
 - Validações: `ruff` OK · `mypy --strict` OK · `pytest` 45/45 (5 novos, incluindo confronto direto e posição compartilhada).
+
+### 2026-12-07 — Fechamento do Gate 04
+- Aprovado pelo autor. Pipelines Bronze, Silver e Gold implementados e testados; CI verde no commit da Silver.
+- ENG-005 concluído: Bronze incremental; Silver e Gold reconstruídas por completo, com o mesmo resultado a cada execução.
+- Seguem pendentes, sem bloquear o gate: lotes restantes da API-Football (ENG-003) e conferência da classificação com a CBF (necessária para o Gate 05).
+
+### 2026-12-07 — Etapa 06: modelagem dimensional
+- Dicionário de dados da Gold em `docs/data_dictionary/gold.md`: tabelas, chaves, tipos, relacionamentos (diagrama) e o que está indisponível.
+- Conferido nos dados: na API-Football, o gol contra vem com o clube beneficiado e com o jogador do adversário.
+
+### 2026-12-07 — Etapa 07: análises esportivas
+- `python main.py analytics` roda 8 análises SQL (`sql/analytics/`) sobre a Gold: desempenho e evolução, ataque e defesa, mando, sequências, turnos, placar do intervalo e faixas de adversário.
+- Os resultados ficam num relatório local, `data/analytics/relatorio_analises.md` (fora do Git), até o Gate 05. Método em `docs/methodology/analises.md`.
+- Decisão do autor: jogadores e xG aguardam os lotes restantes da API-Football.
+- Validações: `ruff` OK · `mypy --strict` OK · `pytest` 49/49 (4 novos).
