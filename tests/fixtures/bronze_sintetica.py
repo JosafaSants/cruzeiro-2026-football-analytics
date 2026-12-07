@@ -14,6 +14,12 @@ from typing import Any
 JOGOS = [(1, 1, 2, 1, 0), (1, 3, 4, 2, 2), (2, 1, 3, 0, 1),
          (2, 2, 4, 3, 1), (3, 1, 4, 1, 1), (3, 2, 3, 0, 2)]  # fmt: skip
 LETRA = {1: "A", 2: "B", 3: "C", 4: "D"}
+NOME = {
+    1: "Cruzeiro Sintético",
+    2: "Clube B",
+    3: "Clube C",
+    4: "Clube D",
+}  # 1 Cruzeiro: regra da Gold
 DETALHE_ID = 9001  # jogo da API-Football com detalhes (Clube A 1 x 0 Clube B, 2023)
 
 
@@ -50,9 +56,9 @@ def fd_matches(season: int, placares: list[tuple[int, int]] | None = None) -> di
                 "matchday": rodada,
                 "stage": "REGULAR_SEASON",
                 "lastUpdated": "2026-01-01T00:00:00Z",
-                "homeTeam": {"id": h, "name": f"Clube {LETRA[h]}", "shortName": LETRA[h],
+                "homeTeam": {"id": h, "name": NOME[h], "shortName": LETRA[h],
                              "tla": LETRA[h] * 3},
-                "awayTeam": {"id": a, "name": f"Clube {LETRA[a]}", "shortName": LETRA[a],
+                "awayTeam": {"id": a, "name": NOME[a], "shortName": LETRA[a],
                              "tla": LETRA[a] * 3},
                 "score": {"winner": winner, "fullTime": {"home": gh, "away": ga},
                           "halfTime": {"home": 0, "away": 0}},

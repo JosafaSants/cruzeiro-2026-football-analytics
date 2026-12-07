@@ -48,17 +48,25 @@ Toda tabela da Silver carrega a coluna `_source_file` (arquivo da Bronze) e a co
 Em `clube_nome_fonte` e `qualidade_alertas`, `_source_file` aponta para o arquivo da fonte comparada com o football-data.org.
 Nas tabelas de jogadores da API-Football, a chave usa o número da camisa: a fonte às vezes traz id 0 (sem cadastro), que vira nulo.
 
-## Gold (prévia; detalhamento em MODEL-001)
-- **Dimensões:**
-  - `dim_calendario`, `dim_temporada`, `dim_rodada`;
-  - `dim_clube`, usada em dois papéis: mandante e visitante;
-  - `dim_jogador`, só para 2023–2024.
-- **Fatos:**
-  - `fato_partidas` (grão: partida);
-  - `fato_desempenho_clube` (grão: clube × partida, 2 linhas por jogo);
-  - `fato_classificacao` (grão: clube × rodada);
-  - `fato_eventos` e `fato_desempenho_jogador`, só para os jogos do Cruzeiro em 2023–2024.
-- Não haverá `dim_estadio` nem `dim_arbitro` na liga: os dois campos estão marcados como indisponíveis.
+## Gold (MODEL-001)
+SQL DuckDB em `sql/gold/` (executado em ordem por `python main.py gold`). Saída: um Parquet por tabela em `data/gold/` e as mesmas tabelas em `cruzeiro.duckdb`.
+
+| Tabela | Grão / chave | Observação |
+|---|---|---|
+| `dim_temporada` | `temporada` | Datas, rodadas e partidas por temporada |
+| `dim_rodada` | `rodada_id` = temporada × 100 + rodada | Datas de início e fim da rodada |
+| `dim_calendario` | `data` | Contínuo, de 1º/jan da 1ª temporada a 31/dez da última, nomes em pt-BR |
+| `dim_clube` | `clube_id` (football-data.org) | Papéis: mandante, visitante, adversário; `eh_cruzeiro` |
+| `dim_jogador` | `jogador_af_id` | Só jogos do Cruzeiro detalhados (2023–2024) |
+| `fato_partidas` | `partida_id` | Datas em UTC e em horário de Brasília; `af_partida_id` quando houver |
+| `fato_desempenho_clube` | `partida_id` × `clube_id` | 2 linhas por jogo encerrado; pontos e resultado (V/E/D) |
+| `fato_classificacao` | `rodada_id` × `clube_id` | Regra em `docs/business_rules/classificacao.md` |
+| `fato_eventos` | `af_partida_id` × `sequencia` | Jogos do Cruzeiro detalhados (2023–2024) |
+| `fato_desempenho_jogador` | `af_partida_id` × `clube_id` × `numero` | Idem; `titular` vem da escalação |
+
+- Datas locais usam `America/Sao_Paulo`. Somatórios são `BIGINT` (sem `HUGEINT`, que o Power BI não lê bem).
+- Não há `dim_estadio` nem `dim_arbitro`: os campos estão indisponíveis na liga. Para os jogos da API-Football eles seguem em `silver.af_partidas`.
+- Estatísticas de clube da API-Football (xG, posse etc.) ficam por ora só na Silver (`af_estatisticas_clube`).
 
 ## Execução e observabilidade
 - CLI única: `python main.py ingest | silver | gold`.

@@ -573,7 +573,7 @@ def _write_atomic(df: pl.DataFrame, path: Path) -> None:
     tmp.replace(path)
 
 
-def _record_run(settings: Settings, entry: dict[str, Any]) -> None:
+def record_run(settings: Settings, entry: dict[str, Any]) -> None:
     path = settings.resolve(settings.data_dir) / "_runs.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as fh:
@@ -602,10 +602,10 @@ def build_silver(settings: Settings) -> dict[str, int]:
             _write_atomic(df, silver / f"{name}.parquet")
     except Exception as exc:
         entry.update(status="falha", erro=str(exc), fim_utc=datetime.now(tz=UTC).isoformat())
-        _record_run(settings, entry)
+        record_run(settings, entry)
         log.error("silver falhou", extra={"run_id": run_id, "erro": str(exc)})
         raise
     entry.update(status="ok", fim_utc=datetime.now(tz=UTC).isoformat())
-    _record_run(settings, entry)
+    record_run(settings, entry)
     log.info("silver concluída", extra={"run_id": run_id, "tabelas": entry["tabelas"]})
     return dict(entry["tabelas"])

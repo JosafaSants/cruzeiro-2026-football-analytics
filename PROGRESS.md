@@ -63,3 +63,11 @@
 - `qualidade_alertas`: 6 alertas, todos de horário (football-data.org × API-Football, 2023), iguais aos do EDA; 0 divergências de placar.
 - Achado: a API-Football usa id 0 para jogadores sem cadastro (2 reservas do Cruzeiro no jogo 1005694). O id vira nulo, e a chave das tabelas de jogadores passa a ser partida × clube × número da camisa. Há teste que reproduz o caso.
 - Validações: `ruff check` OK · `mypy --strict` OK · `pytest` 40/40 (5 novos, sobre Bronze sintética em `tests/fixtures/`).
+
+### 2026-12-07 — Etapa 05: Gold
+- `python main.py gold` executa `sql/gold/` (DuckDB) sobre a Silver e grava 10 tabelas (5 dimensões e 5 fatos) em Parquet e em `cruzeiro.duckdb`, só se os testes de dados passarem.
+- Decisões do autor: classificação acumulada pelo número da rodada; empate que só cartões ou sorteio resolveriam fica com posição compartilhada (`desempate_indisponivel`).
+- Critérios de desempate do REC art. 15 conferidos na imprensa (Trivela, O Globo via Netvasco, Revista Oeste). Confronto direto só entre 2 clubes, na leitura adotada pela CBF em 2026. Regra em `docs/business_rules/classificacao.md`.
+- Resultado: 152 rodadas × 20 clubes em `fato_classificacao`. A posição final do Cruzeiro confere com o EDA (2023: 14º · 2024: 9º · 2025: 3º · 2026: 3º).
+- Achado: na rodada 38 de 2026, Grêmio e Mirassol empatam até no confronto direto e dividem o 15º lugar. Isso confere com o noticiário, onde a decisão ficou para cartões ou sorteio.
+- Validações: `ruff` OK · `mypy --strict` OK · `pytest` 45/45 (5 novos, incluindo confronto direto e posição compartilhada).

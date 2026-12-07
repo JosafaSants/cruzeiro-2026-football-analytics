@@ -4,6 +4,7 @@ Uso:
     python main.py check-env      # diagnóstico do ambiente local
     python main.py ingest ...     # fontes → Bronze
     python main.py silver         # Bronze → Silver (Parquet) + testes de dados
+    python main.py gold           # Silver → Gold (esquema estrela) + testes de dados
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ import sys
 
 from cruzeiro_analytics.config import get_settings
 from cruzeiro_analytics.ingestion.sources import INGESTORS, ingest_api_football
+from cruzeiro_analytics.transformation.gold import GoldCheckError, build_gold
 from cruzeiro_analytics.transformation.silver import SilverCheckError, build_silver
 from cruzeiro_analytics.utils.environment import run_checks
 from cruzeiro_analytics.utils.logging import configure_logging
@@ -40,15 +42,17 @@ def main(argv: list[str] | None = None) -> int:
         "--max-requests", type=int, default=20, help="Teto de requisições (só api-football)."
     )
     sub.add_parser("silver", help="Reconstrói a Silver a partir da Bronze e roda os testes.")
+    sub.add_parser("gold", help="Reconstrói a Gold a partir da Silver e roda os testes.")
     args = parser.parse_args(argv)
 
     configure_logging(get_settings().log_level)
     if args.command == "check-env":
         return cmd_check_env()
-    if args.command == "silver":
+    if args.command in ("silver", "gold"):
+        build = build_silver if args.command == "silver" else build_gold
         try:
-            counts = build_silver(get_settings())
-        except SilverCheckError as exc:
+            counts = build(get_settings())
+        except (SilverCheckError, GoldCheckError) as exc:
             print(exc)
             return 1
         for name, rows in counts.items():
