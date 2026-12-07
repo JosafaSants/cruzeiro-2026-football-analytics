@@ -2,7 +2,7 @@
 
 ## Situação atual
 - **Etapa:** 05 — Pipelines (Silver/Gold) · **Gate 03:** aprovado em 2026-12-06 (arquitetura + ADR 0004).
-- **Última atualização:** 2026-12-06.
+- **Última atualização:** 2026-12-07.
 
 ## Gates
 | Gate | Descrição | Status |
@@ -10,7 +10,7 @@
 | 01 | Repositório, ambiente e planejamento | Concluído |
 | 02 | Fontes de dados investigadas e validadas | Concluído |
 | 03 | EDA e arquitetura | Concluído |
-| 04 | Pipelines implementados e testados | Pendente |
+| 04 | Pipelines implementados e testados | Em andamento |
 | 05 | Modelagem dimensional e indicadores | Pendente |
 | 06 | Power BI funcional e validado | Pendente |
 | 07 | Documentação e portfólio | Pendente |
@@ -55,3 +55,11 @@
 - EDA: football-data.org consistente; 0 divergências de placar com a API-Football (2023) e com o openfootball (2025–2026); árbitro com cobertura irregular; xG disponível na API-Football.
 - Estádio: indisponível nas partidas que não são do Cruzeiro (decisão do autor).
 - Projeto movido para pasta definitiva de caminho curto. `.venv` voltou para dentro do projeto e os dados para `data/`; os contornos do limite de 260 caracteres deixaram de ser necessários.
+
+### 2026-12-07 — Etapa 05: pipeline Silver
+- `python main.py silver` reconstrói as 10 tabelas da Silver (Parquet em `data/silver/`) a partir da Bronze, roda os testes de dados e só grava se todos passarem. Cada execução é registrada em `data/_runs.jsonl`.
+- Decisões do autor: mapeamento de clubes recalculado por pareamento a cada execução (sem arquivo versionado); colunas em português.
+- Resultado com a Bronze atual: 1.520 partidas, 29 clubes, 60 linhas de mapeamento (20 clubes × API-Football 2023, openfootball 2025 e 2026), 400 artilheiros, 380 jogos da API-Football e detalhes de 22 jogos do Cruzeiro.
+- `qualidade_alertas`: 6 alertas, todos de horário (football-data.org × API-Football, 2023), iguais aos do EDA; 0 divergências de placar.
+- Achado: a API-Football usa id 0 para jogadores sem cadastro (2 reservas do Cruzeiro no jogo 1005694). O id vira nulo, e a chave das tabelas de jogadores passa a ser partida × clube × número da camisa. Há teste que reproduz o caso.
+- Validações: `ruff check` OK · `mypy --strict` OK · `pytest` 40/40 (5 novos, sobre Bronze sintética em `tests/fixtures/`).

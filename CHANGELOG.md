@@ -3,6 +3,11 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
+### Adicionado
+- Ingestão Bronze idempotente (`python main.py ingest`) para football-data.org, API-Football e openfootball, com envelope de linhagem e teto de requisições (Etapa 03).
+- EDA inicial, relatório de qualidade e dicionário preliminar da Bronze (Etapa 03).
+- ADRs 0003 (fontes de dados) e 0004 (Parquet + DuckDB) e a arquitetura em `docs/architecture/overview.md`.
+- Pipeline Silver (`python main.py silver`): 10 tabelas Parquet, testes de dados antes da gravação e registro em `data/_runs.jsonl` (Etapa 05).
 
 ## [0.1.0] — 2026-12-06
 ### Adicionado

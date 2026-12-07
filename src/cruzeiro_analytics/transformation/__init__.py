@@ -1,0 +1,1 @@
+"""Transformações Bronze → Silver → Gold."""

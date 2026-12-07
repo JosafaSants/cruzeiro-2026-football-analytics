@@ -25,6 +25,7 @@ htmlcov/
 data/bronze/**
 data/silver/**
 data/gold/**
+data/_runs.jsonl
 !data/**/README.md
 *.duckdb
 *.duckdb.wal

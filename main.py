@@ -2,8 +2,8 @@
 
 Uso:
     python main.py check-env      # diagnóstico do ambiente local
-
-Os comandos de pipeline (ingest, transform, build-gold) serão adicionados a partir do Gate 04.
+    python main.py ingest ...     # fontes → Bronze
+    python main.py silver         # Bronze → Silver (Parquet) + testes de dados
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ import sys
 
 from cruzeiro_analytics.config import get_settings
 from cruzeiro_analytics.ingestion.sources import INGESTORS, ingest_api_football
+from cruzeiro_analytics.transformation.silver import SilverCheckError, build_silver
 from cruzeiro_analytics.utils.environment import run_checks
 from cruzeiro_analytics.utils.logging import configure_logging
 
@@ -38,11 +39,21 @@ def main(argv: list[str] | None = None) -> int:
     ingest.add_argument(
         "--max-requests", type=int, default=20, help="Teto de requisições (só api-football)."
     )
+    sub.add_parser("silver", help="Reconstrói a Silver a partir da Bronze e roda os testes.")
     args = parser.parse_args(argv)
 
     configure_logging(get_settings().log_level)
     if args.command == "check-env":
         return cmd_check_env()
+    if args.command == "silver":
+        try:
+            counts = build_silver(get_settings())
+        except SilverCheckError as exc:
+            print(exc)
+            return 1
+        for name, rows in counts.items():
+            print(f"{name:<25} {rows:>7} linha(s)")
+        return 0
     if args.command == "ingest":
         budget = args.max_requests
         for season in args.season:

@@ -37,7 +37,7 @@ Status: Pendente · Em andamento · Em validação · Concluído · Bloqueado
 | ENG-001 | ADR de arquitetura Medallion (Parquet + DuckDB; avaliar Delta Lake) | Concluído (ADR 0004, `docs/architecture/overview.md`) |
 | ENG-002 | Cliente HTTP com rate limit, retry/backoff, paginação | Concluído (`ingestion/http.py`, testes) |
 | ENG-003 | Ingestão Bronze com linhagem e registro de execução | Em andamento (API-Football: 22/76 jogos do Cruzeiro, lotes de 20) |
-| ENG-004 | Transformações Silver (tipagem, dedup, normalização de IDs) | Pendente |
+| ENG-004 | Transformações Silver (tipagem, dedup, normalização de IDs) | Em validação (`python main.py silver`, 10 tabelas, `tests/test_silver.py`) |
 | ENG-005 | Cargas incrementais idempotentes + reprocessamento | Pendente |
 | MODEL-001 | Esquema estrela Gold (dimensões e fatos validados contra os campos reais) | Pendente |
 | MODEL-002 | Classificação histórica por rodada com critérios de desempate | Pendente |
@@ -45,7 +45,7 @@ Status: Pendente · Em andamento · Em validação · Concluído · Bloqueado
 | BI-001 | Projeto PBIP + TMDL + tema azul/branco | Pendente |
 | BI-002 | Catálogo de medidas DAX documentadas | Pendente |
 | BI-003 | Páginas do relatório (até 7) | Pendente |
-| TEST-001 | Testes de dados (unicidade, nulos, relacionamentos, placares, pontuação) | Pendente |
+| TEST-001 | Testes de dados (unicidade, nulos, relacionamentos, placares, pontuação) | Em andamento (Silver concluída em `validation/silver.py`; pontuação fica na Gold) |
 | TEST-002 | Reconciliação DAX × SQL | Pendente |
 | DOC-001 | Documentação completa (arquitetura, dicionário, ADRs, guia de reprodução) | Pendente |
 | BRAND-001 | Materiais dos 10 posts LinkedIn (sem descobertas antecipadas) | Pendente |

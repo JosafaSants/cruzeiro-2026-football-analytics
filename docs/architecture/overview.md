@@ -40,11 +40,13 @@ A carga incremental só traz ganho na Bronze, onde há cota de API.
 | `af_partidas` | 1 linha por partida | API-Football `fixtures` (2023–2024) |
 | `af_eventos` | 1 linha por evento | API-Football `fixture_details.events` |
 | `af_escalacoes` | 1 linha por jogador × partida | `fixture_details.lineups` |
-| `af_estatisticas_clube` | 1 linha por clube × partida | `fixture_details.statistics` (inclui xG) |
+| `af_estatisticas_clube` | 1 linha por clube × partida × estatística (formato longo) | `fixture_details.statistics` (inclui xG) |
 | `af_estatisticas_jogador` | 1 linha por jogador × partida | `fixture_details.players` |
 | `qualidade_alertas` | 1 linha por divergência | Reconciliação entre fontes (horário, placar) |
 
 Toda tabela da Silver carrega a coluna `_source_file` (arquivo da Bronze) e a coluna `_run_id`, para manter a linhagem.
+Em `clube_nome_fonte` e `qualidade_alertas`, `_source_file` aponta para o arquivo da fonte comparada com o football-data.org.
+Nas tabelas de jogadores da API-Football, a chave usa o número da camisa: a fonte às vezes traz id 0 (sem cadastro), que vira nulo.
 
 ## Gold (prévia; detalhamento em MODEL-001)
 - **Dimensões:**
