@@ -1,7 +1,7 @@
 # Progresso
 
 ## Situação atual
-- **Etapa:** Missão 02. Fechamento do Gate 05 e preparação do Gate 06 (Power BI) · **Gate 04:** aprovado em 2026-12-07.
+- **Etapa:** Missão 02. Gate 06 (Power BI) aprovado em 2026-12-09; Gate 05 aguarda a conferência manual com a CBF · **Gate 04:** aprovado em 2026-12-07.
 - **Última atualização:** 2026-12-09.
 
 ## Gates
@@ -12,7 +12,7 @@
 | 03 | EDA e arquitetura | Concluído |
 | 04 | Pipelines implementados e testados | Concluído |
 | 05 | Modelagem dimensional e indicadores | Em validação |
-| 06 | Power BI funcional e validado | Pendente |
+| 06 | Power BI funcional e validado | Concluído (aprovado em 2026-12-09) |
 | 07 | Documentação e portfólio | Pendente |
 | 08 | Publicação | Pendente |
 
@@ -119,4 +119,8 @@
 - Tema azul e branco e 6 páginas (67 visuais) escritos em PBIR, validados contra os esquemas JSON oficiais e conferidos no Power BI Desktop.
 - Cada página tem segmentadores de Clube e Temporada sincronizados (padrão Cruzeiro, 2026) e rodapé com a fonte e o aviso de projeto não oficial.
 - Conferência no Desktop: os valores batem com a validação DAX × SQL (inclusive os 38 jogos no total por situação no intervalo).
-- Pendente: aprovação do autor (Gate 06) e capturas de tela reais para a documentação.
+- Pendente: capturas de tela reais para a documentação.
+
+### 2026-12-09 — Fechamento do Gate 06
+- Aprovado pelo autor: modelo semântico, 41 medidas DAX validadas contra SQL, tema e 6 páginas conferidas no Power BI Desktop.
+- O Gate 05 continua em validação até a conferência manual da classificação com a CBF.

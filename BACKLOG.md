@@ -44,11 +44,11 @@ Status: Pendente · Em andamento · Em validação · Concluído · Bloqueado
 | MODEL-001 | Esquema estrela Gold (dimensões e fatos validados contra os campos reais) | Em validação (revisão do Gate 05 em `docs/data_dictionary/gold.md`: grão, semiaditividade, papéis, matriz de disponibilidade; `dim_rodada.turno`) |
 | MODEL-002 | Classificação histórica por rodada com critérios de desempate | Em validação (confere com a CBF na leitura automática, DATA-012; falta o visto do autor) |
 | MODEL-003 | Análises esportivas (desempenho, evolução, ofensivo, defensivo, mando, jogadores, avançadas) | Em andamento (8 análises em `sql/analytics/`; jogadores e xG aguardam os lotes da API-Football) |
-| BI-001 | Projeto PBIP + TMDL + tema azul/branco | Em validação (modelo e tema `Cruzeiro2026.json` conferidos no Desktop) |
-| BI-002 | Catálogo de medidas DAX documentadas | Em validação (41 medidas em `_Medidas`; catálogo em `docs/methodology/medidas_dax.md`) |
-| BI-003 | Páginas do relatório (6, Missão 02) | Em validação (6 páginas, 67 visuais, conferidas no Desktop; ver `powerbi/README.md`) |
+| BI-001 | Projeto PBIP + TMDL + tema azul/branco | Concluído (modelo e tema `Cruzeiro2026.json`; Gate 06) |
+| BI-002 | Catálogo de medidas DAX documentadas | Concluído (41 medidas em `_Medidas`; catálogo em `docs/methodology/medidas_dax.md`) |
+| BI-003 | Páginas do relatório (6, Missão 02) | Concluído (6 páginas, 67 visuais; ver `powerbi/README.md`) |
 | TEST-001 | Testes de dados (unicidade, nulos, relacionamentos, placares, pontuação) | Em validação (`validation/silver.py`, `validation/gold.py`) |
-| TEST-002 | Reconciliação DAX × SQL | Em validação (`sql/validation/`; 40/40 medidas e contextos por rodada, data e mando conferem) |
+| TEST-002 | Reconciliação DAX × SQL | Concluído (`sql/validation/`; 40/40 medidas e contextos por rodada, data e mando conferem) |
 | DOC-001 | Documentação completa (arquitetura, dicionário, ADRs, guia de reprodução) | Pendente |
 | DOC-002 | Atualizar documentação pública (READMEs, status, fontes, licenças, comandos) | Concluído (2026-12-09) |
 | BRAND-001 | Materiais dos 10 posts LinkedIn (sem descobertas antecipadas) | Pendente |

@@ -28,7 +28,7 @@
 - **Fontes (ADR 0003):** football-data.org (partidas 2023–2026), API-Football gratuita (estatísticas/eventos/jogadores 2023–2024), openfootball (validação). Em 2026, indicadores de estatísticas, eventos ou escalações = indisponíveis.
 
 ## Arquitetura (aprovada no Gate 03; pipelines no Gate 04)
-Fontes públicas → ingestão Python (httpx + tenacity) → **Bronze** (bruto + linhagem) → **Silver** (Polars, Parquet tipado) → **Gold** (esquema estrela em SQL DuckDB, Parquet + `cruzeiro.duckdb`) → Power BI (PBIP/TMDL, Import; Gate 06, ainda não iniciado).
+Fontes públicas → ingestão Python (httpx + tenacity) → **Bronze** (bruto + linhagem) → **Silver** (Polars, Parquet tipado) → **Gold** (esquema estrela em SQL DuckDB, Parquet + `cruzeiro.duckdb`) → Power BI (PBIP/TMDL, Import; Gate 06 aprovado em 2026-12-09).
 Modelo semântico: decisões em `docs/data_dictionary/gold.md` (seção "Revisão do modelo"). `fato_classificacao` é snapshot acumulado: nunca somar entre rodadas.
 Licenças dos dados: ADR 0002 (matriz de permissões). A MIT do código não cobre os dados.
 

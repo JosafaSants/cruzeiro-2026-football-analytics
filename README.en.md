@@ -7,7 +7,7 @@
 > the Brazilian Football Confederation (CBF) or any data provider.
 
 > 🚧 **Status (2026-12-09):** the Bronze → Silver → Gold pipelines are complete and tested (Gate 04).
-> The dimensional model is under validation (Gate 05). In Power BI (Gate 06), the semantic model exists; measures and pages do not yet.
+> The dimensional model is under validation (Gate 05). The Power BI report (Gate 06) is complete: semantic model, DAX measures validated against SQL and six pages.
 > No sports results are published before the data is validated and the source licenses are confirmed.
 
 ## Context and goal
@@ -33,7 +33,7 @@ flowchart LR
     B -->|main.py silver<br/>Polars| S[(Silver<br/>typed Parquet)]
     S -->|main.py gold<br/>DuckDB SQL| G[(Gold<br/>star schema)]
     G -->|main.py analytics| R[Analysis report]
-    G -.->|Import · Gate 06 in progress| PBI[Power BI<br/>PBIP · TMDL · DAX]
+    G -.->|Import · Gate 06 complete| PBI[Power BI<br/>PBIP · TMDL · DAX]
 ```
 - **Bronze** is incremental and idempotent: one file per request, with a lineage envelope.
 - **Silver** and **Gold** are fully rebuilt on every run and are written only if every data test passes.
@@ -118,9 +118,8 @@ Tests run on a synthetic Bronze layer (`tests/fixtures/`), with no network and n
 
 ## Next steps
 1. Close Gate 05: manual check against the CBF and approval of the dimensional model.
-2. Gate 06: Power BI project (PBIP/TMDL) with six pages: Overview, Campaign Evolution, Attack and Defense, Opponents and Home/Away, Historical Comparison and Comeback Ability.
-3. DAX measures validated against independent SQL queries.
-4. Finish loading API-Football data for 2023–2024 (players and xG).
+2. Gate 07: documentation and portfolio, with real screenshots of the report.
+3. Finish loading API-Football data for 2023–2024 (players and xG).
 
 ## Author
 **Josafá Barbosa dos Santos**: Data & Artificial Intelligence.

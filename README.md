@@ -7,7 +7,7 @@
 > com a CBF nem com os provedores de dados utilizados.
 
 > 🚧 **Status (2026-12-09):** pipelines Bronze → Silver → Gold concluídos e testados (Gate 04).
-> A modelagem dimensional está em validação (Gate 05). No Power BI (Gate 06), o modelo semântico já existe; as medidas e as páginas, ainda não.
+> A modelagem dimensional está em validação (Gate 05). O relatório Power BI (Gate 06) está concluído: modelo semântico, medidas DAX validadas contra SQL e seis páginas.
 > Nenhum resultado esportivo é publicado antes da validação e da confirmação das licenças das fontes.
 
 ## Contexto e objetivo
@@ -33,7 +33,7 @@ flowchart LR
     B -->|main.py silver<br/>Polars| S[(Silver<br/>Parquet tipado)]
     S -->|main.py gold<br/>SQL DuckDB| G[(Gold<br/>esquema estrela)]
     G -->|main.py analytics| R[Relatório de análises]
-    G -.->|Import · Gate 06 em andamento| PBI[Power BI<br/>PBIP · TMDL · DAX]
+    G -.->|Import · Gate 06 concluído| PBI[Power BI<br/>PBIP · TMDL · DAX]
 ```
 - **Bronze** é incremental e idempotente: guarda um arquivo por requisição, com envelope de linhagem.
 - **Silver** e **Gold** são reconstruídas por completo a cada execução e só são gravadas se todos os testes de dados passarem.
@@ -118,9 +118,8 @@ Os testes usam uma Bronze sintética (`tests/fixtures/`), sem rede e sem chaves.
 
 ## Próximos passos
 1. Fechar o Gate 05: conferência manual com a CBF e aprovação do modelo dimensional.
-2. Gate 06: projeto Power BI (PBIP/TMDL) com seis páginas: Visão Geral, Evolução, Ataque e Defesa, Adversários e Mando, Comparação Histórica e Capacidade de Reação.
-3. Medidas DAX validadas contra consultas SQL independentes.
-4. Concluir a carga da API-Football de 2023–2024 (jogadores e xG).
+2. Gate 07: documentação e portfólio, com capturas de tela reais do relatório.
+3. Concluir a carga da API-Football de 2023–2024 (jogadores e xG).
 
 ## Autor
 **Josafá Barbosa dos Santos**: Dados & Inteligência Artificial.
