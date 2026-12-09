@@ -1,0 +1,26 @@
+/// Cruzeiro 2026 — Football Analytics. Projeto independente e não oficial. Fonte: camada Gold (football-data.org). Football data provided by the Football-Data.org API.
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table dim_temporada
+ref table dim_rodada
+ref table dim_calendario
+ref table dim_clube
+ref table dim_adversario
+ref table fato_partidas
+ref table fato_desempenho_clube
+ref table fato_classificacao
+
+ref cultureInfo pt-BR
+

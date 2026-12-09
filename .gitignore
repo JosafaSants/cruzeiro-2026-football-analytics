@@ -36,6 +36,7 @@ logs/
 # --- Power BI (PBIP: versionar definição, não cache/dados locais) ---
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+*.pbix
 *.pbix.bak
 
 # --- SO / IDE ---

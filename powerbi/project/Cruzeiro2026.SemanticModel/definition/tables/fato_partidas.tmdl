@@ -1,0 +1,100 @@
+/// 1 linha por partida (football-data.org). Sem relação com dim_clube: análises por clube usam fato_desempenho_clube.
+table fato_partidas
+	lineageTag: b8818b09-4552-449a-8b5c-310b2e48ee35
+
+	/// Id do football-data.org
+	column partida_id
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: f23b1a7d-08ce-45cb-832c-92b959c5cd99
+		summarizeBy: none
+		sourceColumn: partida_id
+
+	column temporada
+		dataType: int64
+		isHidden
+		lineageTag: 7c13f0fe-26bf-420a-add9-bf05fb3eba9c
+		summarizeBy: none
+		sourceColumn: temporada
+
+	column rodada_id
+		dataType: int64
+		isHidden
+		lineageTag: 2c4f2fe2-520e-4f2f-bc2d-e27691d997be
+		summarizeBy: none
+		sourceColumn: rodada_id
+
+	/// Data local (America/Sao_Paulo)
+	column data
+		dataType: dateTime
+		isHidden
+		formatString: dd/MM/yyyy
+		lineageTag: dd1fbb59-3fec-44c3-bb30-76683d15ffcf
+		sourceColumn: data
+
+	/// Início no horário de Brasília
+	column data_hora_local
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		lineageTag: eff979be-bc44-44a1-9f18-1c16cf8e366f
+		sourceColumn: data_hora_local
+
+	/// FINISHED = encerrado
+	column status
+		dataType: string
+		lineageTag: c1acd1f9-531b-4a68-955d-307a59e0bf11
+		sourceColumn: status
+
+	column mandante_id
+		dataType: int64
+		isHidden
+		lineageTag: 068f9f14-c23f-4f6c-9094-ce45c8877b3b
+		summarizeBy: none
+		sourceColumn: mandante_id
+
+	column visitante_id
+		dataType: int64
+		isHidden
+		lineageTag: 5359a15b-9c8c-4ebf-8293-d33b70ecfc55
+		summarizeBy: none
+		sourceColumn: visitante_id
+
+	/// Placar final do mandante
+	column gols_mandante
+		dataType: int64
+		lineageTag: 7849578a-a64a-457e-8919-d183c104d9a3
+		summarizeBy: none
+		sourceColumn: gols_mandante
+
+	/// Placar final do visitante
+	column gols_visitante
+		dataType: int64
+		lineageTag: 7a0c2db5-a4a9-4058-a625-9943a5ba7554
+		summarizeBy: none
+		sourceColumn: gols_visitante
+
+	/// Placar do 1º tempo do mandante
+	column gols_mandante_intervalo
+		dataType: int64
+		lineageTag: ee7c7112-f576-4873-b668-717f502edcdf
+		summarizeBy: none
+		sourceColumn: gols_mandante_intervalo
+
+	/// Placar do 1º tempo do visitante
+	column gols_visitante_intervalo
+		dataType: int64
+		lineageTag: 6dab1296-3766-4362-896c-065cd9b9b62b
+		summarizeBy: none
+		sourceColumn: gols_visitante_intervalo
+
+	/// Mandante, Empate ou Visitante
+	column resultado
+		dataType: string
+		lineageTag: 1e20685d-ad1c-4149-9ffc-1b6d127816e1
+		sourceColumn: resultado
+
+	partition fato_partidas = m
+		mode: import
+		source = let Fonte = LerGold("fato_partidas"), Colunas = Table.SelectColumns(Fonte, {"partida_id", "temporada", "rodada_id", "data", "data_hora_local", "status", "mandante_id", "visitante_id", "gols_mandante", "gols_visitante", "gols_mandante_intervalo", "gols_visitante_intervalo", "resultado"}), Tipos = Table.TransformColumnTypes(Colunas, {{"partida_id", Int64.Type}, {"temporada", Int64.Type}, {"rodada_id", Int64.Type}, {"data", type date}, {"data_hora_local", type datetime}, {"status", type text}, {"mandante_id", Int64.Type}, {"visitante_id", Int64.Type}, {"gols_mandante", Int64.Type}, {"gols_visitante", Int64.Type}, {"gols_mandante_intervalo", Int64.Type}, {"gols_visitante_intervalo", Int64.Type}, {"resultado", type text}}) in Tipos
+

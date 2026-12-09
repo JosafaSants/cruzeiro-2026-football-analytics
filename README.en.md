@@ -7,7 +7,7 @@
 > the Brazilian Football Confederation (CBF) or any data provider.
 
 > 🚧 **Status (2026-12-09):** the Bronze → Silver → Gold pipelines are complete and tested (Gate 04).
-> The dimensional model is under validation (Gate 05), and the Power BI report has not started yet (Gate 06).
+> The dimensional model is under validation (Gate 05). In Power BI (Gate 06), the semantic model exists; measures and pages do not yet.
 > No sports results are published before the data is validated and the source licenses are confirmed.
 
 ## Context and goal
@@ -33,7 +33,7 @@ flowchart LR
     B -->|main.py silver<br/>Polars| S[(Silver<br/>typed Parquet)]
     S -->|main.py gold<br/>DuckDB SQL| G[(Gold<br/>star schema)]
     G -->|main.py analytics| R[Analysis report]
-    G -.->|planned · Gate 06| PBI[Power BI<br/>PBIP · TMDL · DAX]
+    G -.->|Import · Gate 06 in progress| PBI[Power BI<br/>PBIP · TMDL · DAX]
 ```
 - **Bronze** is incremental and idempotent: one file per request, with a lineage envelope.
 - **Silver** and **Gold** are fully rebuilt on every run and are written only if every data test passes.
@@ -49,7 +49,7 @@ flowchart LR
 | Processing | Polars, DuckDB, Parquet (pyarrow) |
 | Modeling | Star schema in DuckDB SQL (5 dimensions, 5 facts) |
 | Quality | pytest (code and data tests), ruff, mypy `--strict`, GitHub Actions (Python 3.11 and 3.12) |
-| Visualization | Power BI (PBIP, TMDL, DAX): **planned**, not implemented yet |
+| Visualization | Power BI (PBIP, TMDL): semantic model in [`powerbi/`](powerbi/README.md); DAX measures and pages **in development** |
 
 ## Sources and coverage
 | Source | Use | Seasons | License |

@@ -1,0 +1,41 @@
+/// Cópia de dim_clube no papel de adversário (fato_desempenho_clube[adversario_id]). Permite filtrar clube e adversário ao mesmo tempo sem relação inativa.
+table dim_adversario
+	lineageTag: 01eadfcd-acfc-4423-9273-fc6de1c0dffb
+
+	/// Id do football-data.org
+	column adversario_id
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: d9d2d41e-8313-4399-856e-ce4a2418c2a0
+		summarizeBy: none
+		sourceColumn: adversario_id
+
+	/// Nome do adversário
+	column adversario
+		dataType: string
+		lineageTag: 753ac8b3-41df-4245-8599-bac31a346a5d
+		sourceColumn: adversario
+
+	/// Nome curto do adversário
+	column adversario_nome_curto
+		dataType: string
+		lineageTag: 015b3e37-147d-4287-85b3-b12087bd00a9
+		sourceColumn: adversario_nome_curto
+
+	/// Sigla do adversário
+	column adversario_sigla
+		dataType: string
+		lineageTag: a674accb-214a-4a07-8610-ea004b6023c6
+		sourceColumn: adversario_sigla
+
+	/// Verdadeiro quando o adversário é o Cruzeiro
+	column adversario_eh_cruzeiro
+		dataType: boolean
+		lineageTag: 7de501fa-7b1e-40a9-b8b3-07f830059353
+		sourceColumn: adversario_eh_cruzeiro
+
+	partition dim_adversario = m
+		mode: import
+		source = let Fonte = LerGold("dim_clube"), Nomes = Table.RenameColumns(Fonte, {{"clube_id", "adversario_id"}, {"nome", "adversario"}, {"nome_curto", "adversario_nome_curto"}, {"sigla", "adversario_sigla"}, {"eh_cruzeiro", "adversario_eh_cruzeiro"}}), Tipos = Table.TransformColumnTypes(Nomes, {{"adversario_id", Int64.Type}, {"adversario", type text}, {"adversario_nome_curto", type text}, {"adversario_sigla", type text}, {"adversario_eh_cruzeiro", type logical}}) in Tipos
+

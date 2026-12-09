@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Cruzeiro2026"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e4d90f83-dac2-4955-b4d6-01bd5e26c916"
+  }
+}

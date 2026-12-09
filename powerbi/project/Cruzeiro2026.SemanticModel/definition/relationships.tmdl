@@ -1,0 +1,36 @@
+relationship dim_rodada_temporada_dim_temporada_temporada
+	fromColumn: dim_rodada.temporada
+	toColumn: dim_temporada.temporada
+
+relationship fato_partidas_rodada_id_dim_rodada_rodada_id
+	fromColumn: fato_partidas.rodada_id
+	toColumn: dim_rodada.rodada_id
+
+relationship fato_desempenho_clube_rodada_id_dim_rodada_rodada_id
+	fromColumn: fato_desempenho_clube.rodada_id
+	toColumn: dim_rodada.rodada_id
+
+relationship fato_classificacao_rodada_id_dim_rodada_rodada_id
+	fromColumn: fato_classificacao.rodada_id
+	toColumn: dim_rodada.rodada_id
+
+relationship fato_partidas_data_dim_calendario_data
+	fromColumn: fato_partidas.data
+	toColumn: dim_calendario.data
+
+relationship fato_desempenho_clube_data_dim_calendario_data
+	fromColumn: fato_desempenho_clube.data
+	toColumn: dim_calendario.data
+
+relationship fato_desempenho_clube_clube_id_dim_clube_clube_id
+	fromColumn: fato_desempenho_clube.clube_id
+	toColumn: dim_clube.clube_id
+
+relationship fato_classificacao_clube_id_dim_clube_clube_id
+	fromColumn: fato_classificacao.clube_id
+	toColumn: dim_clube.clube_id
+
+relationship fato_desempenho_clube_adversario_id_dim_adversario_adversario_id
+	fromColumn: fato_desempenho_clube.adversario_id
+	toColumn: dim_adversario.adversario_id
+

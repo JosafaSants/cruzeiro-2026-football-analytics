@@ -1,0 +1,77 @@
+/// Rodadas de cada temporada. Gráficos 'por rodada' usam esta tabela; jogos remarcados contam na rodada original.
+table dim_rodada
+	lineageTag: 8ce385ea-45ed-4055-9e8f-bd08621c522f
+
+	/// temporada × 100 + rodada
+	column rodada_id
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 8a9b8702-9c4b-4df9-8475-6b2fbe081048
+		summarizeBy: none
+		sourceColumn: rodada_id
+
+	/// Chave para dim_temporada
+	column temporada
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9c41b3ab-17af-4caa-a240-152c9788974c
+		summarizeBy: none
+		sourceColumn: temporada
+
+	/// Número da rodada (1–38)
+	column rodada
+		dataType: int64
+		lineageTag: b5afc13f-70f8-45ee-8da0-d69739ee5b8a
+		summarizeBy: none
+		sourceColumn: rodada
+
+	/// 1 = rodadas 1–19; 2 = rodadas 20–38
+	column turno
+		dataType: int64
+		lineageTag: d2097533-de0b-4908-8c31-a521d867635a
+		summarizeBy: none
+		sourceColumn: turno
+
+	/// Primeiro jogo da rodada
+	column data_inicio
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 4bec04d5-5171-48df-9e20-51680e8fa9ab
+		sourceColumn: data_inicio
+
+	/// Último jogo da rodada (jogos remarcados alongam esta data)
+	column data_fim
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: a43370b6-2cc9-458e-80d5-6347668601af
+		sourceColumn: data_fim
+
+	/// Jogos da rodada
+	column partidas
+		dataType: int64
+		lineageTag: 5c47bb32-d0d6-4bcc-8938-14ff6aa6d1c3
+		summarizeBy: none
+		sourceColumn: partidas
+
+	/// Navegação por número de rodada
+	hierarchy 'Temporada > Turno > Rodada'
+		lineageTag: ed8fb9b5-4114-4854-aad9-ad9a2f2d2710
+
+		level Temporada
+			lineageTag: e617d277-177e-4280-a0ad-0271d7a60025
+			column: temporada
+
+		level Turno
+			lineageTag: 12cd0907-b068-47c8-8860-370cae00f5be
+			column: turno
+
+		level Rodada
+			lineageTag: 044d208a-bd06-4931-a06c-a511bfc51e5f
+			column: rodada
+
+	partition dim_rodada = m
+		mode: import
+		source = let Fonte = LerGold("dim_rodada"), Tipos = Table.TransformColumnTypes(Fonte, {{"rodada_id", Int64.Type}, {"temporada", Int64.Type}, {"rodada", Int64.Type}, {"turno", Int64.Type}, {"data_inicio", type date}, {"data_fim", type date}, {"partidas", Int64.Type}}) in Tipos
+

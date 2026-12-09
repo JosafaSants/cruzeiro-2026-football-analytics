@@ -1,0 +1,98 @@
+/// Grão clube × partida encerrada (2 linhas por jogo). Base das medidas de jogos, resultados, pontos, gols, mando e intervalo.
+table fato_desempenho_clube
+	lineageTag: 36881214-9a1c-41cb-bea6-b746f9efb112
+
+	column partida_id
+		dataType: int64
+		isHidden
+		lineageTag: c76303c8-1324-45d1-ae86-ee35c111e5cb
+		summarizeBy: none
+		sourceColumn: partida_id
+
+	column temporada
+		dataType: int64
+		isHidden
+		lineageTag: de4f472b-43ae-432d-bf47-c8316c900f67
+		summarizeBy: none
+		sourceColumn: temporada
+
+	column rodada_id
+		dataType: int64
+		isHidden
+		lineageTag: 4840afbe-ee5a-4160-9fc9-5669de5e4266
+		summarizeBy: none
+		sourceColumn: rodada_id
+
+	/// Data local do jogo (eixo cronológico)
+	column data
+		dataType: dateTime
+		isHidden
+		formatString: dd/MM/yyyy
+		lineageTag: be9f2395-6169-4e45-8f31-1ddbcef7c1c2
+		sourceColumn: data
+
+	/// Mandante ou Visitante
+	column mando
+		dataType: string
+		lineageTag: d35f0daa-92ec-4840-b5fa-77cd3fc10383
+		sourceColumn: mando
+
+	column clube_id
+		dataType: int64
+		isHidden
+		lineageTag: 5d45b9ef-a109-4419-8072-820418fd9cad
+		summarizeBy: none
+		sourceColumn: clube_id
+
+	column adversario_id
+		dataType: int64
+		isHidden
+		lineageTag: 60889958-5aab-4642-a211-cfb23cf85fa0
+		summarizeBy: none
+		sourceColumn: adversario_id
+
+	column gols_pro
+		dataType: int64
+		isHidden
+		lineageTag: 5c6ddba9-3ba0-423e-a420-c7ed22159be3
+		summarizeBy: none
+		sourceColumn: gols_pro
+
+	column gols_contra
+		dataType: int64
+		isHidden
+		lineageTag: 23a6575f-083d-4c13-a4cf-e26363d84566
+		summarizeBy: none
+		sourceColumn: gols_contra
+
+	column gols_pro_intervalo
+		dataType: int64
+		isHidden
+		lineageTag: 01681ac8-fc09-42a3-b192-e097b741facb
+		summarizeBy: none
+		sourceColumn: gols_pro_intervalo
+
+	column gols_contra_intervalo
+		dataType: int64
+		isHidden
+		lineageTag: 0360c126-b17c-4946-913d-ada8be038d9a
+		summarizeBy: none
+		sourceColumn: gols_contra_intervalo
+
+	/// V, E ou D
+	column resultado
+		dataType: string
+		lineageTag: 8d0d1b33-8aff-4772-b167-105afc7d8468
+		sourceColumn: resultado
+
+	column pontos
+		dataType: int64
+		isHidden
+		lineageTag: 17f6e4fb-3b20-4deb-8746-d9a651b25f20
+		summarizeBy: none
+		sourceColumn: pontos
+
+	partition fato_desempenho_clube = m
+		mode: import
+		source = let Fonte = LerGold("fato_desempenho_clube"), Tipos = Table.TransformColumnTypes(Fonte, {{"partida_id", Int64.Type}, {"temporada", Int64.Type}, {"rodada_id", Int64.Type}, {"data", type date}, {"mando", type text}, {"clube_id", Int64.Type}, {"adversario_id", Int64.Type}, {"gols_pro", Int64.Type}, {"gols_contra", Int64.Type}, {"gols_pro_intervalo", Int64.Type}, {"gols_contra_intervalo", Int64.Type}, {"resultado", type text}, {"pontos", Int64.Type}}) in Tipos
+

@@ -1,0 +1,8 @@
+/// Pasta com os Parquet da camada Gold (saída de python main.py gold). Único caminho absoluto do modelo: troque aqui ao reproduzir o projeto.
+expression CaminhoGold = "C:\caminho\para\cruzeiro-2026-football-analytics\data\gold" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 155be2f5-d665-4ad9-afe2-26034eb78202
+
+/// Lê um Parquet da Gold pelo nome da tabela (ex.: "dim_clube").
+expression LerGold = (tabela as text) as table => Parquet.Document(File.Contents(CaminhoGold & "\" & tabela & ".parquet"))
+	lineageTag: 8fdc0cf7-be71-46e1-84a1-42c4ed9612b1
+

@@ -93,3 +93,15 @@
 - **DATA-013:** football-data.org exige atribuição e não trata de armazenamento nem redistribuição. Os termos da API-Football não puderam ser lidos (403/404). O openfootball é CC0. Matriz de permissões no ADR 0002. Os dados continuam protegidos.
 - **Gate 05 (MODEL-001):** revisão de grão, chaves, semiaditividade de `fato_classificacao`, papéis de clube e adversário, caminhos de filtro e matriz de disponibilidade em `docs/data_dictionary/gold.md`. Nova coluna `dim_rodada.turno`, também usada por `06_turnos.sql`; os resultados não mudaram.
 - **Validações:** `pytest` 50/50 (1 novo) · `ruff` OK · `mypy --strict` OK · `main.py gold` e `analytics` reexecutados.
+
+### 2026-12-09 — BI-001: projeto PBIP
+- O modelo semântico foi criado pelo MCP `powerbi-authoring-local` no Power BI Desktop e salvo pelo autor como PBIP em `powerbi/project/`.
+- Conteúdo:
+  - parâmetro `CaminhoGold` e função `LerGold`;
+  - 8 tabelas, entre elas `dim_adversario` no papel de adversário;
+  - 9 relações 1:N com filtro numa só direção;
+  - calendário marcado e 2 hierarquias;
+  - medidas implícitas desativadas.
+- Validação no Desktop: as contagens das 8 tabelas são iguais às da Gold, não há órfãos, e o total de pontos filtrado por temporada confere.
+- O MCP não cria páginas nem visuais. As páginas serão feitas no Desktop ou nos arquivos PBIR.
+- O cache de dados e o `.pbix` ficam fora do Git.

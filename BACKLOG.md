@@ -44,7 +44,7 @@ Status: Pendente · Em andamento · Em validação · Concluído · Bloqueado
 | MODEL-001 | Esquema estrela Gold (dimensões e fatos validados contra os campos reais) | Em validação (revisão do Gate 05 em `docs/data_dictionary/gold.md`: grão, semiaditividade, papéis, matriz de disponibilidade; `dim_rodada.turno`) |
 | MODEL-002 | Classificação histórica por rodada com critérios de desempate | Em validação (confere com a CBF na leitura automática, DATA-012; falta o visto do autor) |
 | MODEL-003 | Análises esportivas (desempenho, evolução, ofensivo, defensivo, mando, jogadores, avançadas) | Em andamento (8 análises em `sql/analytics/`; jogadores e xG aguardam os lotes da API-Football) |
-| BI-001 | Projeto PBIP + TMDL + tema azul/branco | Pendente |
+| BI-001 | Projeto PBIP + TMDL + tema azul/branco | Em andamento (modelo semântico em `powerbi/project/`, atualizado no Desktop; falta o tema) |
 | BI-002 | Catálogo de medidas DAX documentadas | Pendente |
 | BI-003 | Páginas do relatório (6, Missão 02) | Pendente |
 | TEST-001 | Testes de dados (unicidade, nulos, relacionamentos, placares, pontuação) | Em validação (`validation/silver.py`, `validation/gold.py`) |

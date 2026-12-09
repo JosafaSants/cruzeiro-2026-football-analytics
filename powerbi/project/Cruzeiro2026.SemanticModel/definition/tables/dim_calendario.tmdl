@@ -1,0 +1,92 @@
+/// Calendário contínuo de 01/01/2023 a 31/12/2026. Tabela de datas do modelo.
+table dim_calendario
+	lineageTag: 02458f19-c421-4ae5-942b-02d7f7f78138
+	dataCategory: Time
+
+	/// Dia
+	column data
+		dataType: dateTime
+		isUnique
+		isKey
+		formatString: dd/MM/yyyy
+		lineageTag: 7add9458-5c0c-45af-94f9-d26b7a5a790b
+		sourceColumn: data
+
+	/// Ano
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 587c1787-7841-4848-8373-c6192ac6a58b
+		summarizeBy: none
+		sourceColumn: ano
+
+	/// Trimestre (1–4)
+	column trimestre
+		dataType: int64
+		lineageTag: 9c59a7ac-4ec4-482d-bfb7-3bfba3844a1f
+		summarizeBy: none
+		sourceColumn: trimestre
+
+	/// Mês (1–12), ordena nome_mes
+	column mes
+		dataType: int64
+		isHidden
+		lineageTag: 580ed832-6720-46ce-99d5-f31bb90e0976
+		summarizeBy: none
+		sourceColumn: mes
+
+	/// janeiro … dezembro
+	column nome_mes
+		dataType: string
+		lineageTag: 7cb8e9fe-9cba-4e96-a64c-13ff6510f12f
+		sourceColumn: nome_mes
+		sortByColumn: mes
+
+	/// Dia do mês
+	column dia
+		dataType: int64
+		lineageTag: 2070bc4f-9aaa-4f64-aef6-95511bcf0142
+		summarizeBy: none
+		sourceColumn: dia
+
+	/// ISO: 1 = segunda … 7 = domingo; ordena nome_dia_semana
+	column dia_semana
+		dataType: int64
+		isHidden
+		lineageTag: c7525637-1612-40a0-a190-39d3a9ca31ee
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+	/// segunda-feira … domingo
+	column nome_dia_semana
+		dataType: string
+		lineageTag: fa7ce558-99a1-4b9e-8b73-c763f37490df
+		sourceColumn: nome_dia_semana
+		sortByColumn: dia_semana
+
+	/// Sábado ou domingo
+	column fim_de_semana
+		dataType: boolean
+		lineageTag: 3b1e2751-93d2-4d6a-86b4-05cada885c55
+		sourceColumn: fim_de_semana
+
+	/// Navegação cronológica
+	hierarchy 'Ano > Mês > Dia'
+		lineageTag: 647d1ae2-910f-4281-b821-915753d7d274
+
+		level Ano
+			lineageTag: adf9e297-8d43-472b-a15c-4461c6ebe1cb
+			column: ano
+
+		level Mês
+			lineageTag: 04fab524-2b29-43a6-840d-5249628f7820
+			column: nome_mes
+
+		level Dia
+			lineageTag: dea2485c-90e2-4290-a993-ad3355fa4f16
+			column: data
+
+	partition dim_calendario = m
+		mode: import
+		source = let Fonte = LerGold("dim_calendario"), Tipos = Table.TransformColumnTypes(Fonte, {{"data", type date}, {"ano", Int64.Type}, {"trimestre", Int64.Type}, {"mes", Int64.Type}, {"nome_mes", type text}, {"dia", Int64.Type}, {"dia_semana", Int64.Type}, {"nome_dia_semana", type text}, {"fim_de_semana", type logical}}) in Tipos
+

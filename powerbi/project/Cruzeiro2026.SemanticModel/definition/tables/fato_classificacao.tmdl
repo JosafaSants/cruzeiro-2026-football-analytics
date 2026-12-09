@@ -1,0 +1,120 @@
+/// SNAPSHOT ACUMULADO clube × rodada. Semiaditivo: nunca somar entre rodadas; medidas leem a última rodada do contexto.
+table fato_classificacao
+	lineageTag: 88fb930e-98ab-4c2b-b7e1-82e4678bf765
+
+	column rodada_id
+		dataType: int64
+		isHidden
+		lineageTag: 2b2711a0-3301-4a06-b6aa-fd2a95a94b60
+		summarizeBy: none
+		sourceColumn: rodada_id
+
+	column temporada
+		dataType: int64
+		isHidden
+		lineageTag: 4fb785ff-810f-4a4e-a407-4908ca7596dd
+		summarizeBy: none
+		sourceColumn: temporada
+
+	column rodada
+		dataType: int64
+		isHidden
+		lineageTag: 08cb5b21-36a5-4315-a07a-75eb17d2edd7
+		summarizeBy: none
+		sourceColumn: rodada
+
+	column clube_id
+		dataType: int64
+		isHidden
+		lineageTag: d59fac6e-449a-4a31-b6ba-eea137d72c1d
+		summarizeBy: none
+		sourceColumn: clube_id
+
+	column posicao
+		dataType: int64
+		isHidden
+		lineageTag: e7cf6861-302c-4f66-a390-1d0166d8097e
+		summarizeBy: none
+		sourceColumn: posicao
+
+	column jogos
+		dataType: int64
+		isHidden
+		lineageTag: c9f48602-ae3a-497a-8291-2b5b593118c1
+		summarizeBy: none
+		sourceColumn: jogos
+
+	column pontos
+		dataType: int64
+		isHidden
+		lineageTag: 1355370a-8afb-43dd-8a40-921fe7608433
+		summarizeBy: none
+		sourceColumn: pontos
+
+	column vitorias
+		dataType: int64
+		isHidden
+		lineageTag: 55eae10e-2f1f-450a-a5d5-998da51d7583
+		summarizeBy: none
+		sourceColumn: vitorias
+
+	column empates
+		dataType: int64
+		isHidden
+		lineageTag: 9f1bc33e-adce-4378-b18f-45c54476eefe
+		summarizeBy: none
+		sourceColumn: empates
+
+	column derrotas
+		dataType: int64
+		isHidden
+		lineageTag: 0f6d9b00-6d77-4e8e-946f-f2dae0b71312
+		summarizeBy: none
+		sourceColumn: derrotas
+
+	column gols_pro
+		dataType: int64
+		isHidden
+		lineageTag: 88ac7665-a11c-4cb3-8777-c577b12e9129
+		summarizeBy: none
+		sourceColumn: gols_pro
+
+	column gols_contra
+		dataType: int64
+		isHidden
+		lineageTag: 8de92f45-94d1-4ac6-8e45-c1661faf649d
+		summarizeBy: none
+		sourceColumn: gols_contra
+
+	column saldo
+		dataType: int64
+		isHidden
+		lineageTag: 9e5b825c-255b-4410-aaa3-2f1e1165affa
+		summarizeBy: none
+		sourceColumn: saldo
+
+	column aproveitamento
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: 72fef614-09b3-4d37-b979-fdd826a91241
+		summarizeBy: none
+		sourceColumn: aproveitamento
+
+	column pontos_confronto_direto
+		dataType: int64
+		isHidden
+		lineageTag: bd3b7f05-bc59-49b6-9fd4-06df619f079e
+		summarizeBy: none
+		sourceColumn: pontos_confronto_direto
+
+	/// Empate que só cartões ou sorteio resolveriam: posição compartilhada
+	column desempate_indisponivel
+		dataType: boolean
+		lineageTag: 70ae5eeb-aff1-4836-a995-19b8a9d9d710
+		sourceColumn: desempate_indisponivel
+
+	partition fato_classificacao = m
+		mode: import
+		source = let Fonte = LerGold("fato_classificacao"), Tipos = Table.TransformColumnTypes(Fonte, {{"rodada_id", Int64.Type}, {"temporada", Int64.Type}, {"rodada", Int64.Type}, {"clube_id", Int64.Type}, {"posicao", Int64.Type}, {"jogos", Int64.Type}, {"pontos", Int64.Type}, {"vitorias", Int64.Type}, {"empates", Int64.Type}, {"derrotas", Int64.Type}, {"gols_pro", Int64.Type}, {"gols_contra", Int64.Type}, {"saldo", Int64.Type}, {"aproveitamento", type number}, {"pontos_confronto_direto", Int64.Type}, {"desempate_indisponivel", type logical}}) in Tipos
+

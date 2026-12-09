@@ -1,0 +1,52 @@
+/// Temporadas do Brasileirão Série A (2023–2026). Fonte: Gold (football-data.org).
+table dim_temporada
+	lineageTag: 50b02936-7024-4152-8e61-a516415d8b60
+
+	/// Ano da temporada
+	column temporada
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 57367ff5-22a6-4a29-9719-7a5346d55477
+		summarizeBy: none
+		sourceColumn: temporada
+
+	/// Data local do primeiro jogo
+	column data_inicio
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 4b87570d-3908-4e86-a62b-7d35fa219443
+		sourceColumn: data_inicio
+
+	/// Data local do último jogo
+	column data_fim
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: e6fca65d-998a-45f7-bdaa-c59aa44f5cfc
+		sourceColumn: data_fim
+
+	/// Rodadas distintas
+	column rodadas
+		dataType: int64
+		lineageTag: 3b71fbce-0588-4294-9139-e6c4636b021c
+		summarizeBy: none
+		sourceColumn: rodadas
+
+	/// Total de jogos
+	column partidas
+		dataType: int64
+		lineageTag: 4713a490-d847-44a1-8121-3a8b3e9ef4fc
+		summarizeBy: none
+		sourceColumn: partidas
+
+	/// Jogos com status FINISHED
+	column partidas_encerradas
+		dataType: int64
+		lineageTag: 43da19ef-4545-4e2b-a543-5f49a1bd00c8
+		summarizeBy: none
+		sourceColumn: partidas_encerradas
+
+	partition dim_temporada = m
+		mode: import
+		source = let Fonte = LerGold("dim_temporada"), Tipos = Table.TransformColumnTypes(Fonte, {{"temporada", Int64.Type}, {"data_inicio", type date}, {"data_fim", type date}, {"rodadas", Int64.Type}, {"partidas", Int64.Type}, {"partidas_encerradas", Int64.Type}}) in Tipos
+

@@ -7,7 +7,7 @@
 > com a CBF nem com os provedores de dados utilizados.
 
 > 🚧 **Status (2026-12-09):** pipelines Bronze → Silver → Gold concluídos e testados (Gate 04).
-> A modelagem dimensional está em validação (Gate 05), e o Power BI ainda não foi iniciado (Gate 06).
+> A modelagem dimensional está em validação (Gate 05). No Power BI (Gate 06), o modelo semântico já existe; as medidas e as páginas, ainda não.
 > Nenhum resultado esportivo é publicado antes da validação e da confirmação das licenças das fontes.
 
 ## Contexto e objetivo
@@ -33,7 +33,7 @@ flowchart LR
     B -->|main.py silver<br/>Polars| S[(Silver<br/>Parquet tipado)]
     S -->|main.py gold<br/>SQL DuckDB| G[(Gold<br/>esquema estrela)]
     G -->|main.py analytics| R[Relatório de análises]
-    G -.->|planejado · Gate 06| PBI[Power BI<br/>PBIP · TMDL · DAX]
+    G -.->|Import · Gate 06 em andamento| PBI[Power BI<br/>PBIP · TMDL · DAX]
 ```
 - **Bronze** é incremental e idempotente: guarda um arquivo por requisição, com envelope de linhagem.
 - **Silver** e **Gold** são reconstruídas por completo a cada execução e só são gravadas se todos os testes de dados passarem.
@@ -49,7 +49,7 @@ flowchart LR
 | Processamento | Polars, DuckDB, Parquet (pyarrow) |
 | Modelagem | Esquema estrela em SQL DuckDB (5 dimensões, 5 fatos) |
 | Qualidade | pytest (testes de código e de dados), ruff, mypy `--strict`, GitHub Actions (Python 3.11 e 3.12) |
-| Visualização | Power BI (PBIP, TMDL, DAX): **planejado**, ainda não implementado |
+| Visualização | Power BI (PBIP, TMDL): modelo semântico em [`powerbi/`](powerbi/README.md); medidas DAX e páginas **em desenvolvimento** |
 
 ## Fontes e cobertura
 | Fonte | Uso | Temporadas | Licença |

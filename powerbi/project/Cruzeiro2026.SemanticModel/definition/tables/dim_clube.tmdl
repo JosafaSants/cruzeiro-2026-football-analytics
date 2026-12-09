@@ -1,0 +1,41 @@
+/// Clubes (id do football-data.org). Papel: clube da linha em fato_desempenho_clube e fato_classificacao.
+table dim_clube
+	lineageTag: 98339d88-7175-48d4-94e2-a43971cc1307
+
+	/// Id do football-data.org
+	column clube_id
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 4f2e76e1-2141-4d1e-b0e9-5a5658e21a35
+		summarizeBy: none
+		sourceColumn: clube_id
+
+	/// Nome no football-data.org
+	column nome
+		dataType: string
+		lineageTag: 31a8dd9a-cdfa-42bc-b059-cbcf64c712c1
+		sourceColumn: nome
+
+	/// Nome curto no football-data.org
+	column nome_curto
+		dataType: string
+		lineageTag: 91d6e7a3-3760-4817-b694-680e0789b4d6
+		sourceColumn: nome_curto
+
+	/// Sigla de três letras
+	column sigla
+		dataType: string
+		lineageTag: 1a6c673c-872c-4805-a659-45bd2817ad76
+		sourceColumn: sigla
+
+	/// Verdadeiro só para o Cruzeiro
+	column eh_cruzeiro
+		dataType: boolean
+		lineageTag: efb23948-351b-4980-8fe7-c7f5e38dd161
+		sourceColumn: eh_cruzeiro
+
+	partition dim_clube = m
+		mode: import
+		source = let Fonte = LerGold("dim_clube"), Tipos = Table.TransformColumnTypes(Fonte, {{"clube_id", Int64.Type}, {"nome", type text}, {"nome_curto", type text}, {"sigla", type text}, {"eh_cruzeiro", type logical}}) in Tipos
+
