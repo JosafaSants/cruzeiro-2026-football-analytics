@@ -29,8 +29,7 @@ erDiagram
     dim_jogador ||--o{ fato_desempenho_jogador : jogador_af_id
 ```
 
-- **Relações ativas no Power BI:** use `fato_desempenho_clube.clube_id` e `fato_classificacao.clube_id` como relações ativas com `dim_clube`.
-- **Papéis de clube em `fato_partidas`:** `mandante_id`, `visitante_id` e `fato_desempenho_clube.adversario_id` são papéis de `dim_clube`, ligados por relações inativas ou por cópias da dimensão.
+O modelo semântico do Power BI segue a seção "Revisão do modelo (Gate 05)" ao fim deste documento.
 
 ## Dimensões
 
@@ -47,6 +46,7 @@ erDiagram
 |---|---|---|
 | rodada_id | BIGINT | `temporada × 100 + rodada` (ex.: 202638) |
 | temporada, rodada | BIGINT | Temporada e número da rodada (1–38) |
+| turno | INTEGER | 1 = rodadas 1–19 · 2 = rodadas 20–38 (pelo número da rodada) |
 | data_inicio, data_fim | DATE | Primeiro e último jogo da rodada; jogos remarcados alongam `data_fim` |
 | partidas | BIGINT | Jogos da rodada (10) |
 
@@ -169,3 +169,66 @@ Estatísticas por jogador e partida nos jogos do Cruzeiro detalhados pela API-Fo
 | Estatísticas de clube (xG, posse, finalizações) | Só jogos do Cruzeiro detalhados | `silver.af_estatisticas_clube` |
 | Cartões da liga (critérios 5 e 6 de desempate) | Sem fonte | — |
 | Estatísticas, eventos e escalações de 2025–2026 | Plano gratuito da API-Football cobre só até 2024 (ADR 0003) | — |
+
+## Revisão do modelo (Gate 05, 2026-12-09)
+
+### Granularidade e tipo de cada fato
+| Fato | Grão | Tipo | Como agregar |
+|---|---|---|---|
+| `fato_partidas` | 1 partida | Transação | Contar e somar livremente |
+| `fato_desempenho_clube` | 1 clube × 1 partida encerrada | Transação | Somar livremente. É a **base das medidas** (jogos, V/E/D, pontos, gols, mando, intervalo) |
+| `fato_classificacao` | 1 clube × 1 rodada (snapshot acumulado) | **Snapshot acumulado (semiaditivo)** | **Nunca somar entre rodadas.** Ler só a última rodada do contexto (`MAX(dim_rodada[rodada])`). Pode somar entre clubes dentro de uma rodada, se fizer sentido |
+| `fato_eventos` | 1 evento | Transação | Só 2023–2024, só jogos do Cruzeiro detalhados |
+| `fato_desempenho_jogador` | 1 jogador × 1 partida | Transação | Idem |
+
+### Chaves e integridade
+- As chaves primárias e todas as relações abaixo são testadas a cada `python main.py gold` (`validation/gold.py`): unicidade, nulos e órfãos. Se algum teste falha, nada é gravado.
+- `fato_eventos.jogador_af_id` e `fato_desempenho_jogador.jogador_af_id` podem ser nulos (jogador sem cadastro na fonte). No Power BI, essas linhas aparecem no membro em branco da dimensão.
+
+### Modelo semântico do Power BI (decisões)
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Esquema | Estrela com um floco: `dim_temporada` → `dim_rodada` → fatos | Temporada e rodada são hierarquia natural |
+| Clube × adversário (papéis) | **Duas tabelas:** `dim_clube` (ativa em `fato_desempenho_clube.clube_id` e `fato_classificacao.clube_id`) e `dim_adversario`, cópia de `dim_clube` no Power Query (ativa em `fato_desempenho_clube.adversario_id`). Sem relações inativas nem `USERELATIONSHIP` | Segmentar por clube e por adversário ao mesmo tempo, sem caminho ambíguo |
+| Mandante e visitante | **Não** relacionar `fato_partidas` com `dim_clube`. O mando é a coluna `fato_desempenho_clube[mando]` | Evita dois caminhos de `dim_clube` até a partida; toda análise de clube parte de `fato_desempenho_clube` |
+| `fato_partidas` | Relacionada só com `dim_rodada` e `dim_calendario`. Usada para totais da liga e lista de jogos | Mesmo motivo |
+| `fato_classificacao` | Relacionada com `dim_rodada` e `dim_clube`. **Sem** relação com `dim_calendario`: é por rodada, não por data | Snapshot por rodada |
+| Calendário | `dim_calendario` marcada como tabela de datas. Não se liga a `dim_rodada` | Um único caminho de data até cada fato |
+| Rodada × cronologia | Gráficos "por rodada" usam `dim_rodada[rodada]`; gráficos "cronológicos" usam `fato_desempenho_clube[data]`. Jogos remarcados ficam na rodada original e na data real | Diferenciar as duas evoluções |
+| Direção de filtro | Única (dimensão → fato) em todas as relações; cardinalidade 1:N | Sem ambiguidade |
+| Turno | Coluna `dim_rodada[turno]` | Mesma regra no SQL e no DAX |
+| Jogadores e eventos | Fora da primeira versão do relatório; entram quando os lotes da API-Football terminarem | Cobertura parcial (22/76 jogos) |
+
+### Matriz de disponibilidade dos indicadores
+✅ disponível para a liga inteira · 🟡 parcial (só jogos do Cruzeiro detalhados) · ❌ indisponível (BLANK no Power BI, nunca zero).
+
+| Indicador | Fonte | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|
+| Jogos, V/E/D, pontos, aproveitamento | football-data.org | ✅ | ✅ | ✅ | ✅ |
+| Gols pró, contra e saldo | football-data.org | ✅ | ✅ | ✅ | ✅ |
+| Gols por tempo (1º e 2º) | football-data.org (placar do intervalo) | ✅ | ✅ | ✅ | ✅ |
+| Placar do intervalo × resultado final | football-data.org | ✅ | ✅ | ✅ | ✅ |
+| Classificação por rodada e posição | Gold (`fato_classificacao`) | ✅ | ✅ | ✅ | ✅ |
+| Mando (casa e fora) | football-data.org | ✅ | ✅ | ✅ | ✅ |
+| Desempate por cartões ou sorteio | — | ❌ | ❌ | ❌ | ❌ |
+| Gols por minuto e primeiro gol | API-Football (eventos) | 🟡 22/38 | 🟡 0/38 | ❌ | ❌ |
+| Cartões | API-Football (eventos) | 🟡 22/38 | 🟡 0/38 | ❌ | ❌ |
+| Finalizações, posse e escanteios | API-Football (estatísticas de clube, só na Silver) | 🟡 22/38 | 🟡 0/38 | ❌ | ❌ |
+| xG | API-Football (`expected_goals`, só na Silver) | 🟡 22/38 | 🟡 0/38 | ❌ | ❌ |
+| Escalações, minutos e notas de jogadores | API-Football | 🟡 22/38 | 🟡 0/38 | ❌ | ❌ |
+| Artilharia agregada da temporada | football-data.org (`/scorers`, só na Silver) | ✅ | ✅ | ✅ | ✅ |
+| Árbitro e estádio | — (sem cobertura da liga) | ❌ | ❌ | ❌ | ❌ |
+
+Contagens 🟡 = jogos do Cruzeiro detalhados em 2026-12-09 (ENG-003). Um indicador 🟡 não entra em comparação com a liga.
+
+### Status do Gate 05
+- **Requisitos técnicos atendidos:**
+  - granularidade, chaves e integridade testadas;
+  - regra de classificação documentada;
+  - decisões do modelo semântico registradas;
+  - matriz de disponibilidade;
+  - recálculo independente dos achados conferido.
+- **Pendente:**
+  - visto do autor na conferência com a CBF (DATA-012);
+  - segunda fonte do placar do intervalo para 2024 e para parte de 2026;
+  - aprovação do gate.

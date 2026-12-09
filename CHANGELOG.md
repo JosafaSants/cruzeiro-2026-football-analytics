@@ -4,6 +4,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Unreleased]
 ### Adicionado
+- Coluna `turno` em `dim_rodada`, usada também pela análise de turnos (Gate 05).
+- Revisão do modelo dimensional, decisões do modelo semântico e matriz de disponibilidade dos indicadores (`docs/data_dictionary/gold.md`).
+- Validação das classificações e dos achados (DATA-012, `docs/data_quality/validacao_data012.md`) e matriz de licenças por fonte (DATA-013, ADR 0002).
+
+### Alterado
+- READMEs (pt/en) atualizados com o estado real do projeto (DOC-002).
+- `source_evaluation.md`: contagem do openfootball e disponibilidade de xG corrigidas.
 - Ingestão Bronze idempotente (`python main.py ingest`) para football-data.org, API-Football e openfootball, com envelope de linhagem e teto de requisições (Etapa 03).
 - EDA inicial, relatório de qualidade e dicionário preliminar da Bronze (Etapa 03).
 - ADRs 0003 (fontes de dados) e 0004 (Parquet + DuckDB) e a arquitetura em `docs/architecture/overview.md`.

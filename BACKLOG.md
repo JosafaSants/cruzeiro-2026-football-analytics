@@ -34,18 +34,21 @@ Status: Pendente · Em andamento · Em validação · Concluído · Bloqueado
 |---|---|---|
 | DATA-010 | EDA: volumes, chaves, nulos, duplicidades, divergências, cobertura | Concluído (`docs/data_quality/initial_report.md`) |
 | DATA-011 | Relatório de qualidade inicial + dicionário preliminar | Concluído (`docs/data_dictionary/bronze_preliminary.md`) |
+| DATA-012 | Validar classificações finais (CBF) e achados preliminares | Em validação (`docs/data_quality/validacao_data012.md`; 80/80 linhas conferem na leitura automática; falta o visto do autor e o placar do intervalo de 2024) |
+| DATA-013 | Investigar licenças de acesso, exibição e redistribuição por fonte | Bloqueado (ADR 0002; termos da API-Football inacessíveis sem login: o autor precisa lê-los) |
 | ENG-001 | ADR de arquitetura Medallion (Parquet + DuckDB; avaliar Delta Lake) | Concluído (ADR 0004, `docs/architecture/overview.md`) |
 | ENG-002 | Cliente HTTP com rate limit, retry/backoff, paginação | Concluído (`ingestion/http.py`, testes) |
 | ENG-003 | Ingestão Bronze com linhagem e registro de execução | Em andamento (API-Football: 22/76 jogos do Cruzeiro, lotes de 20) |
 | ENG-004 | Transformações Silver (tipagem, dedup, normalização de IDs) | Concluído (`python main.py silver`, 10 tabelas, `tests/test_silver.py`) |
 | ENG-005 | Cargas incrementais idempotentes + reprocessamento | Concluído (Bronze incremental; Silver e Gold reconstruídas por completo) |
-| MODEL-001 | Esquema estrela Gold (dimensões e fatos validados contra os campos reais) | Em validação (`python main.py gold`, `sql/gold/`, `tests/test_gold.py`, `docs/data_dictionary/gold.md`) |
-| MODEL-002 | Classificação histórica por rodada com critérios de desempate | Em validação (`docs/business_rules/classificacao.md`; falta conferir com a CBF) |
+| MODEL-001 | Esquema estrela Gold (dimensões e fatos validados contra os campos reais) | Em validação (revisão do Gate 05 em `docs/data_dictionary/gold.md`: grão, semiaditividade, papéis, matriz de disponibilidade; `dim_rodada.turno`) |
+| MODEL-002 | Classificação histórica por rodada com critérios de desempate | Em validação (confere com a CBF na leitura automática, DATA-012; falta o visto do autor) |
 | MODEL-003 | Análises esportivas (desempenho, evolução, ofensivo, defensivo, mando, jogadores, avançadas) | Em andamento (8 análises em `sql/analytics/`; jogadores e xG aguardam os lotes da API-Football) |
 | BI-001 | Projeto PBIP + TMDL + tema azul/branco | Pendente |
 | BI-002 | Catálogo de medidas DAX documentadas | Pendente |
-| BI-003 | Páginas do relatório (até 7) | Pendente |
+| BI-003 | Páginas do relatório (6, Missão 02) | Pendente |
 | TEST-001 | Testes de dados (unicidade, nulos, relacionamentos, placares, pontuação) | Em validação (`validation/silver.py`, `validation/gold.py`) |
 | TEST-002 | Reconciliação DAX × SQL | Pendente |
 | DOC-001 | Documentação completa (arquitetura, dicionário, ADRs, guia de reprodução) | Pendente |
+| DOC-002 | Atualizar documentação pública (READMEs, status, fontes, licenças, comandos) | Concluído (2026-12-09) |
 | BRAND-001 | Materiais dos 10 posts LinkedIn (sem descobertas antecipadas) | Pendente |

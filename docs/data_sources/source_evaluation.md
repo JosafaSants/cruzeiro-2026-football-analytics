@@ -1,7 +1,7 @@
 # Avaliação das fontes de dados (Etapa 02 / DATA-001…006)
 
 - **Data da investigação:** 2026-12-06
-- **Status:** concluída, aguardando a decisão de escopo do Gate 02 (ver seção 6).
+- **Status:** concluída; decisão no ADR 0003 (opção A). Correções de 2026-12-09 (DOC-002): contagem do openfootball e xG, marcadas com *Correção*.
 - **Evidências reproduzíveis:** `scripts/probe_sources.py` e `docs/data_sources/evidence/*.json`.
   Os arquivos de evidência guardam apenas metadados (contagens e nomes de campos), sem dados brutos.
 
@@ -15,7 +15,7 @@
    Portanto, as estatísticas detalhadas de 2026 não estão disponíveis em nenhuma fonte gratuita com termos claros.
 3. Os dois datasets do GitHub (**brasileirao-dataset** e **quintalinha-dados**) **não têm licença** e obtêm 2024–2026 de endpoints não oficiais do Sofascore e da ESPN.
    **Não são recomendados** para ingestão.
-4. **openfootball** (CC0, domínio público) serve para validar placares de forma cruzada. Seu 2026 está incompleto: 277 de 380 jogos.
+4. **openfootball** (CC0, domínio público) serve para validar placares de forma cruzada. *Correção:* os arquivos listam os 380 jogos de cada temporada, mas nem todos têm placar. Em 2025, 353 jogos têm placar final e do intervalo, e 27 só o final. Em 2026 (extração de 06/12), 261 têm final e intervalo, 16 só o final e 103 nenhum placar. A Silver compara só os jogos com os dois placares: 353 em 2025 e 261 em 2026.
 5. Os **termos da CBF** proíbem reprodução e distribuição. A CBF serve apenas como referência manual de conferência, sem armazenar nem publicar seus dados.
 
 ## 2. Matriz comparativa
@@ -27,8 +27,8 @@
 | Testado | ✅ | ✅ | ✅ (metadados) | ✅ (estrutura) | ✅ | Termos lidos |
 | Série A 2023 | 380/380 | 380/380 | Sim | Desde 2012 (histórico) | Só `.txt` (repo `brazil`) | — |
 | Série A 2024 | 380/380 | 380/380 | Sim | Sim | Só `.txt` | — |
-| Série A 2025 | 380/380 | ❌ bloqueada no plano gratuito | Sim | Sim | 380/380 | — |
-| Série A 2026 | **380/380** (encerrada) | ❌ bloqueada no plano gratuito | Sim | 380/380 | **277/380** | — |
+| Série A 2025 | 380/380 | ❌ bloqueada no plano gratuito | Sim | Sim | 380/380 com placar final (353 com intervalo) | — |
+| Série A 2026 | **380/380** (encerrada) | ❌ bloqueada no plano gratuito | Sim | 380/380 | **277/380** com placar final (261 com intervalo) | — |
 | Placar final / 1º tempo | ✅ / ✅ | ✅ / ✅ (2023–2024) | ✅ / — | ✅ / ✅ | ✅ / ✅ | ✅ |
 | Árbitro | Parcial (2023 e 2026) | ✅ (2023–2024) | — | ✅ | — | ✅ (súmulas) |
 | Estádio | ✅ (detalhe da partida) | ✅ (2023–2024) | ✅ | ✅ | — | ✅ |
@@ -37,7 +37,7 @@
 | Cartões | ❌ | ✅ (2023–2024) | ✅ | ✅ | — | ✅ |
 | Escalações / formação | ❌ | ✅ (2023–2024) | ✅ (2024+) | ✅ | — | ✅ |
 | Finalizações / posse | ❌ | ✅ (2023–2024) | ✅ | ✅ | — | — |
-| xG | ❌ | Não verificado (consumiria cota) | ❌ | ❌ | ❌ | ❌ |
+| xG | ❌ | *Correção:* ✅ `expected_goals` nas estatísticas da partida (2023; 2024 ainda não baixado) | ❌ | ❌ | ❌ | ❌ |
 | Técnicos | ❌ | ✅ (endpoint `coachs`) | ✅ | — | — | — |
 | Limite de uso | 10 req/min (observado no cabeçalho) | 100 req/dia e 10 req/min (observado no cabeçalho) | — | — | — | — |
 | Origem dos dados | Própria | Própria | Adão Duque (2003–2023) + **API não oficial do Sofascore** (2024+) | openfootball + **ESPN** + football-data.co.uk | Comunidade | Oficial |
@@ -76,7 +76,7 @@ Legenda: ✅ disponível · ❌ indisponível · ⏳ pendente de teste · ❓ n�
 
 ### openfootball (football.json / brazil)
 - Licença CC0-1.0.
-- `2025/br.1.json`: 380/380 jogos com placar final e do 1º tempo. `2026/br.1.json`: 277/380, último jogo do Cruzeiro na 28ª rodada.
+- `2025/br.1.json`: 380 jogos, 353 com placar final e do 1º tempo e 27 só com o final. `2026/br.1.json`: 380 jogos listados, 277 com placar (261 com o do 1º tempo); na extração, o último jogo do Cruzeiro com placar era da 28ª rodada.
 - 2023 e 2024 existem apenas como texto (`openfootball/brazil/2023_br1.txt`, `2024_br1.txt`).
 
 ### CBF
@@ -91,7 +91,7 @@ Legenda: ✅ disponível · ❌ indisponível · ⏳ pendente de teste · ❓ n�
   - gols por minuto, cartões e escalações;
   - minutos jogados e métricas por 90 minutos.
   Esses indicadores existem para 2023 e 2024 (API-Football gratuita).
-- **xG**: nenhuma fonte gratuita confirmada. Será marcado como indisponível.
+- **xG**: *Correção:* a API-Football gratuita traz `expected_goals` nas estatísticas da partida em 2023, conferido no EDA (`docs/data_quality/initial_report.md`), e em 2024 se espera o mesmo. Hoje há xG em 22 dos 38 jogos do Cruzeiro em 2023. Em 2025–2026 o xG é indisponível.
 - Os nomes de clubes variam entre fontes (ex.: "Cruzeiro EC" × "Cruzeiro"). A Silver precisará de uma tabela de mapeamento testada.
 
 ## 5. O que 2026 permite analisar com o nível de partida

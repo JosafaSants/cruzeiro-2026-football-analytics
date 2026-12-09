@@ -1,8 +1,8 @@
 # Progresso
 
 ## Situação atual
-- **Etapa:** 07 — Análises esportivas · **Gate 04:** aprovado em 2026-12-07 (pipelines Bronze, Silver e Gold).
-- **Última atualização:** 2026-12-07.
+- **Etapa:** Missão 02. Fechamento do Gate 05 e preparação do Gate 06 (Power BI) · **Gate 04:** aprovado em 2026-12-07.
+- **Última atualização:** 2026-12-09.
 
 ## Gates
 | Gate | Descrição | Status |
@@ -11,7 +11,7 @@
 | 02 | Fontes de dados investigadas e validadas | Concluído |
 | 03 | EDA e arquitetura | Concluído |
 | 04 | Pipelines implementados e testados | Concluído |
-| 05 | Modelagem dimensional e indicadores | Pendente |
+| 05 | Modelagem dimensional e indicadores | Em validação |
 | 06 | Power BI funcional e validado | Pendente |
 | 07 | Documentação e portfólio | Pendente |
 | 08 | Publicação | Pendente |
@@ -86,3 +86,10 @@
 - Os resultados ficam num relatório local, `data/analytics/relatorio_analises.md` (fora do Git), até o Gate 05. Método em `docs/methodology/analises.md`.
 - Decisão do autor: jogadores e xG aguardam os lotes restantes da API-Football.
 - Validações: `ruff` OK · `mypy --strict` OK · `pytest` 49/49 (4 novos).
+
+### 2026-12-09 — Missão 02, etapas A–D
+- **DOC-002:** READMEs (pt/en) reescritos, com URL de clonagem, status real dos gates, tecnologias implementadas, comandos reais, cobertura, limitações, licenças e ausência do Power BI. Correções em `source_evaluation.md` (contagem do openfootball; xG presente na API-Football 2023) e status dos ADRs 0001 e 0002.
+- **DATA-012:** tabela final da Gold × páginas da CBF (leitura, sem armazenar). 80/80 linhas conferem em P, J, V, E, D, GP, GC e SG. A única diferença de posição é a esperada (D1: Grêmio × Mirassol, 2026). 2023–2025 foram lidas por resumo automático, então a conferência do autor é obrigatória. Os 10 achados preliminares foram recalculados em Python puro a partir da Silver e todos conferem. O placar do intervalo ainda não tem segunda fonte em 2024 e em 11 jogos de 2026. Números em `data/validation/` (fora do Git).
+- **DATA-013:** football-data.org exige atribuição e não trata de armazenamento nem redistribuição. Os termos da API-Football não puderam ser lidos (403/404). O openfootball é CC0. Matriz de permissões no ADR 0002. Os dados continuam protegidos.
+- **Gate 05 (MODEL-001):** revisão de grão, chaves, semiaditividade de `fato_classificacao`, papéis de clube e adversário, caminhos de filtro e matriz de disponibilidade em `docs/data_dictionary/gold.md`. Nova coluna `dim_rodada.turno`, também usada por `06_turnos.sql`; os resultados não mudaram.
+- **Validações:** `pytest` 50/50 (1 novo) · `ruff` OK · `mypy --strict` OK · `main.py gold` e `analytics` reexecutados.

@@ -1,6 +1,6 @@
 # ADR 0001 — Stack e estrutura inicial
 
-- **Status:** Proposto (Gate 01)
+- **Status:** Aceito (Gate 01). O item 7 foi decidido no ADR 0004: Parquet + DuckDB, sem Delta Lake.
 - **Data:** 2026-12-06
 
 ## Contexto

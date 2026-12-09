@@ -11,7 +11,7 @@
 |---|---|
 | Repositório público | 1 |
 | Temporadas analisadas | 4 (2023–2026) |
-| Páginas Power BI | até 7 |
+| Páginas Power BI | 6 (Missão 02, 2026-12-09) |
 | Pipelines automatizados e idempotentes | todos os da ingestão à Gold |
 | Publicações LinkedIn preparadas | 10 |
 
@@ -31,6 +31,12 @@
 | 11 | Documentação profissional | Gate 07 | DOC |
 | 12 | Personal branding / LinkedIn | Gate 07 | BRAND |
 | — | Publicação | Gate 08 | — |
+
+## Prioridades (Missão 02, 2026-12-09)
+- Concluir o Gate 05 e iniciar o Gate 06 com os dados confiáveis da Gold.
+- Sem APIs pagas, novas tecnologias ou expansão da arquitetura sem necessidade comprovada.
+- A falta de estatísticas avançadas em 2026 e a carga incompleta da API-Football de 2023–2024 não bloqueiam o Power BI.
+- Páginas do relatório: Visão Geral, Evolução da Campanha, Ataque e Defesa, Adversários e Mando, Comparação Histórica e Capacidade de Reação.
 
 ## Riscos principais
 | Risco | Impacto | Mitigação |

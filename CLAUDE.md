@@ -27,13 +27,15 @@
 - Mineiro, Copa do Brasil e competições internacionais: fora do escopo atual.
 - **Fontes (ADR 0003):** football-data.org (partidas 2023–2026), API-Football gratuita (estatísticas/eventos/jogadores 2023–2024), openfootball (validação). Em 2026, indicadores de estatísticas, eventos ou escalações = indisponíveis.
 
-## Arquitetura (alvo, sujeita ao Gate 03)
-Fontes públicas → ingestão Python (httpx + tenacity) → **Bronze** (bruto + linhagem) → **Silver** (Polars/DuckDB, Parquet tipado) → **Gold** (esquema estrela em Parquet + DuckDB) → Power BI (PBIP/TMDL, Import).
+## Arquitetura (aprovada no Gate 03; pipelines no Gate 04)
+Fontes públicas → ingestão Python (httpx + tenacity) → **Bronze** (bruto + linhagem) → **Silver** (Polars, Parquet tipado) → **Gold** (esquema estrela em SQL DuckDB, Parquet + `cruzeiro.duckdb`) → Power BI (PBIP/TMDL, Import; Gate 06, ainda não iniciado).
+Modelo semântico: decisões em `docs/data_dictionary/gold.md` (seção "Revisão do modelo"). `fato_classificacao` é snapshot acumulado: nunca somar entre rodadas.
+Licenças dos dados: ADR 0002 (matriz de permissões). A MIT do código não cobre os dados.
 
 ## Estrutura do código
 - `src/cruzeiro_analytics/` — pacote Python (layout `src/`). Subpacotes: `ingestion`, `transformation`, `validation`, `analytics`, `utils` (criados conforme houver conteúdo real).
 - `sql/{silver,gold,analytics}` — SQL DuckDB versionado.
-- `powerbi/` — projeto PBIP, medidas DAX documentadas, temas.
+- `powerbi/project/` — projeto PBIP (só definição, sem dados incorporados), medidas DAX documentadas, temas. Criado no Gate 06.
 - `docs/` — arquitetura, dicionário, regras de negócio, metodologia, fontes, ADRs.
 - `portfolio/` — rascunhos de LinkedIn/storytelling (nunca publicados automaticamente).
 
@@ -60,6 +62,7 @@ Conexão: "Connect to '<arquivo>' in Power BI Desktop" ou "Open semantic model f
 ```powershell
 .\.venv\Scripts\Activate.ps1
 python main.py check-env
+python main.py silver; python main.py gold; python main.py analytics
 pytest -m "not network"
 ruff check .
 mypy
