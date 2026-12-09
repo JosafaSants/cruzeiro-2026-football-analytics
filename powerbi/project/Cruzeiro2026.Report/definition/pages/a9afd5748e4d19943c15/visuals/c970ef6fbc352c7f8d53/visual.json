@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "c970ef6fbc352c7f8d53",
+  "position": {
+    "x": 20,
+    "y": 360,
+    "z": 11000,
+    "height": 650,
+    "width": 930,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Gols Marcados 1º Tempo"
+                }
+              },
+              "queryRef": "_Medidas.Gols Marcados 1º Tempo",
+              "nativeQueryRef": "Gols Marcados 1º Tempo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Gols Marcados 2º Tempo"
+                }
+              },
+              "queryRef": "_Medidas.Gols Marcados 2º Tempo",
+              "nativeQueryRef": "Gols Marcados 2º Tempo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Gols Sofridos 1º Tempo"
+                }
+              },
+              "queryRef": "_Medidas.Gols Sofridos 1º Tempo",
+              "nativeQueryRef": "Gols Sofridos 1º Tempo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Gols Sofridos 2º Tempo"
+                }
+              },
+              "queryRef": "_Medidas.Gols Sofridos 2º Tempo",
+              "nativeQueryRef": "Gols Sofridos 2º Tempo"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gols por tempo de jogo'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "981d5d9c2a0fa4e027b3",
+  "position": {
+    "x": 20,
+    "y": 510,
+    "z": 10000,
+    "height": 500,
+    "width": 1880,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_rodada"
+                    }
+                  },
+                  "Property": "turno"
+                }
+              },
+              "queryRef": "dim_rodada.turno",
+              "nativeQueryRef": "turno",
+              "active": true,
+              "displayName": "Turno"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Jogos Vencendo no Intervalo"
+                }
+              },
+              "queryRef": "_Medidas.Jogos Vencendo no Intervalo",
+              "nativeQueryRef": "Jogos Vencendo no Intervalo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Jogos Empatando no Intervalo"
+                }
+              },
+              "queryRef": "_Medidas.Jogos Empatando no Intervalo",
+              "nativeQueryRef": "Jogos Empatando no Intervalo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Jogos Perdendo no Intervalo"
+                }
+              },
+              "queryRef": "_Medidas.Jogos Perdendo no Intervalo",
+              "nativeQueryRef": "Jogos Perdendo no Intervalo"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_rodada"
+                  }
+                },
+                "Property": "turno"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Jogos por situação no intervalo, por turno'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

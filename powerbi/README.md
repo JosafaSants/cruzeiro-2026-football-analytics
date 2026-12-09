@@ -1,7 +1,7 @@
 # Power BI — projeto PBIP (BI-001)
 
 - **Projeto:** `project/Cruzeiro2026.pbip`. O modelo semântico fica em TMDL (`Cruzeiro2026.SemanticModel/definition/`) e o relatório em PBIR (`Cruzeiro2026.Report/definition/`).
-- **Status (2026-12-09):** modelo semântico criado e atualizado com dados reais no Power BI Desktop 2.160. As medidas DAX (BI-002) e as páginas (BI-003) ainda não existem. O Gate 06 está pendente.
+- **Status (2026-12-09):** modelo semântico, 41 medidas DAX (BI-002, catálogo em `docs/methodology/medidas_dax.md`), tema e 6 páginas (BI-003) abertos e conferidos no Power BI Desktop 2.160. Aguardam a aprovação do autor (Gate 06).
 - **Sem dados no Git:** o cache (`.pbi/cache.abf`) e qualquer `.pbix` ficam fora do Git (`.gitignore`), pelo ADR 0002.
 
 ## Como abrir
@@ -36,9 +36,24 @@
 - Nenhuma linha órfã nas relações com clube, adversário, data e rodada.
 - O filtro temporada → rodada → fato devolve o mesmo total de pontos que a Gold.
 
+## Relatório (BI-003)
+- **Tema:** `Cruzeiro2026.Report/StaticResources/RegisteredResources/Cruzeiro2026.json` (azul-escuro e branco, cartões com borda suave).
+- **Em toda página (16:9, 1920 × 1080):** faixa de título, segmentadores de Clube e Temporada sincronizados (padrão: Cruzeiro, 2026) e rodapé com a fonte e o aviso de projeto independente e não oficial.
+
+| Página | Conteúdo |
+|---|---|
+| Visão Geral | Cartões de posição, pontos, resultados, gols e forma; posição por rodada; aproveitamento por turno × liga |
+| Evolução da Campanha | Pontos acumulados e posição por rodada; forma dos últimos 5 jogos por data real; tabela rodada a rodada |
+| Ataque e Defesa | Gols, médias e jogos sem sofrer/marcar; gols por tempo de jogo; médias × liga |
+| Adversários e Mando | Aproveitamento como mandante e visitante × liga; tabela por adversário |
+| Comparação Histórica | Aproveitamento por temporada × liga; pontos acumulados por rodada em cada temporada; resumo 2023–2026 |
+| Capacidade de Reação | Situação no intervalo e pontos recuperados/perdidos (não equivale a "sofrer o primeiro gol") |
+
+- **Como foi feito:** os arquivos PBIR foram escritos fora do Desktop, validados contra os esquemas JSON oficiais da Microsoft e depois abertos e conferidos no Desktop. O Desktop regravou os arquivos no próprio formato ao salvar.
+
 ## O que o MCP faz e o que não faz
 O servidor `powerbi-authoring-local` edita o **modelo semântico**: tabelas, Power Query, parâmetros, relações, colunas, medidas, hierarquias e atualização. Ele também roda consultas DAX.
-Ele **não** cria páginas nem visuais. As páginas serão feitas no Power BI Desktop ou nos arquivos PBIR.
+Ele **não** cria páginas nem visuais. As páginas foram feitas nos arquivos PBIR.
 
 ## Atribuição
 Football data provided by the Football-Data.org API. Projeto independente e não oficial.

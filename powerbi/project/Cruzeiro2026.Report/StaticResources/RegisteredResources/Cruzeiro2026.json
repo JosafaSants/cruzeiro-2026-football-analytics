@@ -1,0 +1,68 @@
+{
+  "name": "Cruzeiro 2026",
+  "dataColors": [
+    "#0B3D91",
+    "#7FA7E0",
+    "#9AA5B1",
+    "#4A90D9",
+    "#1B2A41",
+    "#F2A900",
+    "#2E7D32",
+    "#C62828"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B2A41",
+  "tableAccent": "#0B3D91",
+  "good": "#2E7D32",
+  "neutral": "#9AA5B1",
+  "bad": "#C62828",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#0B3D91"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#0B3D91"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1B2A41"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#1B2A41"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#D6E0EE"
+              }
+            },
+            "radius": 6
+          }
+        ]
+      }
+    }
+  }
+}

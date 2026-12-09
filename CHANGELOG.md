@@ -4,6 +4,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Unreleased]
 ### Adicionado
+- Tema azul e branco e as 6 páginas do relatório Power BI (BI-001, BI-003): Visão Geral, Evolução da Campanha, Ataque e Defesa, Adversários e Mando, Comparação Histórica e Capacidade de Reação.
 - 41 medidas DAX em `_Medidas` (BI-002) e SQL de referência em `sql/validation/` para a validação DAX × SQL (TEST-002), com catálogo em `docs/methodology/medidas_dax.md`.
 - Projeto Power BI em `powerbi/project/` (PBIP/TMDL): parâmetro `CaminhoGold`, 8 tabelas da Gold, relações 1:N, calendário e hierarquias (BI-001).
 - Coluna `turno` em `dim_rodada`, usada também pela análise de turnos (Gate 05).

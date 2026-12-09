@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "7c90b7b761325ca89638",
+  "position": {
+    "x": 970,
+    "y": 360,
+    "z": 12000,
+    "height": 650,
+    "width": 930,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Média de Gols Marcados"
+                }
+              },
+              "queryRef": "_Medidas.Média de Gols Marcados",
+              "nativeQueryRef": "Média de Gols Marcados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Média de Gols Marcados da Liga"
+                }
+              },
+              "queryRef": "_Medidas.Média de Gols Marcados da Liga",
+              "nativeQueryRef": "Média de Gols Marcados da Liga"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Média de Gols Sofridos"
+                }
+              },
+              "queryRef": "_Medidas.Média de Gols Sofridos",
+              "nativeQueryRef": "Média de Gols Sofridos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Média de Gols Sofridos da Liga"
+                }
+              },
+              "queryRef": "_Medidas.Média de Gols Sofridos da Liga",
+              "nativeQueryRef": "Média de Gols Sofridos da Liga"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Média por jogo: clube × liga'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -114,3 +114,9 @@
 - A validação encontrou 2 erros, já corrigidos:
   - as medidas de temporada anterior e da liga devolviam valor para clubes fora da temporada;
   - `Posição Compartilhada` usava `MAX` sobre uma coluna booleana.
+
+### 2026-12-09 — BI-003: tema e páginas do relatório
+- Tema azul e branco e 6 páginas (67 visuais) escritos em PBIR, validados contra os esquemas JSON oficiais e conferidos no Power BI Desktop.
+- Cada página tem segmentadores de Clube e Temporada sincronizados (padrão Cruzeiro, 2026) e rodapé com a fonte e o aviso de projeto não oficial.
+- Conferência no Desktop: os valores batem com a validação DAX × SQL (inclusive os 38 jogos no total por situação no intervalo).
+- Pendente: aprovação do autor (Gate 06) e capturas de tela reais para a documentação.

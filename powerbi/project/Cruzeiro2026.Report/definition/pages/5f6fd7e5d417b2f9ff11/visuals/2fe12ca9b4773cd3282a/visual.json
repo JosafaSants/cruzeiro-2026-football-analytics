@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "2fe12ca9b4773cd3282a",
+  "position": {
+    "x": 20,
+    "y": 210,
+    "z": 5000,
+    "height": 130,
+    "width": 613,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Jogos Vencendo no Intervalo"
+                }
+              },
+              "queryRef": "_Medidas.Jogos Vencendo no Intervalo",
+              "nativeQueryRef": "Jogos Vencendo no Intervalo"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

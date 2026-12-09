@@ -13,6 +13,8 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
 
+annotation PBI_QueryOrder = ["dim_temporada","dim_rodada","dim_calendario","dim_clube","dim_adversario","fato_partidas","fato_desempenho_clube","fato_classificacao","_Medidas","CaminhoGold","LerGold"]
+
 ref table dim_temporada
 ref table dim_rodada
 ref table dim_calendario
