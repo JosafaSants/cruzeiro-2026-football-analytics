@@ -3,9 +3,9 @@
   "name": "42183d5c243c00f041d7",
   "position": {
     "x": 32,
-    "y": 1012,
+    "y": 1008,
     "z": 13000,
-    "height": 56,
+    "height": 64,
     "width": 1856,
     "tabOrder": 13000
   },
@@ -21,7 +21,7 @@
                   {
                     "value": "Fonte: football-data.org (partidas e placares da Série A 2023–2026, até a última rodada disputada). Projeto independente e não oficial, sem vínculo com o Cruzeiro Esporte Clube, a CBF ou as fontes de dados. Média da liga = todos os clubes no mesmo contexto de temporada e mando. Tabela de adversários ordenada por pontos; cor = aproveitamento (vermelho mais baixo, verde mais alto).",
                     "textStyle": {
-                      "fontSize": "10pt",
+                      "fontSize": "11pt",
                       "color": "#5B6878",
                       "fontFamily": "Segoe UI"
                     }

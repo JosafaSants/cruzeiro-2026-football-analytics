@@ -136,7 +136,7 @@
 ### 2026-12-09 — Missão 03: excelência visual (BI-005)
 - **Inspeção:** a árvore Git estava limpa (os PBIR do P1 já estavam no commit `adfb1f7`). Capturas reais "antes" das 6 páginas.
 - **Gold:** colunas `resultado_nome`, `resultado_ordem` e `situacao_intervalo_ordem` (teste escrito antes). Ordenam a matriz de transição.
-- **Modelo:** 8 medidas novas (pastas "9. Títulos" e "10. Destaques"), 56 no total; turno exibido como "1º turno".
+- **Modelo:** 9 medidas novas (pastas "9. Títulos" e "10. Destaques"), 57 no total; turno exibido como "1º turno".
 - **Validação DAX × SQL** (`sql/validation/05_destaques_reacao.sql`):
   - sequências de vitórias, pior posição e matriz de transição conferem;
   - regressão de pontos, gols e posição também confere.
@@ -148,7 +148,8 @@
   - `CaminhoGold` versionado com valor genérico e filtro Git local que tira o caminho pessoal do índice;
   - teste falha se um caminho da pasta de usuário do Windows entrar no índice;
   - o caminho pessoal nunca chegou ao GitHub.
-- **Avaliação visual:** 5,6 → 8,2. A meta de 8,5 não foi atingida; as pendências estão em `docs/design/sistema_visual.md`.
+- **Avaliação visual:** 5,6 → 8,2 → 8,4. A meta de 8,5 não foi atingida; as pendências estão em `docs/design/sistema_visual.md`.
+- **Ajustes v2.1:** medida `Posição em Destaque` (anotações, validada × SQL), dicas nos 13 visuais principais, rodapé de 11 pt, % sem decimais e paleta corrigida depois de medir o contraste (WCAG 2.x).
 - **Gate 05:** continua em validação. Checklist em `docs/data_quality/conferencia_cbf.md`.
 - **Testes:** 55 passam (`-m "not network"`); ruff e mypy sem erros.
 

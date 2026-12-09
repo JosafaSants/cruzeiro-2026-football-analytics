@@ -393,6 +393,18 @@ table _Medidas
 		displayFolder: 9. Títulos
 		lineageTag: de5a77ec-60ca-46cf-91d5-c3123a5a8aba
 
+	/// Posição só na última rodada em que o clube esteve na pior posição e na última rodada do contexto; BLANK nas demais. Serve para anotar o gráfico de posição. Exige 1 clube e 1 temporada.
+	measure 'Posição em Destaque' =
+			VAR r = SELECTEDVALUE ( dim_rodada[rodada] )
+			VAR tab = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( dim_rodada[rodada] ), ALLSELECTED ( dim_rodada[rodada] ) ), "p", [Posição] )
+			VAR pior = MAXX ( tab, [p] )
+			VAR rPior = MAXX ( FILTER ( tab, [p] = pior ), dim_rodada[rodada] )
+			VAR rFim = MAXX ( FILTER ( tab, NOT ISBLANK ( [p] ) ), dim_rodada[rodada] )
+			RETURN IF ( NOT ISBLANK ( r ) && ( r = rPior || r = rFim ), [Posição] )
+		formatString: 0º
+		displayFolder: 10. Destaques
+		lineageTag: 05862afb-d34d-4bef-9ba5-4faa40bc88ee
+
 	column Medidas
 		dataType: string
 		isHidden

@@ -236,7 +236,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#A7B1BE'"
+                      "Value": "'#7F8B9C'"
                     }
                   }
                 }
@@ -278,6 +278,46 @@
               "expr": {
                 "Literal": {
                   "Value": "'Colunas de gols marcados por jogo em cada temporada, clube e média da liga'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showTooltipButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeaderTooltip": [
+        {
+          "properties": {
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Text'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gols por jogo em cada temporada. Média da liga = todos os clubes. Este gráfico não segue o filtro de temporada.'"
                 }
               }
             }

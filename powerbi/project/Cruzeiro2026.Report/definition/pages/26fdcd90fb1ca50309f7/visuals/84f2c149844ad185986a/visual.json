@@ -191,7 +191,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E7B45'"
+                      "Value": "'#14532D'"
                     }
                   }
                 }
@@ -232,7 +232,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#A7B1BE'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }
@@ -273,7 +273,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C2410C'"
+                      "Value": "'#DB7536'"
                     }
                   }
                 }
@@ -343,6 +343,46 @@
               "expr": {
                 "Literal": {
                   "Value": "'Faixa de resultados por rodada: vitória, empate ou derrota em cada jogo'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showTooltipButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeaderTooltip": [
+        {
+          "properties": {
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Text'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Uma coluna por rodada com o resultado do jogo. As sequências do título são contadas pela data real dos jogos.'"
                 }
               }
             }

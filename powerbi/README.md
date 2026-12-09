@@ -1,7 +1,7 @@
 # Power BI — projeto PBIP (BI-001)
 
 - **Projeto:** `project/Cruzeiro2026.pbip`. O modelo semântico fica em TMDL (`Cruzeiro2026.SemanticModel/definition/`) e o relatório em PBIR (`Cruzeiro2026.Report/definition/`).
-- **Status (2026-12-09):** modelo semântico, 56 medidas DAX (BI-002, BI-004 e Missão 03, catálogo em `docs/methodology/medidas_dax.md`), tema v2 e 6 páginas refinadas (Missão 03, BI-005) abertos e conferidos no Power BI Desktop 2.160. Gate 06 aprovado em 2026-12-09.
+- **Status (2026-12-09):** modelo semântico, 57 medidas DAX (BI-002, BI-004 e Missão 03, catálogo em `docs/methodology/medidas_dax.md`), tema v2 e 6 páginas refinadas (Missão 03, BI-005) abertos e conferidos no Power BI Desktop 2.160. Gate 06 aprovado em 2026-12-09.
 - **Sistema de design:** `docs/design/sistema_visual.md`.
 - **Sem dados no Git:** o cache (`.pbi/cache.abf`) e qualquer `.pbix` ficam fora do Git (`.gitignore`), pelo ADR 0002.
 

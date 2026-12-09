@@ -3,9 +3,9 @@
   "name": "5f05a72d1ee016864e13",
   "position": {
     "x": 32,
-    "y": 1012,
+    "y": 1008,
     "z": 18000,
-    "height": 56,
+    "height": 64,
     "width": 1856,
     "tabOrder": 18000
   },
@@ -21,7 +21,7 @@
                   {
                     "value": "Fonte: football-data.org (partidas e placares da Série A 2023–2026, até a última rodada disputada). Projeto independente e não oficial, sem vínculo com o Cruzeiro Esporte Clube, a CBF ou as fontes de dados. Rodada = número oficial; jogos remarcados contam na rodada original. Sequências e forma recente usam a data real dos jogos.",
                     "textStyle": {
-                      "fontSize": "10pt",
+                      "fontSize": "11pt",
                       "color": "#5B6878",
                       "fontFamily": "Segoe UI"
                     }

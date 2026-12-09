@@ -2,20 +2,20 @@
   "name": "Cruzeiro 2026 v2",
   "dataColors": [
     "#0A2D6E",
-    "#A7B1BE",
+    "#7F8B9C",
     "#1F5FBF",
     "#8DB3E8",
-    "#1E7B45",
-    "#C2410C",
-    "#E0A100",
+    "#14532D",
+    "#DB7536",
+    "#B7791F",
     "#5B6878"
   ],
   "background": "#FFFFFF",
   "foreground": "#1B2A41",
   "tableAccent": "#0A2D6E",
-  "good": "#1E7B45",
-  "neutral": "#A7B1BE",
-  "bad": "#C2410C",
+  "good": "#14532D",
+  "neutral": "#7F8B9C",
+  "bad": "#DB7536",
   "textClasses": {
     "callout": {
       "fontFace": "Segoe UI Semibold",

@@ -228,7 +228,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#A7B1BE'"
+                      "Value": "'#7F8B9C'"
                     }
                   }
                 }
@@ -275,6 +275,46 @@
               "expr": {
                 "Literal": {
                   "Value": "'Barras de aproveitamento como mandante e visitante, clube e média da liga'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showTooltipButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeaderTooltip": [
+        {
+          "properties": {
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Text'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Aproveitamento como mandante e como visitante. Média da liga = todos os clubes no mesmo mando e temporada.'"
                 }
               }
             }

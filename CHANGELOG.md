@@ -6,7 +6,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 ### Adicionado
 - Missão 03 (BI-005):
   - sistema visual v2 e as 6 páginas refinadas, com navegação, contexto dinâmico, matriz de transição intervalo × resultado e texto alternativo;
-  - 8 medidas DAX validadas × SQL (`sql/validation/05_destaques_reacao.sql`);
+  - 9 medidas DAX validadas × SQL (`sql/validation/05_destaques_reacao.sql` e conferência da `Posição em Destaque`);
+  - dicas nos visuais principais, anotações no gráfico de posição e paleta com contraste medido;
   - colunas de ordem e rótulo de resultado em `fato_desempenho_clube`;
   - checklist da conferência com a CBF (`docs/data_quality/conferencia_cbf.md`).
 - Polimento visual P1 do relatório (BI-004): coluna `situacao_intervalo` em `fato_desempenho_clube`, tabela de apoio `Tempo de Jogo`, medidas de gols por tempo e 5 títulos dinâmicos; eixo de posição invertido (1º no alto), linhas retas, sem subtítulos automáticos.

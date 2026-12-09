@@ -229,7 +229,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C2410C'"
+                      "Value": "'#DB7536'"
                     }
                   }
                 }
@@ -276,6 +276,46 @@
               "expr": {
                 "Literal": {
                   "Value": "'Colunas de gols marcados e sofridos no 1º e no 2º tempo'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showTooltipButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeaderTooltip": [
+        {
+          "properties": {
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Text'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1º tempo = placar do intervalo; 2º tempo = placar final − placar do intervalo.'"
                 }
               }
             }
