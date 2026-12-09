@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "7b7277f301fb1fb6a573",
   "position": {
     "x": 32,
@@ -13,24 +13,6 @@
     "visualType": "lineChart",
     "query": {
       "queryState": {
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Posição"
-                }
-              },
-              "queryRef": "_Medidas.Posição",
-              "nativeQueryRef": "Posição"
-            }
-          ]
-        },
         "Category": {
           "projections": [
             {
@@ -46,7 +28,26 @@
               },
               "queryRef": "dim_temporada.temporada",
               "nativeQueryRef": "temporada",
+              "active": true,
               "displayName": "Temporada"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Posição"
+                }
+              },
+              "queryRef": "_Medidas.Posição",
+              "nativeQueryRef": "Posição"
             }
           ]
         }
@@ -263,7 +264,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -338,6 +338,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

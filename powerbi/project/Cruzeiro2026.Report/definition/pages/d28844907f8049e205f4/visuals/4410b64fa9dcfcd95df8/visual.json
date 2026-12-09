@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "4410b64fa9dcfcd95df8",
   "position": {
     "x": 32,
@@ -13,6 +13,26 @@
     "visualType": "lineChart",
     "query": {
       "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_rodada"
+                    }
+                  },
+                  "Property": "rodada"
+                }
+              },
+              "queryRef": "dim_rodada.rodada",
+              "nativeQueryRef": "rodada",
+              "active": true,
+              "displayName": "Rodada"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -43,25 +63,6 @@
               "queryRef": "_Medidas.Posição em Destaque",
               "nativeQueryRef": "Posição em Destaque",
               "displayName": "Destaque"
-            }
-          ]
-        },
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_rodada"
-                    }
-                  },
-                  "Property": "rodada"
-                }
-              },
-              "queryRef": "dim_rodada.rodada",
-              "nativeQueryRef": "rodada",
-              "displayName": "Rodada"
             }
           ]
         }
@@ -317,7 +318,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -397,6 +397,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

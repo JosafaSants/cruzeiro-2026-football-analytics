@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "59f920db8fe6b6bd1280",
   "position": {
     "x": 656,
@@ -13,6 +13,26 @@
     "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_temporada"
+                    }
+                  },
+                  "Property": "temporada"
+                }
+              },
+              "queryRef": "dim_temporada.temporada",
+              "nativeQueryRef": "temporada",
+              "active": true,
+              "displayName": "Temporada"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -43,25 +63,6 @@
               "queryRef": "_Medidas.Aproveitamento Médio da Liga",
               "nativeQueryRef": "Aproveitamento Médio da Liga",
               "displayName": "Média da liga"
-            }
-          ]
-        },
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_temporada"
-                    }
-                  },
-                  "Property": "temporada"
-                }
-              },
-              "queryRef": "dim_temporada.temporada",
-              "nativeQueryRef": "temporada",
-              "displayName": "Temporada"
             }
           ]
         }
@@ -248,7 +249,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -288,6 +288,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "78734c193bab8ea656d0",
   "position": {
     "x": 1280,
@@ -13,6 +13,26 @@
     "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_temporada"
+                    }
+                  },
+                  "Property": "temporada"
+                }
+              },
+              "queryRef": "dim_temporada.temporada",
+              "nativeQueryRef": "temporada",
+              "active": true,
+              "displayName": "Temporada"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -44,25 +64,6 @@
               "queryRef": "_Medidas.Média de Gols Sofridos da Liga",
               "nativeQueryRef": "Média de Gols Sofridos da Liga",
               "displayName": "Média da liga"
-            }
-          ]
-        },
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_temporada"
-                    }
-                  },
-                  "Property": "temporada"
-                }
-              },
-              "queryRef": "dim_temporada.temporada",
-              "nativeQueryRef": "temporada",
-              "displayName": "Temporada"
             }
           ]
         }
@@ -249,7 +250,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -324,6 +324,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

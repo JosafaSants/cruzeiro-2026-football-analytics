@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "531b98840334504d52d8",
   "position": {
     "x": 1608,
@@ -28,6 +28,7 @@
               },
               "queryRef": "dim_clube.nome_curto",
               "nativeQueryRef": "nome_curto",
+              "active": true,
               "displayName": "Clube"
             }
           ]
@@ -157,7 +158,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "general": [
         {
@@ -177,6 +177,7 @@
       "groupName": "clube",
       "fieldChanges": true,
       "filterChanges": true
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

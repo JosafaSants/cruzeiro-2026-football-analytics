@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5c01c7393502913b38dc",
   "position": {
     "x": 32,
@@ -13,6 +13,26 @@
     "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fato_desempenho_clube"
+                    }
+                  },
+                  "Property": "mando"
+                }
+              },
+              "queryRef": "fato_desempenho_clube.mando",
+              "nativeQueryRef": "mando",
+              "active": true,
+              "displayName": "Mando"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -43,25 +63,6 @@
               "queryRef": "_Medidas.Aproveitamento Médio da Liga",
               "nativeQueryRef": "Aproveitamento Médio da Liga",
               "displayName": "Média da liga"
-            }
-          ]
-        },
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fato_desempenho_clube"
-                    }
-                  },
-                  "Property": "mando"
-                }
-              },
-              "queryRef": "fato_desempenho_clube.mando",
-              "nativeQueryRef": "mando",
-              "displayName": "Mando"
             }
           ]
         }
@@ -241,7 +242,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -321,6 +321,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

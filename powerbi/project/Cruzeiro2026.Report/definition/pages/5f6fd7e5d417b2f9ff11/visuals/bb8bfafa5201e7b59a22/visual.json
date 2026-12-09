@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "bb8bfafa5201e7b59a22",
   "position": {
     "x": 32,
@@ -13,25 +13,6 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fato_desempenho_clube"
-                    }
-                  },
-                  "Property": "situacao_intervalo"
-                }
-              },
-              "queryRef": "fato_desempenho_clube.situacao_intervalo",
-              "nativeQueryRef": "situacao_intervalo",
-              "displayName": "Situação no intervalo"
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -47,7 +28,28 @@
               },
               "queryRef": "fato_desempenho_clube.resultado_nome",
               "nativeQueryRef": "resultado_nome",
+              "active": true,
               "displayName": "Resultado final"
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fato_desempenho_clube"
+                    }
+                  },
+                  "Property": "situacao_intervalo"
+                }
+              },
+              "queryRef": "fato_desempenho_clube.situacao_intervalo",
+              "nativeQueryRef": "situacao_intervalo",
+              "active": true,
+              "displayName": "Situação no intervalo"
             }
           ]
         },
@@ -225,7 +227,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -305,6 +306,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

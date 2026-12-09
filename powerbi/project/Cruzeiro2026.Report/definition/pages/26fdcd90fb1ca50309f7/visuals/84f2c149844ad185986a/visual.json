@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "84f2c149844ad185986a",
   "position": {
     "x": 32,
@@ -13,25 +13,6 @@
     "visualType": "columnChart",
     "query": {
       "queryState": {
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Jogos"
-                }
-              },
-              "queryRef": "_Medidas.Jogos",
-              "nativeQueryRef": "Jogos",
-              "displayName": "Jogos"
-            }
-          ]
-        },
         "Category": {
           "projections": [
             {
@@ -47,6 +28,7 @@
               },
               "queryRef": "dim_rodada.rodada",
               "nativeQueryRef": "rodada",
+              "active": true,
               "displayName": "Rodada"
             }
           ]
@@ -67,6 +49,25 @@
               "queryRef": "fato_desempenho_clube.resultado_nome",
               "nativeQueryRef": "resultado_nome",
               "displayName": "Resultado final"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Jogos"
+                }
+              },
+              "queryRef": "_Medidas.Jogos",
+              "nativeQueryRef": "Jogos",
+              "displayName": "Jogos"
             }
           ]
         }
@@ -309,7 +310,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -389,6 +389,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

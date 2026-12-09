@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "3d4387ab9d1762fbb499",
   "position": {
     "x": 32,
@@ -13,6 +13,26 @@
     "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tempo de Jogo"
+                    }
+                  },
+                  "Property": "Tempo"
+                }
+              },
+              "queryRef": "Tempo de Jogo.Tempo",
+              "nativeQueryRef": "Tempo",
+              "active": true,
+              "displayName": "Tempo de jogo"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -44,25 +64,6 @@
               "queryRef": "_Medidas.Gols Sofridos por Tempo",
               "nativeQueryRef": "Gols Sofridos por Tempo",
               "displayName": "Sofridos"
-            }
-          ]
-        },
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Tempo de Jogo"
-                    }
-                  },
-                  "Property": "Tempo"
-                }
-              },
-              "queryRef": "Tempo de Jogo.Tempo",
-              "nativeQueryRef": "Tempo",
-              "displayName": "Tempo de jogo"
             }
           ]
         }
@@ -242,7 +243,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -322,6 +322,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }
