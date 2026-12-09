@@ -1,0 +1,291 @@
+/// Medidas explícitas do relatório (BI-002). Catálogo e regras em docs/methodology/medidas_dax.md.
+table _Medidas
+	lineageTag: 03524c1e-5ef8-40af-ac1e-f29e270e7b0e
+
+	/// Jogos encerrados no contexto (linhas clube × partida). Sem filtro de clube, conta os dois lados de cada jogo.
+	measure Jogos = COUNTROWS ( fato_desempenho_clube )
+		formatString: 0
+		displayFolder: 1. Resultados
+		lineageTag: 45067a94-797e-40b0-8ad5-04d641707229
+
+	/// Jogos com resultado V. BLANK quando não há jogos no contexto.
+	measure Vitórias = IF ( [Jogos] > 0, CALCULATE ( COUNTROWS ( fato_desempenho_clube ), KEEPFILTERS ( fato_desempenho_clube[resultado] = "V" ) ) + 0 )
+		formatString: 0
+		displayFolder: 1. Resultados
+		lineageTag: d194271d-97fe-4dbf-b23e-2615dfaba599
+
+	/// Jogos com resultado E. BLANK quando não há jogos no contexto.
+	measure Empates = IF ( [Jogos] > 0, CALCULATE ( COUNTROWS ( fato_desempenho_clube ), KEEPFILTERS ( fato_desempenho_clube[resultado] = "E" ) ) + 0 )
+		formatString: 0
+		displayFolder: 1. Resultados
+		lineageTag: 01ab9b0d-0a62-4657-a10d-b8308805aab8
+
+	/// Jogos com resultado D. BLANK quando não há jogos no contexto.
+	measure Derrotas = IF ( [Jogos] > 0, CALCULATE ( COUNTROWS ( fato_desempenho_clube ), KEEPFILTERS ( fato_desempenho_clube[resultado] = "D" ) ) + 0 )
+		formatString: 0
+		displayFolder: 1. Resultados
+		lineageTag: 0b6c2b90-5e63-4324-aa97-7cf4d12edd80
+
+	/// Vitórias ÷ Jogos.
+	measure '% Vitórias' = DIVIDE ( [Vitórias], [Jogos] )
+		formatString: 0.0%
+		displayFolder: 1. Resultados
+		lineageTag: e0cf494b-9c15-4ad6-a48a-8d1150806713
+
+	/// Pontos conquistados (3 por vitória, 1 por empate) nos jogos do contexto. Aditivo: soma por partida, não usa a classificação.
+	measure Pontos = IF ( [Jogos] > 0, SUM ( fato_desempenho_clube[pontos] ) )
+		formatString: 0
+		displayFolder: 2. Pontos
+		lineageTag: 497dcbf0-083c-44cc-9983-4caff78bd7ef
+
+	/// 3 × Jogos.
+	measure 'Pontos Possíveis' = 3 * [Jogos]
+		formatString: 0
+		displayFolder: 2. Pontos
+		lineageTag: 2efde358-e029-4064-b1f4-adea48fafcfe
+
+	/// Pontos ÷ Pontos Possíveis.
+	measure Aproveitamento = DIVIDE ( [Pontos], [Pontos Possíveis] )
+		formatString: 0.0%
+		displayFolder: 2. Pontos
+		lineageTag: 35608710-5507-4ec0-9ffd-96248ec5cb52
+
+	/// Gols pró (placar final).
+	measure 'Gols Marcados' = IF ( [Jogos] > 0, SUM ( fato_desempenho_clube[gols_pro] ) )
+		formatString: 0
+		displayFolder: 3. Gols
+		lineageTag: 587a101d-f153-43bc-83c6-cda3760836d1
+
+	/// Gols contra (placar final).
+	measure 'Gols Sofridos' = IF ( [Jogos] > 0, SUM ( fato_desempenho_clube[gols_contra] ) )
+		formatString: 0
+		displayFolder: 3. Gols
+		lineageTag: e908f4be-81f7-4e4e-9941-3d086e35ba70
+
+	/// Gols Marcados − Gols Sofridos.
+	measure 'Saldo de Gols' = IF ( [Jogos] > 0, [Gols Marcados] - [Gols Sofridos] )
+		formatString: +0;-0;0
+		displayFolder: 3. Gols
+		lineageTag: a95f490b-1b9c-4339-9245-3bd6f64423fa
+
+	/// Gols Marcados ÷ Jogos.
+	measure 'Média de Gols Marcados' = DIVIDE ( [Gols Marcados], [Jogos] )
+		formatString: 0.00
+		displayFolder: 3. Gols
+		lineageTag: bd905cb3-4131-48ff-99b6-77ba0dc6b793
+
+	/// Gols Sofridos ÷ Jogos.
+	measure 'Média de Gols Sofridos' = DIVIDE ( [Gols Sofridos], [Jogos] )
+		formatString: 0.00
+		displayFolder: 3. Gols
+		lineageTag: 7d180c47-4cc2-4600-882d-3970bf850e7c
+
+	/// Jogos com gols_contra = 0.
+	measure 'Jogos sem Sofrer Gols' = IF ( [Jogos] > 0, CALCULATE ( COUNTROWS ( fato_desempenho_clube ), KEEPFILTERS ( fato_desempenho_clube[gols_contra] = 0 ) ) + 0 )
+		formatString: 0
+		displayFolder: 3. Gols
+		lineageTag: 94122ae9-39d7-4609-85ff-16c0b9912c7a
+
+	/// Jogos com gols_pro = 0.
+	measure 'Jogos sem Marcar Gols' = IF ( [Jogos] > 0, CALCULATE ( COUNTROWS ( fato_desempenho_clube ), KEEPFILTERS ( fato_desempenho_clube[gols_pro] = 0 ) ) + 0 )
+		formatString: 0
+		displayFolder: 3. Gols
+		lineageTag: 22ccd3ba-8d2b-4276-b1aa-afd7a697390a
+
+	/// Gols pró no placar do intervalo.
+	measure 'Gols Marcados 1º Tempo' = IF ( [Jogos] > 0, SUM ( fato_desempenho_clube[gols_pro_intervalo] ) )
+		formatString: 0
+		displayFolder: 3. Gols
+		lineageTag: 1aa6e6cc-093a-4dad-bc2b-e149d74f1fd8
+
+	/// Gols pró finais − gols pró do intervalo.
+	measure 'Gols Marcados 2º Tempo' = IF ( [Jogos] > 0, [Gols Marcados] - [Gols Marcados 1º Tempo] )
+		formatString: 0
+		displayFolder: 3. Gols
+		lineageTag: 4c67738e-d786-4dcc-a3a1-c02d98d75892
+
+	/// Gols contra no placar do intervalo.
+	measure 'Gols Sofridos 1º Tempo' = IF ( [Jogos] > 0, SUM ( fato_desempenho_clube[gols_contra_intervalo] ) )
+		formatString: 0
+		displayFolder: 3. Gols
+		lineageTag: a290122f-790b-4fe3-9598-c41321092f85
+
+	/// Gols contra finais − gols contra do intervalo.
+	measure 'Gols Sofridos 2º Tempo' = IF ( [Jogos] > 0, [Gols Sofridos] - [Gols Sofridos 1º Tempo] )
+		formatString: 0
+		displayFolder: 3. Gols
+		lineageTag: 416c7cad-f0df-4804-b182-4cd5abf2865d
+
+	/// Aproveitamento só nos jogos como mandante.
+	measure 'Aproveitamento como Mandante' = CALCULATE ( [Aproveitamento], KEEPFILTERS ( fato_desempenho_clube[mando] = "Mandante" ) )
+		formatString: 0.0%
+		displayFolder: 4. Mando e Turno
+		lineageTag: f0abb565-8f79-4277-9d49-940ad1e0b272
+
+	/// Aproveitamento só nos jogos como visitante.
+	measure 'Aproveitamento como Visitante' = CALCULATE ( [Aproveitamento], KEEPFILTERS ( fato_desempenho_clube[mando] = "Visitante" ) )
+		formatString: 0.0%
+		displayFolder: 4. Mando e Turno
+		lineageTag: d75e7b2c-0b85-44f3-ae2e-ea018402705c
+
+	/// Aproveitamento nas rodadas 1–19 (pelo número da rodada).
+	measure 'Aproveitamento 1º Turno' = CALCULATE ( [Aproveitamento], KEEPFILTERS ( dim_rodada[turno] = 1 ) )
+		formatString: 0.0%
+		displayFolder: 4. Mando e Turno
+		lineageTag: 97171ca4-69ad-44c9-92ac-5e14b60a0ebf
+
+	/// Aproveitamento nas rodadas 20–38 (pelo número da rodada).
+	measure 'Aproveitamento 2º Turno' = CALCULATE ( [Aproveitamento], KEEPFILTERS ( dim_rodada[turno] = 2 ) )
+		formatString: 0.0%
+		displayFolder: 4. Mando e Turno
+		lineageTag: b8de9686-d1d3-4e6e-88ec-56da6a3d960e
+
+	/// Jogos em que o clube vencia no intervalo (placar do 1º tempo). Não é o mesmo que marcar o primeiro gol.
+	measure 'Jogos Vencendo no Intervalo' = IF ( [Jogos] > 0, COUNTROWS ( FILTER ( fato_desempenho_clube, fato_desempenho_clube[gols_pro_intervalo] > fato_desempenho_clube[gols_contra_intervalo] ) ) + 0 )
+		formatString: 0
+		displayFolder: 5. Intervalo
+		lineageTag: b3ac3414-ee09-4889-a0a5-d54f78a4a455
+
+	/// Jogos empatados no intervalo.
+	measure 'Jogos Empatando no Intervalo' = IF ( [Jogos] > 0, COUNTROWS ( FILTER ( fato_desempenho_clube, fato_desempenho_clube[gols_pro_intervalo] = fato_desempenho_clube[gols_contra_intervalo] ) ) + 0 )
+		formatString: 0
+		displayFolder: 5. Intervalo
+		lineageTag: 8ec46f64-1c69-4782-82ee-1a7cdb692a88
+
+	/// Jogos em que o clube perdia no intervalo. Não é o mesmo que sofrer o primeiro gol (exige eventos, indisponíveis em 2025–2026).
+	measure 'Jogos Perdendo no Intervalo' = IF ( [Jogos] > 0, COUNTROWS ( FILTER ( fato_desempenho_clube, fato_desempenho_clube[gols_pro_intervalo] < fato_desempenho_clube[gols_contra_intervalo] ) ) + 0 )
+		formatString: 0
+		displayFolder: 5. Intervalo
+		lineageTag: 53ed2bbc-38d8-49eb-9dcc-16d7d12506f5
+
+	/// Pontos conquistados nos jogos em que o clube perdia no intervalo (pontos recuperados).
+	measure 'Pontos após Perder no Intervalo' = IF ( [Jogos] > 0, SUMX ( FILTER ( fato_desempenho_clube, fato_desempenho_clube[gols_pro_intervalo] < fato_desempenho_clube[gols_contra_intervalo] ), fato_desempenho_clube[pontos] ) + 0 )
+		formatString: 0
+		displayFolder: 5. Intervalo
+		lineageTag: efe9026e-6730-4cb4-8795-0bb31ed848c8
+
+	/// 3 × jogos vencendo no intervalo − pontos conquistados nesses jogos (pontos desperdiçados).
+	measure 'Pontos Perdidos após Vencer no Intervalo' =
+			VAR jogos = FILTER ( fato_desempenho_clube, fato_desempenho_clube[gols_pro_intervalo] > fato_desempenho_clube[gols_contra_intervalo] )
+			RETURN IF ( [Jogos] > 0, 3 * COUNTROWS ( jogos ) - SUMX ( jogos, fato_desempenho_clube[pontos] ) + 0 )
+		formatString: 0
+		displayFolder: 5. Intervalo
+		lineageTag: 64b96471-6596-483c-8f8d-77acc7d5ee46
+
+	/// Semiaditiva: posição na última rodada do contexto. Exige 1 clube e 1 temporada. Empate sem fonte de desempate = posição compartilhada.
+	measure Posição =
+			VAR ultima = MAX ( fato_classificacao[rodada_id] )
+			RETURN IF ( HASONEVALUE ( dim_clube[clube_id] ) && HASONEVALUE ( dim_rodada[temporada] ), CALCULATE ( MAX ( fato_classificacao[posicao] ), dim_rodada[rodada_id] = ultima ) )
+		formatString: 0º
+		displayFolder: 6. Classificação
+		lineageTag: 78e9c296-5c8c-4197-b405-05e716e93325
+
+	/// Semiaditiva: pontos da tabela na última rodada do contexto (acumulados pelo número da rodada). Nunca soma rodadas.
+	measure 'Pontos Acumulados' =
+			VAR ultima = MAX ( fato_classificacao[rodada_id] )
+			RETURN IF ( HASONEVALUE ( dim_clube[clube_id] ) && HASONEVALUE ( dim_rodada[temporada] ), CALCULATE ( MAX ( fato_classificacao[pontos] ), dim_rodada[rodada_id] = ultima ) )
+		formatString: 0
+		displayFolder: 6. Classificação
+		lineageTag: 76891810-b6d3-4593-99de-002db21bd826
+
+	/// Semiaditiva: aproveitamento da tabela na última rodada do contexto.
+	measure 'Aproveitamento Acumulado' =
+			VAR ultima = MAX ( fato_classificacao[rodada_id] )
+			RETURN IF ( HASONEVALUE ( dim_clube[clube_id] ) && HASONEVALUE ( dim_rodada[temporada] ), CALCULATE ( MAX ( fato_classificacao[aproveitamento] ), dim_rodada[rodada_id] = ultima ) )
+		formatString: 0.0%
+		displayFolder: 6. Classificação
+		lineageTag: 948812dd-2cb3-42a2-b2aa-b3c045764f15
+
+	/// 1 quando a posição é compartilhada porque só cartões ou sorteio desempatariam (sem fonte); BLANK nos demais casos.
+	measure 'Posição Compartilhada' =
+			VAR ultima = MAX ( fato_classificacao[rodada_id] )
+			VAR compartilhada = CALCULATE ( COUNTROWS ( fato_classificacao ), dim_rodada[rodada_id] = ultima, fato_classificacao[desempate_indisponivel] = TRUE () ) > 0
+			RETURN IF ( HASONEVALUE ( dim_clube[clube_id] ) && HASONEVALUE ( dim_rodada[temporada] ) && compartilhada, 1 )
+		formatString: 0
+		displayFolder: 6. Classificação
+		lineageTag: 02f15d7c-5713-48d5-9d68-d0e9963b5a12
+
+	/// Pontos nos 5 últimos jogos do clube na temporada, em ordem cronológica (data real), até a última data do contexto. Exige 1 clube.
+	measure 'Pontos Últimos 5 Jogos' =
+			VAR d = MAX ( fato_desempenho_clube[data] )
+			VAR t = MAX ( fato_desempenho_clube[temporada] )
+			VAR base = CALCULATETABLE ( fato_desempenho_clube, REMOVEFILTERS ( dim_rodada ), REMOVEFILTERS ( dim_calendario ), dim_temporada[temporada] = t, fato_desempenho_clube[data] <= d )
+			VAR ultimos = TOPN ( 5, base, fato_desempenho_clube[data], DESC )
+			RETURN IF ( HASONEVALUE ( dim_clube[clube_id] ) && NOT ISBLANK ( d ), SUMX ( ultimos, fato_desempenho_clube[pontos] ) )
+		formatString: 0
+		displayFolder: 7. Forma
+		lineageTag: 90cf57e6-37c2-4143-893a-efac59ed828a
+
+	/// Desempenho móvel: aproveitamento nos 5 últimos jogos (cronológicos) até a última data do contexto. Exige 1 clube.
+	measure 'Aproveitamento Últimos 5 Jogos' =
+			VAR d = MAX ( fato_desempenho_clube[data] )
+			VAR t = MAX ( fato_desempenho_clube[temporada] )
+			VAR base = CALCULATETABLE ( fato_desempenho_clube, REMOVEFILTERS ( dim_rodada ), REMOVEFILTERS ( dim_calendario ), dim_temporada[temporada] = t, fato_desempenho_clube[data] <= d )
+			VAR ultimos = TOPN ( 5, base, fato_desempenho_clube[data], DESC )
+			RETURN IF ( HASONEVALUE ( dim_clube[clube_id] ) && NOT ISBLANK ( d ), DIVIDE ( SUMX ( ultimos, fato_desempenho_clube[pontos] ), 3 * COUNTROWS ( ultimos ) ) )
+		formatString: 0.0%
+		displayFolder: 7. Forma
+		lineageTag: 5c4d7925-6afa-4dd2-8cf9-e13681957acd
+
+	/// Pontos no mesmo contexto na temporada anterior. BLANK em 2023 (sem 2022 no projeto) e quando o clube não jogou a temporada atual. Exige 1 temporada.
+	measure 'Pontos Temporada Anterior' =
+			VAR t = SELECTEDVALUE ( dim_temporada[temporada] )
+			RETURN IF ( NOT ISBLANK ( t ) && NOT ISBLANK ( [Jogos] ), CALCULATE ( [Pontos], dim_temporada[temporada] = t - 1 ) )
+		formatString: 0
+		displayFolder: 8. Comparações
+		lineageTag: 725ec16b-485c-495e-9774-4ebf2e3082cf
+
+	/// Aproveitamento no mesmo contexto na temporada anterior. BLANK em 2023 e quando o clube não jogou a temporada atual.
+	measure 'Aproveitamento Temporada Anterior' =
+			VAR t = SELECTEDVALUE ( dim_temporada[temporada] )
+			RETURN IF ( NOT ISBLANK ( t ) && NOT ISBLANK ( [Jogos] ), CALCULATE ( [Aproveitamento], dim_temporada[temporada] = t - 1 ) )
+		formatString: 0.0%
+		displayFolder: 8. Comparações
+		lineageTag: 79668c68-390f-44bf-8dbe-9d22daa94451
+
+	/// Aproveitamento − Aproveitamento Temporada Anterior (pontos percentuais). BLANK se faltar um dos dois.
+	measure 'Variação Aproveitamento vs Anterior' =
+			VAR atual = [Aproveitamento]
+			VAR anterior = [Aproveitamento Temporada Anterior]
+			RETURN IF ( NOT ISBLANK ( atual ) && NOT ISBLANK ( anterior ), atual - anterior )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 8. Comparações
+		lineageTag: 6b389de9-03ef-4752-957d-6e48e7f70861
+
+	/// Aproveitamento de todos os clubes no mesmo contexto (temporada, rodada, mando, situação no intervalo), sem filtro de clube ou adversário. BLANK se o contexto atual não tem jogos.
+	measure 'Aproveitamento Médio da Liga' = IF ( NOT ISBLANK ( [Jogos] ), CALCULATE ( [Aproveitamento], REMOVEFILTERS ( dim_clube ), REMOVEFILTERS ( dim_adversario ) ) )
+		formatString: 0.0%
+		displayFolder: 8. Comparações
+		lineageTag: 771088e4-bbab-4f46-b7c8-0d591e9d5085
+
+	/// Gols marcados por jogo de todos os clubes no mesmo contexto. BLANK se o contexto atual não tem jogos.
+	measure 'Média de Gols Marcados da Liga' = IF ( NOT ISBLANK ( [Jogos] ), CALCULATE ( [Média de Gols Marcados], REMOVEFILTERS ( dim_clube ), REMOVEFILTERS ( dim_adversario ) ) )
+		formatString: 0.00
+		displayFolder: 8. Comparações
+		lineageTag: aedd096e-e5f2-4eef-9a0d-5c5db196148b
+
+	/// Gols sofridos por jogo de todos os clubes no mesmo contexto. BLANK se o contexto atual não tem jogos.
+	measure 'Média de Gols Sofridos da Liga' = IF ( NOT ISBLANK ( [Jogos] ), CALCULATE ( [Média de Gols Sofridos], REMOVEFILTERS ( dim_clube ), REMOVEFILTERS ( dim_adversario ) ) )
+		formatString: 0.00
+		displayFolder: 8. Comparações
+		lineageTag: e2af5e50-3ead-4438-bae3-8efe8da3406e
+
+	/// Pontos de todos os clubes ÷ número de clubes por temporada, no mesmo contexto. BLANK se o contexto atual não tem jogos.
+	measure 'Pontos Médios por Clube da Liga' =
+			VAR pontos = CALCULATE ( [Pontos], REMOVEFILTERS ( dim_clube ), REMOVEFILTERS ( dim_adversario ) )
+			VAR clubes = CALCULATE ( COUNTROWS ( SUMMARIZE ( fato_desempenho_clube, fato_desempenho_clube[temporada], fato_desempenho_clube[clube_id] ) ), REMOVEFILTERS ( dim_clube ), REMOVEFILTERS ( dim_adversario ) )
+			RETURN IF ( NOT ISBLANK ( [Jogos] ), DIVIDE ( pontos, clubes ) )
+		formatString: 0.0
+		displayFolder: 8. Comparações
+		lineageTag: 595ab7fa-be8c-4ced-9195-7a03de3bffb1
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: e050446a-ffc4-4c4f-a959-7f52531a101a
+		sourceColumn: Medidas
+
+	partition _Medidas = m
+		mode: import
+		source = #table(type table [Medidas = text], {})
+

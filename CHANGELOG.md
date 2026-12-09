@@ -4,6 +4,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Unreleased]
 ### Adicionado
+- 41 medidas DAX em `_Medidas` (BI-002) e SQL de referência em `sql/validation/` para a validação DAX × SQL (TEST-002), com catálogo em `docs/methodology/medidas_dax.md`.
 - Projeto Power BI em `powerbi/project/` (PBIP/TMDL): parâmetro `CaminhoGold`, 8 tabelas da Gold, relações 1:N, calendário e hierarquias (BI-001).
 - Coluna `turno` em `dim_rodada`, usada também pela análise de turnos (Gate 05).
 - Revisão do modelo dimensional, decisões do modelo semântico e matriz de disponibilidade dos indicadores (`docs/data_dictionary/gold.md`).

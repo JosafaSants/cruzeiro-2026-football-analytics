@@ -105,3 +105,12 @@
 - Validação no Desktop: as contagens das 8 tabelas são iguais às da Gold, não há órfãos, e o total de pontos filtrado por temporada confere.
 - O MCP não cria páginas nem visuais. As páginas serão feitas no Desktop ou nos arquivos PBIR.
 - O cache de dados e o `.pbix` ficam fora do Git.
+
+### 2026-12-09 — BI-002 e TEST-002: medidas DAX
+- 41 medidas na tabela `_Medidas`, em 8 pastas: resultados, pontos, gols, mando e turno, intervalo, classificação (semiaditiva), forma e comparações. BLANK quando o indicador não se aplica.
+- Validação DAX × SQL: o SQL de `sql/validation/` recalcula tudo a partir de `fato_partidas`.
+  - Clube × temporada: 40 de 40 medidas conferem.
+  - Também conferem a classificação por rodada (3.040 linhas), a forma móvel por data e a liga por mando.
+- A validação encontrou 2 erros, já corrigidos:
+  - as medidas de temporada anterior e da liga devolviam valor para clubes fora da temporada;
+  - `Posição Compartilhada` usava `MAX` sobre uma coluna booleana.

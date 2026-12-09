@@ -45,10 +45,10 @@ Status: Pendente · Em andamento · Em validação · Concluído · Bloqueado
 | MODEL-002 | Classificação histórica por rodada com critérios de desempate | Em validação (confere com a CBF na leitura automática, DATA-012; falta o visto do autor) |
 | MODEL-003 | Análises esportivas (desempenho, evolução, ofensivo, defensivo, mando, jogadores, avançadas) | Em andamento (8 análises em `sql/analytics/`; jogadores e xG aguardam os lotes da API-Football) |
 | BI-001 | Projeto PBIP + TMDL + tema azul/branco | Em andamento (modelo semântico em `powerbi/project/`, atualizado no Desktop; falta o tema) |
-| BI-002 | Catálogo de medidas DAX documentadas | Pendente |
+| BI-002 | Catálogo de medidas DAX documentadas | Em validação (41 medidas em `_Medidas`; catálogo em `docs/methodology/medidas_dax.md`) |
 | BI-003 | Páginas do relatório (6, Missão 02) | Pendente |
 | TEST-001 | Testes de dados (unicidade, nulos, relacionamentos, placares, pontuação) | Em validação (`validation/silver.py`, `validation/gold.py`) |
-| TEST-002 | Reconciliação DAX × SQL | Pendente |
+| TEST-002 | Reconciliação DAX × SQL | Em validação (`sql/validation/`; 40/40 medidas e contextos por rodada, data e mando conferem) |
 | DOC-001 | Documentação completa (arquitetura, dicionário, ADRs, guia de reprodução) | Pendente |
 | DOC-002 | Atualizar documentação pública (READMEs, status, fontes, licenças, comandos) | Concluído (2026-12-09) |
 | BRAND-001 | Materiais dos 10 posts LinkedIn (sem descobertas antecipadas) | Pendente |
