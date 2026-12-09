@@ -56,6 +56,14 @@ def test_builds_star_schema_and_final_table(tmp_path: Path, silver: Settings) ->
                                           (4, 4, False)]  # fmt: skip
 
 
+def test_round_has_turn(tmp_path: Path, silver: Settings) -> None:
+    build_gold(silver)
+    arquivo = (tmp_path / "gold" / "dim_rodada.parquet").as_posix()
+    sql = f"SELECT DISTINCT rodada, turno FROM '{arquivo}'"
+    # Série A: turno 1 = rodadas 1 a 19; a Bronze sintética só tem as rodadas 1 a 3.
+    assert sorted(duckdb.sql(sql).fetchall()) == [(1, 1), (2, 1), (3, 1)]
+
+
 def test_head_to_head_breaks_tie_between_two_clubs(tmp_path: Path, silver: Settings) -> None:
     build_gold(silver)
     # Clubes 1 e 3: 6 pts, 2 vitórias, saldo 2, 3 gols pró; o 3 venceu o confronto direto.

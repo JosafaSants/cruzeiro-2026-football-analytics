@@ -16,6 +16,7 @@ SELECT
     temporada * 100 + rodada AS rodada_id,
     temporada,
     rodada,
+    CASE WHEN rodada <= 19 THEN 1 ELSE 2 END AS turno,
     CAST(MIN(timezone('America/Sao_Paulo', data_hora_utc)) AS DATE) AS data_inicio,
     CAST(MAX(timezone('America/Sao_Paulo', data_hora_utc)) AS DATE) AS data_fim,
     COUNT(*) AS partidas

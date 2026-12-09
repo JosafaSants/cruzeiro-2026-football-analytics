@@ -3,7 +3,7 @@
 WITH por_clube AS (
     SELECT
         d.temporada,
-        CASE WHEN r.rodada <= 19 THEN 1 ELSE 2 END AS turno,
+        r.turno,
         d.clube_id,
         COUNT(*) AS jogos,
         SUM(d.pontos) AS pontos,
@@ -12,7 +12,7 @@ WITH por_clube AS (
     FROM fato_desempenho_clube AS d
     JOIN dim_rodada AS r
         ON r.rodada_id = d.rodada_id
-    GROUP BY d.temporada, turno, d.clube_id
+    GROUP BY d.temporada, r.turno, d.clube_id
 ),
 ranking AS (
     SELECT
