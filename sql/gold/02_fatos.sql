@@ -61,7 +61,22 @@ SELECT
         WHEN gols_pro_intervalo > gols_contra_intervalo THEN 'Vencendo'
         WHEN gols_pro_intervalo = gols_contra_intervalo THEN 'Empatando'
         WHEN gols_pro_intervalo < gols_contra_intervalo THEN 'Perdendo'
-    END AS situacao_intervalo
+    END AS situacao_intervalo,
+    CASE
+        WHEN gols_pro > gols_contra THEN 'Vitória'
+        WHEN gols_pro = gols_contra THEN 'Empate'
+        ELSE 'Derrota'
+    END AS resultado_nome,
+    CASE
+        WHEN gols_pro > gols_contra THEN 1
+        WHEN gols_pro = gols_contra THEN 2
+        ELSE 3
+    END AS resultado_ordem,
+    CASE
+        WHEN gols_pro_intervalo > gols_contra_intervalo THEN 1
+        WHEN gols_pro_intervalo = gols_contra_intervalo THEN 2
+        WHEN gols_pro_intervalo < gols_contra_intervalo THEN 3
+    END AS situacao_intervalo_ordem
 FROM lados
 ORDER BY partida_id, mando DESC;
 

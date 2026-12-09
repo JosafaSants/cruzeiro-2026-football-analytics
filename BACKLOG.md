@@ -48,6 +48,7 @@ Status: Pendente · Em andamento · Em validação · Concluído · Bloqueado
 | BI-002 | Catálogo de medidas DAX documentadas | Concluído (41 medidas em `_Medidas`; catálogo em `docs/methodology/medidas_dax.md`) |
 | BI-003 | Páginas do relatório (6, Missão 02) | Concluído (6 páginas, 67 visuais; ver `powerbi/README.md`) |
 | BI-004 | Polimento visual P1: eixo de posição invertido, linhas retas, títulos dinâmicos, gols por tempo e reação por situação no intervalo | Concluído (2026-12-09; 7 medidas novas validadas × SQL) |
+| BI-005 | Missão 03: sistema visual v2, refinamento das 6 páginas, matriz de transição, navegação, acessibilidade básica e `CaminhoGold` portátil | Em validação (2026-12-09; 8 medidas novas validadas × SQL; avaliação 8,2/10, meta 8,5 não atingida; aguarda revisão do autor) |
 | TEST-001 | Testes de dados (unicidade, nulos, relacionamentos, placares, pontuação) | Em validação (`validation/silver.py`, `validation/gold.py`) |
 | TEST-002 | Reconciliação DAX × SQL | Concluído (`sql/validation/`; 40/40 medidas e contextos por rodada, data e mando conferem) |
 | DOC-001 | Documentação completa (arquitetura, dicionário, ADRs, guia de reprodução) | Pendente |

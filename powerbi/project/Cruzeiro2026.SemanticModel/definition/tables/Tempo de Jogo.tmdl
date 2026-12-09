@@ -3,12 +3,14 @@ table 'Tempo de Jogo'
 	lineageTag: 9bee6f70-fabb-4c0e-8f1f-822f23e7a5c3
 
 	column Tempo
+		lineageTag: 8d54659a-40b2-4bea-8c73-13061fe459f2
 		isNameInferred
 		sourceColumn: [Tempo]
 		sortByColumn: Ordem
 
 	column Ordem
 		isHidden
+		lineageTag: 1c81b033-b759-4c04-a761-1bee141cc3c2
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Ordem]

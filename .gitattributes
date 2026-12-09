@@ -5,3 +5,4 @@
 *.pbix binary
 *.png binary
 *.jpg binary
+powerbi/project/Cruzeiro2026.SemanticModel/definition/expressions.tmdl filter=caminhogold

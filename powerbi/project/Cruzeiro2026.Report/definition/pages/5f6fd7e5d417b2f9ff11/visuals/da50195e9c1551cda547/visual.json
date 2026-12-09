@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "da50195e9c1551cda547",
+  "position": {
+    "x": 32,
+    "y": 1012,
+    "z": 16000,
+    "height": 56,
+    "width": 1856,
+    "tabOrder": 16000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Fonte: football-data.org (partidas e placares da Série A 2023–2026, até a última rodada disputada). Projeto independente e não oficial, sem vínculo com o Cruzeiro Esporte Clube, a CBF ou as fontes de dados. Situação no intervalo = placar do 1º tempo; não equivale a marcar ou sofrer o primeiro gol, que exige dados de eventos indisponíveis em 2025–2026. Pontos perdidos = 3 × jogos − pontos conquistados.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#5B6878",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -30,6 +30,7 @@ table dim_rodada
 	/// 1 = rodadas 1–19; 2 = rodadas 20–38
 	column turno
 		dataType: int64
+		formatString: 0"º turno"
 		lineageTag: d2097533-de0b-4908-8c31-a521d867635a
 		summarizeBy: none
 		sourceColumn: turno

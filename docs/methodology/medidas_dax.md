@@ -1,6 +1,6 @@
 # Medidas DAX (BI-002) e validação DAX × SQL (TEST-002)
 
-- **Total:** 48 medidas (41 do BI-002 e 7 do BI-004).
+- **Total:** 56 medidas (41 do BI-002, 7 do BI-004 e 8 da Missão 03). Nenhuma medida anterior foi alterada na Missão 03.
 - **Onde estão:** tabela `_Medidas` do modelo (`powerbi/project/Cruzeiro2026.SemanticModel/definition/tables/_Medidas.tmdl`), organizada em pastas de exibição.
 - **Base:** `fato_desempenho_clube` (clube × partida) para as medidas aditivas; `fato_classificacao` (snapshot por rodada) só para as semiaditivas.
 - **BLANK, nunca zero, quando não se aplica:**
@@ -38,6 +38,9 @@
 | | Aproveitamento Médio da Liga · Média de Gols Marcados/Sofridos da Liga | Mesmo contexto (temporada, rodada, mando, intervalo) sem os filtros de clube e de adversário |
 | | Pontos Médios por Clube da Liga | Pontos de todos os clubes ÷ clubes por temporada |
 | 9. Títulos | Título Posição · Título Turno · Título Gols por Tempo · Título Reação · Título Histórico | Texto dos títulos dos gráficos, calculado no contexto (BI-004). Sem dados no contexto, um título fixo |
+| | Contexto da Seleção · Campanha V-E-D · Comparação com Temporada Anterior · Título Sequência · Título Mando | Textos da barra de contexto, das frases da Visão Geral e de dois títulos (Missão 03). Derivados de medidas já validadas |
+| 10. Destaques | Pior Posição | Maior `posicao` nas rodadas do contexto. Exige 1 clube e 1 temporada (Missão 03) |
+| | Maior Sequência de Vitórias · Vitórias Seguidas no Fim | Vitórias seguidas em ordem cronológica (data real), nos jogos do contexto. Exige 1 clube e 1 temporada; 0 se não houver vitória (Missão 03) |
 
 ### Evolução por rodada × evolução cronológica
 - **Por rodada:** eixo `dim_rodada[rodada]` com as medidas semiaditivas. Os jogos remarcados contam na rodada original, como na Gold.
@@ -61,6 +64,16 @@
 | Clube × temporada × situação no intervalo × resultado | recálculo a partir de `fato_partidas` | Coluna `situacao_intervalo` + Jogos | Checksum igual (BI-004) |
 | Cruzeiro × temporada × tempo de jogo | `01_medidas_clube_temporada.sql` | Gols Marcados/Sofridos por Tempo | Conferem nas 4 temporadas (BI-004) |
 | Cruzeiro × temporada | `fato_classificacao` e medidas validadas | Textos dos 5 títulos | Valores conferem (números no relatório local, fora do Git) |
+
+### Missão 03 (2026-12-09)
+| Contexto | SQL | Medidas | Resultado |
+|---|---|---|---|
+| Clube × temporada (80 linhas) | `05_destaques_reacao.sql` | Maior Sequência de Vitórias, Vitórias Seguidas no Fim | Somas 260 e 69 nos dois lados |
+| Clube × temporada (80 linhas) | `MAX(posicao)` de `fato_classificacao` | Pior Posição | Soma 1.280 nos dois lados (sem referência independente de `fato_partidas`; a tabela por rodada já foi conferida acima) |
+| Situação no intervalo × resultado final (liga e Cruzeiro 2026) | `05_destaques_reacao.sql` | Jogos com as colunas novas `resultado_nome` e `situacao_intervalo` | 9 células iguais na liga e no clube conferido; 0 jogos sem placar de intervalo |
+| Regressão, clube × temporada | `fato_partidas` e `fato_classificacao` | Pontos, Gols Marcados, Posição, Pontos Acumulados | 80 linhas; 4.162 pontos, 3.845 gols, soma das posições 839 e soma ponderada 37.774 nos dois lados |
+
+Os textos dinâmicos da Missão 03 foram conferidos visualmente no Desktop com Cruzeiro 2026, Bahia 2026 e Bahia 2023.
 
 **A posição no SQL** usa pontos, vitórias, saldo e gols pró, sem o confronto direto. Ela coincidiu nas 80 linhas, porque nenhuma tabela final teve empate decidido pelo confronto direto.
 

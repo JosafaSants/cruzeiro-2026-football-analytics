@@ -68,4 +68,4 @@ Nenhuma outra divergência foi encontrada.
    ```powershell
    .\.venv\Scripts\python.exe main.py ingest --source api-football --season 2024 --max-requests 1
    ```
-   Local: PowerShell, pasta `C:\caminho\para\cruzeiro-2026-football-analytics`.
+   Local: PowerShell, na pasta raiz do projeto.

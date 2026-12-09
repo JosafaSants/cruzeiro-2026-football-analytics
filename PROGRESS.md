@@ -1,7 +1,13 @@
 # Progresso
 
 ## Situação atual
-- **Etapa:** Missão 02. Gate 06 (Power BI) aprovado em 2026-12-09; Gate 05 aguarda a conferência manual com a CBF · **Gate 04:** aprovado em 2026-12-07.
+- **Etapa:** Missão 03 (excelência visual, BI-005 em validação). Gate 06 (Power BI) aprovado em 2026-12-09; Gate 05 aguarda a conferência manual com a CBF · **Gate 04:** aprovado em 2026-12-07.
+- **Progresso ponderado (pesos da auditoria):**
+  - concluídos: Gates 01–04 (45%) e 06 (25%);
+  - Gate 05 em validação, contado pela metade (7,5%);
+  - Gate 07 iniciado, cerca de 30% (3%): sistema visual, capturas e checklist da CBF; faltam DOC-001 e BRAND-001;
+  - Gate 08 não iniciado (0%);
+  - **total ≈ 80,5%**. Os 85% da auditoria anterior contavam o Gate 05 inteiro.
 - **Última atualização:** 2026-12-09.
 
 ## Gates
@@ -126,6 +132,25 @@
 - Modelo: tabela de apoio `Tempo de Jogo`, medidas Gols Marcados/Sofridos por Tempo e 5 títulos dinâmicos (pasta "9. Títulos"); 48 medidas no total.
 - Validação × SQL: gols por tempo nas 4 temporadas, situação × resultado por clube e temporada (checksum igual) e os valores dos títulos (pior posição, turnos, reação).
 - Páginas: eixo de posição invertido, linhas retas, sem subtítulos automáticos; Ataque e Defesa com gols por tempo; Capacidade de Reação com resultado final por situação no intervalo. 68 visuais, conferidos no Desktop.
+
+### 2026-12-09 — Missão 03: excelência visual (BI-005)
+- **Inspeção:** a árvore Git estava limpa (os PBIR do P1 já estavam no commit `adfb1f7`). Capturas reais "antes" das 6 páginas.
+- **Gold:** colunas `resultado_nome`, `resultado_ordem` e `situacao_intervalo_ordem` (teste escrito antes). Ordenam a matriz de transição.
+- **Modelo:** 8 medidas novas (pastas "9. Títulos" e "10. Destaques"), 56 no total; turno exibido como "1º turno".
+- **Validação DAX × SQL** (`sql/validation/05_destaques_reacao.sql`):
+  - sequências de vitórias, pior posição e matriz de transição conferem;
+  - regressão de pontos, gols e posição também confere.
+- **Relatório:**
+  - tema v2 (`docs/design/sistema_visual.md`) e as 6 páginas refeitas, com 102 visuais;
+  - navegação, barra de contexto dinâmica, texto alternativo e rótulos;
+  - filtros testados no Desktop (Cruzeiro 2026, Bahia 2026, Bahia 2023).
+- **Portabilidade:**
+  - `CaminhoGold` versionado com valor genérico e filtro Git local que tira o caminho pessoal do índice;
+  - teste falha se um caminho da pasta de usuário do Windows entrar no índice;
+  - o caminho pessoal nunca chegou ao GitHub.
+- **Avaliação visual:** 5,6 → 8,2. A meta de 8,5 não foi atingida; as pendências estão em `docs/design/sistema_visual.md`.
+- **Gate 05:** continua em validação. Checklist em `docs/data_quality/conferencia_cbf.md`.
+- **Testes:** 55 passam (`-m "not network"`); ruff e mypy sem erros.
 
 ### 2026-12-09 — Fechamento do Gate 06
 - Aprovado pelo autor: modelo semântico, 41 medidas DAX validadas contra SQL, tema e 6 páginas conferidas no Power BI Desktop.

@@ -72,6 +72,18 @@ def test_performance_has_halftime_situation(tmp_path: Path, silver: Settings) ->
     assert duckdb.sql(sql).fetchall() == [("Empatando",)]
 
 
+def test_performance_has_display_order(tmp_path: Path, silver: Settings) -> None:
+    build_gold(silver)
+    arquivo = (tmp_path / "gold" / "fato_desempenho_clube.parquet").as_posix()
+    sql = (f"SELECT DISTINCT resultado, resultado_nome, resultado_ordem, situacao_intervalo_ordem "
+           f"FROM '{arquivo}'")
+    # Ordem lógica para o relatório: Vitória/Empate/Derrota e Vencendo/Empatando/Perdendo.
+    linhas = set(duckdb.sql(sql).fetchall())
+    assert {(r, n, o) for r, n, o, _ in linhas} <= {("V", "Vitória", 1), ("E", "Empate", 2),
+                                                    ("D", "Derrota", 3)}  # fmt: skip
+    assert {s for *_, s in linhas} == {2}  # Bronze sintética: todos empatando no intervalo
+
+
 def test_head_to_head_breaks_tie_between_two_clubs(tmp_path: Path, silver: Settings) -> None:
     build_gold(silver)
     # Clubes 1 e 3: 6 pts, 2 vitórias, saldo 2, 3 gols pró; o 3 venceu o confronto direto.

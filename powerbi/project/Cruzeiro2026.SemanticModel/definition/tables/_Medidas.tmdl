@@ -332,6 +332,67 @@ table _Medidas
 		displayFolder: 9. Títulos
 		lineageTag: bfd0e0d7-5b1e-44ec-9c4a-78de1c4debe5
 
+	/// Pior posição do clube nas rodadas do contexto. Exige 1 clube e 1 temporada.
+	measure 'Pior Posição' = IF ( HASONEVALUE ( dim_clube[clube_id] ) && HASONEVALUE ( dim_rodada[temporada] ), MAX ( fato_classificacao[posicao] ) )
+		formatString: 0º
+		displayFolder: 10. Destaques
+		lineageTag: e2f806b8-b615-4317-baf0-93d82d10378b
+
+	/// Maior número de vitórias seguidas, em ordem cronológica (data real), nos jogos do contexto. Exige 1 clube e 1 temporada.
+	measure 'Maior Sequência de Vitórias' =
+			VAR jogos = SELECTCOLUMNS ( fato_desempenho_clube, "d", fato_desempenho_clube[data], "v", fato_desempenho_clube[resultado] = "V" )
+			VAR quebras = FILTER ( jogos, NOT [v] )
+			VAR seq = ADDCOLUMNS ( FILTER ( jogos, [v] ), "n", VAR d0 = [d] VAR ini = MAXX ( FILTER ( quebras, [d] < d0 ), [d] ) RETURN COUNTROWS ( FILTER ( jogos, [v] && [d] <= d0 && ( ISBLANK ( ini ) || [d] > ini ) ) ) )
+			RETURN IF ( HASONEVALUE ( dim_clube[clube_id] ) && HASONEVALUE ( dim_rodada[temporada] ) && [Jogos] > 0, MAXX ( seq, [n] ) + 0 )
+		formatString: 0
+		displayFolder: 10. Destaques
+		lineageTag: fdb2faaf-7c27-4054-9752-333c9a29135d
+
+	/// Vitórias seguidas até o último jogo do contexto (data real). 0 se o último jogo não foi vitória. Exige 1 clube e 1 temporada.
+	measure 'Vitórias Seguidas no Fim' =
+			VAR jogos = SELECTCOLUMNS ( fato_desempenho_clube, "d", fato_desempenho_clube[data], "v", fato_desempenho_clube[resultado] = "V" )
+			VAR ultimaQuebra = MAXX ( FILTER ( jogos, NOT [v] ), [d] )
+			RETURN IF ( HASONEVALUE ( dim_clube[clube_id] ) && HASONEVALUE ( dim_rodada[temporada] ) && [Jogos] > 0, COUNTROWS ( FILTER ( jogos, [v] && ( ISBLANK ( ultimaQuebra ) || [d] > ultimaQuebra ) ) ) + 0 )
+		formatString: 0
+		displayFolder: 10. Destaques
+		lineageTag: eaa9cd9d-de67-480a-82a4-2294a8098406
+
+	/// Texto de contexto do cabeçalho: clube, temporada(s), jogos e última rodada do contexto.
+	measure 'Contexto da Seleção' =
+			VAR clube = SELECTEDVALUE ( dim_clube[nome_curto] )
+			VAR a = MIN ( fato_desempenho_clube[temporada] )
+			VAR b = MAX ( fato_desempenho_clube[temporada] )
+			VAR ultima = MAXX ( fato_desempenho_clube, RELATED ( dim_rodada[rodada] ) )
+			RETURN IF ( ISBLANK ( clube ) || ISBLANK ( a ), "Selecione um clube com jogos no período", clube & " · Série A " & IF ( a = b, a & " · " & [Jogos] & " jogos · até a rodada " & ultima, a & "–" & b & " · " & [Jogos] & " jogos" ) )
+		displayFolder: 9. Títulos
+		lineageTag: 75f02d18-b314-4cb1-930e-22ec43033e01
+
+	/// Vitórias, empates e derrotas em uma linha (ex.: 22 V · 6 E · 10 D em 38 jogos).
+	measure 'Campanha V-E-D' = IF ( [Jogos] > 0, [Vitórias] & " V · " & [Empates] & " E · " & [Derrotas] & " D em " & [Jogos] & " jogos" )
+		displayFolder: 9. Títulos
+		lineageTag: 56f24185-231b-4021-91ec-46c264ee46f8
+
+	/// Comparação com a temporada anterior no mesmo contexto: pontos e variação do aproveitamento em pontos percentuais.
+	measure 'Comparação com Temporada Anterior' =
+			VAR t = SELECTEDVALUE ( dim_temporada[temporada] )
+			VAR v = [Variação Aproveitamento vs Anterior]
+			RETURN IF ( ISBLANK ( v ), "Sem temporada anterior no projeto para comparar", "vs " & ( t - 1 ) & ": " & [Pontos Temporada Anterior] & " → " & [Pontos] & " pontos · aproveitamento " & FORMAT ( v * 100, "+0.0;-0.0;0.0" ) & " p.p." )
+		displayFolder: 9. Títulos
+		lineageTag: f38f6b28-c6c6-4e71-ab13-50b633145c18
+
+	/// Título dinâmico da faixa de resultados por rodada: maior sequência de vitórias e sequência no fim do contexto.
+	measure 'Título Sequência' =
+			VAR m = [Maior Sequência de Vitórias]
+			VAR f = [Vitórias Seguidas no Fim]
+			RETURN IF ( ISBLANK ( m ), "Resultados por rodada (selecione 1 clube e 1 temporada)", "Resultados por rodada: maior sequência de " & m & IF ( m = 1, " vitória", " vitórias" ) & IF ( f >= 2, "; termina com " & f & " vitórias seguidas", "" ) )
+		displayFolder: 9. Títulos
+		lineageTag: da3d815e-5c3d-4210-a253-a01e30aaf3c0
+
+	/// Título dinâmico do gráfico de aproveitamento por mando.
+	measure 'Título Mando' = IF ( ISBLANK ( [Jogos] ), "Aproveitamento por mando: clube × média da liga", "Aproveitamento: " & FORMAT ( [Aproveitamento como Mandante], "0.0%" ) & " como mandante e " & FORMAT ( [Aproveitamento como Visitante], "0.0%" ) & " como visitante (clube × média da liga)" )
+		displayFolder: 9. Títulos
+		lineageTag: de5a77ec-60ca-46cf-91d5-c3123a5a8aba
+
 	column Medidas
 		dataType: string
 		isHidden

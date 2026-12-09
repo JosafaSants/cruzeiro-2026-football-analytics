@@ -80,3 +80,16 @@ def test_no_secrets_in_tracked_text_files(pattern: str) -> None:
     )
     assert out.returncode in (0, 1), out.stderr  # 1 = nenhuma ocorrência
     assert not out.stdout.strip(), f"Possíveis segredos em: {out.stdout.split()}"
+
+
+def test_no_personal_windows_paths_in_index() -> None:
+    _tracked_files()  # pula o teste se não houver repositório Git
+    out = subprocess.run(
+        ["git", "grep", "--cached", "-I", "-l", "-i", "-F", ":\\users\\"],
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert out.returncode in (0, 1), out.stderr
+    assert not out.stdout.strip(), f"Caminho pessoal do Windows em: {out.stdout.split()}"

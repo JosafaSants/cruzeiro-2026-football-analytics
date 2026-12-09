@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "3891e08804676b18439d",
+  "position": {
+    "x": 32,
+    "y": 1012,
+    "z": 18000,
+    "height": 56,
+    "width": 1856,
+    "tabOrder": 18000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Fonte: football-data.org (partidas e placares da Série A 2023–2026, até a última rodada disputada). Projeto independente e não oficial, sem vínculo com o Cruzeiro Esporte Clube, a CBF ou as fontes de dados. Posição = tabela da última rodada disputada no contexto. Aproveitamento = pontos ÷ pontos possíveis.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#5B6878",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

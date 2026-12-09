@@ -1,14 +1,24 @@
 # Power BI — projeto PBIP (BI-001)
 
 - **Projeto:** `project/Cruzeiro2026.pbip`. O modelo semântico fica em TMDL (`Cruzeiro2026.SemanticModel/definition/`) e o relatório em PBIR (`Cruzeiro2026.Report/definition/`).
-- **Status (2026-12-09):** modelo semântico, 48 medidas DAX (BI-002 e BI-004, catálogo em `docs/methodology/medidas_dax.md`), tema e 6 páginas (BI-003) abertos e conferidos no Power BI Desktop 2.160. Gate 06 aprovado em 2026-12-09.
+- **Status (2026-12-09):** modelo semântico, 56 medidas DAX (BI-002, BI-004 e Missão 03, catálogo em `docs/methodology/medidas_dax.md`), tema v2 e 6 páginas refinadas (Missão 03, BI-005) abertos e conferidos no Power BI Desktop 2.160. Gate 06 aprovado em 2026-12-09.
+- **Sistema de design:** `docs/design/sistema_visual.md`.
 - **Sem dados no Git:** o cache (`.pbi/cache.abf`) e qualquer `.pbix` ficam fora do Git (`.gitignore`), pelo ADR 0002.
 
 ## Como abrir
 1. Gere a Gold: `python main.py gold`.
 2. Abra `project/Cruzeiro2026.pbip` no Power BI Desktop.
-3. Se a sua pasta for outra, ajuste o parâmetro **`CaminhoGold`** em *Transformar dados → Editar parâmetros*. Ele deve apontar para a pasta `data\gold` do seu clone. É o único caminho absoluto do modelo.
+3. Ajuste o parâmetro **`CaminhoGold`** em *Transformar dados → Editar parâmetros*. O valor versionado é genérico (`C:\caminho\para\cruzeiro-2026-football-analytics\data\gold`) e precisa apontar para a pasta `data\gold` do seu clone. É o único caminho absoluto do modelo (o Power Query não aceita caminho relativo).
 4. Clique em **Atualizar**.
+
+### Para não versionar o seu caminho (opcional, recomendado para quem commita)
+Um filtro Git (`.gitattributes` + `src/cruzeiro_analytics/utils/caminho_gold.py`) troca o seu caminho pelo genérico a cada commit e o restaura no checkout. Configure uma vez, no PowerShell, na pasta raiz do clone:
+```powershell
+git config filter.caminhogold.clean ".venv/Scripts/python.exe -m cruzeiro_analytics.utils.caminho_gold clean"
+git config filter.caminhogold.smudge ".venv/Scripts/python.exe -m cruzeiro_analytics.utils.caminho_gold smudge"
+git config cfa.caminhogold "<pasta do clone>\data\gold"
+```
+Sem essa configuração o Git ignora o filtro; o teste `test_no_personal_windows_paths_in_index` falha se um caminho da pasta de usuário do Windows entrar no índice.
 
 ## Como o modelo lê os dados
 - `CaminhoGold`: parâmetro de texto com a pasta dos Parquet da Gold.
@@ -42,13 +52,14 @@
 
 | Página | Conteúdo |
 |---|---|
-| Visão Geral | Cartões de posição, pontos, resultados, gols e forma; posição por rodada (1º no alto); aproveitamento por turno × liga |
-| Evolução da Campanha | Pontos acumulados e posição por rodada; forma dos últimos 5 jogos por data real; tabela rodada a rodada |
-| Ataque e Defesa | Gols, médias e jogos sem sofrer/marcar; gols marcados × sofridos por tempo de jogo; gols marcados e sofridos por jogo × liga |
-| Adversários e Mando | Aproveitamento como mandante e visitante × liga; tabela por adversário |
-| Comparação Histórica | Aproveitamento por temporada × liga; pontos acumulados por rodada em cada temporada; resumo 2023–2026 |
-| Capacidade de Reação | Situação no intervalo, pontos recuperados/perdidos e resultado final por situação no intervalo (não equivale a "sofrer o primeiro gol") |
+| Visão Geral | 4 indicadores (posição, pontos, aproveitamento, saldo); frases V-E-D e comparação com a temporada anterior; posição por rodada (1º no topo); aproveitamento por turno × liga |
+| Evolução da Campanha | Pior posição, posição final e sequências de vitórias; posição e pontos acumulados por rodada; faixa de resultados por rodada (V/E/D); forma dos últimos 5 jogos por data real |
+| Ataque e Defesa | Médias e jogos sem sofrer/marcar; gols por tempo de jogo; gols marcados e sofridos por jogo × liga em cada temporada (não seguem o filtro de temporada) |
+| Adversários e Mando | Aproveitamento por mando × liga; campanha por mando; tabela por adversário ordenada por pontos, com cor pelo aproveitamento |
+| Comparação Histórica | Sem filtro de temporada: posição final, aproveitamento × liga, aproveitamento por turno, gols marcados × sofridos e resumo 2023–2026 |
+| Capacidade de Reação | Matriz de transição situação no intervalo × resultado final; pontos e aproveitamento por situação × liga; barras 100% (não equivale a "sofrer o primeiro gol") |
 
+- **Missão 03 (BI-005):** navegação por botões no cabeçalho, barra de contexto dinâmica, tema v2 com cores semânticas, rótulos de dados, texto alternativo em todos os visuais e ordem lógica (Vitória/Empate/Derrota e Vencendo/Empatando/Perdendo) pelas colunas de ordem da Gold. Capturas antes/depois em `portfolio/capturas/missao03/` (local, fora do Git).
 - **Polimento P1 (BI-004):** títulos dinâmicos (medidas da pasta "9. Títulos") nos gráficos de posição, turno, gols por tempo, reação e histórico; eixo de posição invertido; linhas retas; sem subtítulos automáticos.
 - **Como foi feito:** os arquivos PBIR foram escritos fora do Desktop, validados contra os esquemas JSON oficiais da Microsoft e depois abertos e conferidos no Desktop. O Desktop regravou os arquivos no próprio formato ao salvar.
 

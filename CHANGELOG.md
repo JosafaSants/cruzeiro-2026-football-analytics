@@ -4,6 +4,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Unreleased]
 ### Adicionado
+- Missão 03 (BI-005):
+  - sistema visual v2 e as 6 páginas refinadas, com navegação, contexto dinâmico, matriz de transição intervalo × resultado e texto alternativo;
+  - 8 medidas DAX validadas × SQL (`sql/validation/05_destaques_reacao.sql`);
+  - colunas de ordem e rótulo de resultado em `fato_desempenho_clube`;
+  - checklist da conferência com a CBF (`docs/data_quality/conferencia_cbf.md`).
 - Polimento visual P1 do relatório (BI-004): coluna `situacao_intervalo` em `fato_desempenho_clube`, tabela de apoio `Tempo de Jogo`, medidas de gols por tempo e 5 títulos dinâmicos; eixo de posição invertido (1º no alto), linhas retas, sem subtítulos automáticos.
 - Tema azul e branco e as 6 páginas do relatório Power BI (BI-001, BI-003): Visão Geral, Evolução da Campanha, Ataque e Defesa, Adversários e Mando, Comparação Histórica e Capacidade de Reação.
 - 41 medidas DAX em `_Medidas` (BI-002) e SQL de referência em `sql/validation/` para a validação DAX × SQL (TEST-002), com catálogo em `docs/methodology/medidas_dax.md`.
@@ -13,6 +18,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Validação das classificações e dos achados (DATA-012, `docs/data_quality/validacao_data012.md`) e matriz de licenças por fonte (DATA-013, ADR 0002).
 
 ### Alterado
+- `CaminhoGold` versionado com caminho genérico; filtro Git opcional (`cruzeiro_analytics.utils.caminho_gold`) e teste contra caminhos pessoais no índice.
 - READMEs (pt/en) atualizados com o estado real do projeto (DOC-002).
 - `source_evaluation.md`: contagem do openfootball e disponibilidade de xG corrigidas.
 - Ingestão Bronze idempotente (`python main.py ingest`) para football-data.org, API-Football e openfootball, com envelope de linhagem e teto de requisições (Etapa 03).

@@ -1,6 +1,8 @@
-/// Pasta com os Parquet da camada Gold (saída de python main.py gold). Único caminho absoluto do modelo: troque aqui ao reproduzir o projeto.
+/// Pasta com os Parquet da camada Gold (saída de python main.py gold). Versionado com valor genérico: ajuste em Transformar dados > Editar parâmetros (ver powerbi/README.md).
 expression CaminhoGold = "C:\caminho\para\cruzeiro-2026-football-analytics\data\gold" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 155be2f5-d665-4ad9-afe2-26034eb78202
+
+	annotation PBI_ResultType = Text
 
 /// Lê um Parquet da Gold pelo nome da tabela (ex.: "dim_clube").
 expression LerGold = (tabela as text) as table => Parquet.Document(File.Contents(CaminhoGold & "\" & tabela & ".parquet"))

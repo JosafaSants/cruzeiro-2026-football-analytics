@@ -1,31 +1,31 @@
 {
-  "name": "Cruzeiro 2026",
+  "name": "Cruzeiro 2026 v2",
   "dataColors": [
-    "#0B3D91",
-    "#7FA7E0",
-    "#9AA5B1",
-    "#4A90D9",
-    "#1B2A41",
-    "#F2A900",
-    "#2E7D32",
-    "#C62828"
+    "#0A2D6E",
+    "#A7B1BE",
+    "#1F5FBF",
+    "#8DB3E8",
+    "#1E7B45",
+    "#C2410C",
+    "#E0A100",
+    "#5B6878"
   ],
   "background": "#FFFFFF",
   "foreground": "#1B2A41",
-  "tableAccent": "#0B3D91",
-  "good": "#2E7D32",
-  "neutral": "#9AA5B1",
-  "bad": "#C62828",
+  "tableAccent": "#0A2D6E",
+  "good": "#1E7B45",
+  "neutral": "#A7B1BE",
+  "bad": "#C2410C",
   "textClasses": {
     "callout": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 28,
-      "color": "#0B3D91"
+      "fontSize": 30,
+      "color": "#0A2D6E"
     },
     "title": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 13,
-      "color": "#0B3D91"
+      "fontSize": 14,
+      "color": "#1B2A41"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
@@ -56,10 +56,25 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#D6E0EE"
+                "color": "#DCE3EC"
               }
             },
-            "radius": 6
+            "radius": 8
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "fontSize": 14,
+            "fontColor": {
+              "solid": {
+                "color": "#1B2A41"
+              }
+            }
           }
         ],
         "subTitle": [
@@ -74,6 +89,20 @@
         "lineStyles": [
           {
             "lineChartType": "linear"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F3F6FA"
+              }
+            },
+            "transparency": 0
           }
         ]
       }

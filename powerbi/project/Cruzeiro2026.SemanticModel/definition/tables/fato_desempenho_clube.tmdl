@@ -29,7 +29,12 @@ table fato_desempenho_clube
 		isHidden
 		formatString: dd/MM/yyyy
 		lineageTag: be9f2395-6169-4e45-8f31-1ddbcef7c1c2
+		summarizeBy: none
 		sourceColumn: data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
 
 	/// Mandante ou Visitante
 	column mando
@@ -98,8 +103,33 @@ table fato_desempenho_clube
 		lineageTag: ff3f24e1-1976-440d-9ccb-9c4ac25ad440
 		summarizeBy: none
 		sourceColumn: situacao_intervalo
+		sortByColumn: situacao_intervalo_ordem
+
+	/// Vitória, Empate ou Derrota (rótulo de resultado para o relatório).
+	column resultado_nome
+		dataType: string
+		lineageTag: 3bfbd915-ba2f-4600-a802-9cc1c2687c4a
+		summarizeBy: none
+		sourceColumn: resultado_nome
+		sortByColumn: resultado_ordem
+
+	/// 1 = Vitória, 2 = Empate, 3 = Derrota. Só ordena resultado_nome.
+	column resultado_ordem
+		dataType: int64
+		isHidden
+		lineageTag: e26ea468-9466-42f8-afbd-2d27470c60b2
+		summarizeBy: none
+		sourceColumn: resultado_ordem
+
+	/// 1 = Vencendo, 2 = Empatando, 3 = Perdendo no intervalo. Só ordena situacao_intervalo.
+	column situacao_intervalo_ordem
+		dataType: int64
+		isHidden
+		lineageTag: 55932008-efa5-44b6-873b-2e36806f7919
+		summarizeBy: none
+		sourceColumn: situacao_intervalo_ordem
 
 	partition fato_desempenho_clube = m
 		mode: import
-		source = let Fonte = LerGold("fato_desempenho_clube"), Tipos = Table.TransformColumnTypes(Fonte, {{"partida_id", Int64.Type}, {"temporada", Int64.Type}, {"rodada_id", Int64.Type}, {"data", type date}, {"mando", type text}, {"clube_id", Int64.Type}, {"adversario_id", Int64.Type}, {"gols_pro", Int64.Type}, {"gols_contra", Int64.Type}, {"gols_pro_intervalo", Int64.Type}, {"gols_contra_intervalo", Int64.Type}, {"resultado", type text}, {"pontos", Int64.Type}, {"situacao_intervalo", type text}}) in Tipos
+		source = let Fonte = LerGold("fato_desempenho_clube"), Tipos = Table.TransformColumnTypes(Fonte, {{"partida_id", Int64.Type}, {"temporada", Int64.Type}, {"rodada_id", Int64.Type}, {"data", type date}, {"mando", type text}, {"clube_id", Int64.Type}, {"adversario_id", Int64.Type}, {"gols_pro", Int64.Type}, {"gols_contra", Int64.Type}, {"gols_pro_intervalo", Int64.Type}, {"gols_contra_intervalo", Int64.Type}, {"resultado", type text}, {"pontos", Int64.Type}, {"situacao_intervalo", type text}, {"resultado_nome", type text}, {"resultado_ordem", Int64.Type}, {"situacao_intervalo_ordem", Int64.Type}}) in Tipos
 

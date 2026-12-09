@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F4F7FB'"
+                    "Value": "'#F3F6FA'"
                   }
                 }
               }
@@ -30,5 +30,17 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "96561709dd4536d9bb08",
+      "target": "572f1d5e6f9505136370",
+      "type": "NoFilter"
+    },
+    {
+      "source": "96561709dd4536d9bb08",
+      "target": "78734c193bab8ea656d0",
+      "type": "NoFilter"
+    }
+  ]
 }

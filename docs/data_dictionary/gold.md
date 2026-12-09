@@ -107,6 +107,9 @@ Só jogadores dos jogos do Cruzeiro detalhados pela API-Football (2023–2024), 
 | resultado | VARCHAR | `V`, `E` ou `D` |
 | pontos | INTEGER | 3, 1 ou 0 |
 | situacao_intervalo | VARCHAR | `Vencendo`, `Empatando` ou `Perdendo` no placar do 1º tempo; nulo se faltar o placar do intervalo. Não equivale a marcar/sofrer o primeiro gol |
+| resultado_nome | VARCHAR | `Vitória`, `Empate` ou `Derrota` (rótulo para o relatório) |
+| resultado_ordem | INTEGER | 1, 2 ou 3: ordena `resultado_nome` |
+| situacao_intervalo_ordem | INTEGER | 1 = Vencendo, 2 = Empatando, 3 = Perdendo; nulo se faltar o placar do intervalo. Ordena `situacao_intervalo` |
 
 ### fato_classificacao — 3.040 linhas · chave `rodada_id` × `clube_id`
 Tabela de cada rodada, acumulada pelo número da rodada. Regra completa em `docs/business_rules/classificacao.md`.
