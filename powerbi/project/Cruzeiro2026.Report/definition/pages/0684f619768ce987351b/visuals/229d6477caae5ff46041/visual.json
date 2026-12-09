@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "229d6477caae5ff46041",
   "position": {
     "x": 20,
@@ -13,26 +13,6 @@
     "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fato_desempenho_clube"
-                    }
-                  },
-                  "Property": "mando"
-                }
-              },
-              "queryRef": "fato_desempenho_clube.mando",
-              "nativeQueryRef": "mando",
-              "active": true,
-              "displayName": "Mando"
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
@@ -64,6 +44,25 @@
               "nativeQueryRef": "Aproveitamento Médio da Liga"
             }
           ]
+        },
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fato_desempenho_clube"
+                    }
+                  },
+                  "Property": "mando"
+                }
+              },
+              "queryRef": "fato_desempenho_clube.mando",
+              "nativeQueryRef": "mando",
+              "displayName": "Mando"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -85,6 +84,7 @@
         "isDefaultSort": true
       }
     },
+    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -106,7 +106,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

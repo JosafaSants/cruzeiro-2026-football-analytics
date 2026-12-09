@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "981d5d9c2a0fa4e027b3",
   "position": {
     "x": 20,
@@ -10,29 +10,9 @@
     "tabOrder": 10000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_rodada"
-                    }
-                  },
-                  "Property": "turno"
-                }
-              },
-              "queryRef": "dim_rodada.turno",
-              "nativeQueryRef": "turno",
-              "active": true,
-              "displayName": "Turno"
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
@@ -43,11 +23,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Jogos Vencendo no Intervalo"
+                  "Property": "Vitórias"
                 }
               },
-              "queryRef": "_Medidas.Jogos Vencendo no Intervalo",
-              "nativeQueryRef": "Jogos Vencendo no Intervalo"
+              "queryRef": "_Medidas.Vitórias",
+              "nativeQueryRef": "Vitórias"
             },
             {
               "field": {
@@ -57,11 +37,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Jogos Empatando no Intervalo"
+                  "Property": "Empates"
                 }
               },
-              "queryRef": "_Medidas.Jogos Empatando no Intervalo",
-              "nativeQueryRef": "Jogos Empatando no Intervalo"
+              "queryRef": "_Medidas.Empates",
+              "nativeQueryRef": "Empates"
             },
             {
               "field": {
@@ -71,11 +51,30 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Jogos Perdendo no Intervalo"
+                  "Property": "Derrotas"
                 }
               },
-              "queryRef": "_Medidas.Jogos Perdendo no Intervalo",
-              "nativeQueryRef": "Jogos Perdendo no Intervalo"
+              "queryRef": "_Medidas.Derrotas",
+              "nativeQueryRef": "Derrotas"
+            }
+          ]
+        },
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fato_desempenho_clube"
+                    }
+                  },
+                  "Property": "situacao_intervalo"
+                }
+              },
+              "queryRef": "fato_desempenho_clube.situacao_intervalo",
+              "nativeQueryRef": "situacao_intervalo",
+              "displayName": "Situação no intervalo"
             }
           ]
         }
@@ -87,10 +86,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "dim_rodada"
+                    "Entity": "fato_desempenho_clube"
                   }
                 },
-                "Property": "turno"
+                "Property": "situacao_intervalo"
               }
             },
             "direction": "Ascending"
@@ -99,6 +98,7 @@
         "isDefaultSort": true
       }
     },
+    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -112,15 +112,19 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Jogos por situação no intervalo, por turno'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título Reação"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

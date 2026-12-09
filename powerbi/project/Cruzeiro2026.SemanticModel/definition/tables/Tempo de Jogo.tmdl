@@ -1,0 +1,19 @@
+/// Tabela de apoio (sem relação) para mostrar gols por tempo de jogo como categoria. Usada com as medidas Gols Marcados/Sofridos por Tempo.
+table 'Tempo de Jogo'
+	lineageTag: 9bee6f70-fabb-4c0e-8f1f-822f23e7a5c3
+
+	column Tempo
+		isNameInferred
+		sourceColumn: [Tempo]
+		sortByColumn: Ordem
+
+	column Ordem
+		isHidden
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ordem]
+
+	partition 'Tempo de Jogo' = calculated
+		mode: import
+		source = DATATABLE ( "Tempo", STRING, "Ordem", INTEGER, { { "1º tempo", 1 }, { "2º tempo", 2 } } )
+

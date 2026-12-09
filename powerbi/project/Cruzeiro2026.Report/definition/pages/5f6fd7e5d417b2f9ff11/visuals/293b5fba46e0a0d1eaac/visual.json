@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "293b5fba46e0a0d1eaac",
   "position": {
     "x": 1280,
@@ -28,7 +28,6 @@
               },
               "queryRef": "dim_temporada.temporada",
               "nativeQueryRef": "temporada",
-              "active": true,
               "displayName": "Temporada"
             }
           ]
@@ -70,7 +69,7 @@
                 "Version": 2,
                 "From": [
                   {
-                    "Name": "s",
+                    "Name": "d",
                     "Entity": "dim_temporada",
                     "Type": 0
                   }
@@ -84,7 +83,7 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Source": "s"
+                                  "Source": "d"
                                 }
                               },
                               "Property": "temporada"
@@ -110,11 +109,11 @@
         }
       ]
     },
+    "drillFilterOtherVisuals": true,
     "syncGroup": {
       "groupName": "temporada",
       "fieldChanges": true,
       "filterChanges": true
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

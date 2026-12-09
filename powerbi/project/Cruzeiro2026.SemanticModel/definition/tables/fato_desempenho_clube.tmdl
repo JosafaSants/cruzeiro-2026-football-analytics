@@ -92,7 +92,14 @@ table fato_desempenho_clube
 		summarizeBy: none
 		sourceColumn: pontos
 
+	/// Situação do clube no placar do 1º tempo: Vencendo, Empatando ou Perdendo. Vazio se o placar do intervalo faltar. Não equivale a marcar/sofrer o primeiro gol.
+	column situacao_intervalo
+		dataType: string
+		lineageTag: ff3f24e1-1976-440d-9ccb-9c4ac25ad440
+		summarizeBy: none
+		sourceColumn: situacao_intervalo
+
 	partition fato_desempenho_clube = m
 		mode: import
-		source = let Fonte = LerGold("fato_desempenho_clube"), Tipos = Table.TransformColumnTypes(Fonte, {{"partida_id", Int64.Type}, {"temporada", Int64.Type}, {"rodada_id", Int64.Type}, {"data", type date}, {"mando", type text}, {"clube_id", Int64.Type}, {"adversario_id", Int64.Type}, {"gols_pro", Int64.Type}, {"gols_contra", Int64.Type}, {"gols_pro_intervalo", Int64.Type}, {"gols_contra_intervalo", Int64.Type}, {"resultado", type text}, {"pontos", Int64.Type}}) in Tipos
+		source = let Fonte = LerGold("fato_desempenho_clube"), Tipos = Table.TransformColumnTypes(Fonte, {{"partida_id", Int64.Type}, {"temporada", Int64.Type}, {"rodada_id", Int64.Type}, {"data", type date}, {"mando", type text}, {"clube_id", Int64.Type}, {"adversario_id", Int64.Type}, {"gols_pro", Int64.Type}, {"gols_contra", Int64.Type}, {"gols_pro_intervalo", Int64.Type}, {"gols_contra_intervalo", Int64.Type}, {"resultado", type text}, {"pontos", Int64.Type}, {"situacao_intervalo", type text}}) in Tipos
 

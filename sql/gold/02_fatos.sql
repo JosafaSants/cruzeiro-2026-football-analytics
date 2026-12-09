@@ -56,7 +56,12 @@ SELECT
         WHEN gols_pro > gols_contra THEN 3
         WHEN gols_pro = gols_contra THEN 1
         ELSE 0
-    END AS pontos
+    END AS pontos,
+    CASE
+        WHEN gols_pro_intervalo > gols_contra_intervalo THEN 'Vencendo'
+        WHEN gols_pro_intervalo = gols_contra_intervalo THEN 'Empatando'
+        WHEN gols_pro_intervalo < gols_contra_intervalo THEN 'Perdendo'
+    END AS situacao_intervalo
 FROM lados
 ORDER BY partida_id, mando DESC;
 

@@ -1,7 +1,7 @@
 # Power BI — projeto PBIP (BI-001)
 
 - **Projeto:** `project/Cruzeiro2026.pbip`. O modelo semântico fica em TMDL (`Cruzeiro2026.SemanticModel/definition/`) e o relatório em PBIR (`Cruzeiro2026.Report/definition/`).
-- **Status (2026-12-09):** modelo semântico, 41 medidas DAX (BI-002, catálogo em `docs/methodology/medidas_dax.md`), tema e 6 páginas (BI-003) abertos e conferidos no Power BI Desktop 2.160. Gate 06 aprovado em 2026-12-09.
+- **Status (2026-12-09):** modelo semântico, 48 medidas DAX (BI-002 e BI-004, catálogo em `docs/methodology/medidas_dax.md`), tema e 6 páginas (BI-003) abertos e conferidos no Power BI Desktop 2.160. Gate 06 aprovado em 2026-12-09.
 - **Sem dados no Git:** o cache (`.pbi/cache.abf`) e qualquer `.pbix` ficam fora do Git (`.gitignore`), pelo ADR 0002.
 
 ## Como abrir
@@ -42,13 +42,14 @@
 
 | Página | Conteúdo |
 |---|---|
-| Visão Geral | Cartões de posição, pontos, resultados, gols e forma; posição por rodada; aproveitamento por turno × liga |
+| Visão Geral | Cartões de posição, pontos, resultados, gols e forma; posição por rodada (1º no alto); aproveitamento por turno × liga |
 | Evolução da Campanha | Pontos acumulados e posição por rodada; forma dos últimos 5 jogos por data real; tabela rodada a rodada |
-| Ataque e Defesa | Gols, médias e jogos sem sofrer/marcar; gols por tempo de jogo; médias × liga |
+| Ataque e Defesa | Gols, médias e jogos sem sofrer/marcar; gols marcados × sofridos por tempo de jogo; gols marcados e sofridos por jogo × liga |
 | Adversários e Mando | Aproveitamento como mandante e visitante × liga; tabela por adversário |
 | Comparação Histórica | Aproveitamento por temporada × liga; pontos acumulados por rodada em cada temporada; resumo 2023–2026 |
-| Capacidade de Reação | Situação no intervalo e pontos recuperados/perdidos (não equivale a "sofrer o primeiro gol") |
+| Capacidade de Reação | Situação no intervalo, pontos recuperados/perdidos e resultado final por situação no intervalo (não equivale a "sofrer o primeiro gol") |
 
+- **Polimento P1 (BI-004):** títulos dinâmicos (medidas da pasta "9. Títulos") nos gráficos de posição, turno, gols por tempo, reação e histórico; eixo de posição invertido; linhas retas; sem subtítulos automáticos.
 - **Como foi feito:** os arquivos PBIR foram escritos fora do Desktop, validados contra os esquemas JSON oficiais da Microsoft e depois abertos e conferidos no Desktop. O Desktop regravou os arquivos no próprio formato ao salvar.
 
 ## O que o MCP faz e o que não faz

@@ -124,6 +124,19 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 86
+          },
+          "nodeIndex": "Tempo de Jogo",
+          "nodeLineageTag": "9bee6f70-fabb-4c0e-8f1f-822f23e7a5c3",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Todas as tabelas",

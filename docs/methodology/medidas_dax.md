@@ -1,5 +1,6 @@
 # Medidas DAX (BI-002) e validação DAX × SQL (TEST-002)
 
+- **Total:** 48 medidas (41 do BI-002 e 7 do BI-004).
 - **Onde estão:** tabela `_Medidas` do modelo (`powerbi/project/Cruzeiro2026.SemanticModel/definition/tables/_Medidas.tmdl`), organizada em pastas de exibição.
 - **Base:** `fato_desempenho_clube` (clube × partida) para as medidas aditivas; `fato_classificacao` (snapshot por rodada) só para as semiaditivas.
 - **BLANK, nunca zero, quando não se aplica:**
@@ -23,6 +24,7 @@
 | | Jogos sem Sofrer Gols · Jogos sem Marcar Gols | Jogos com 0 gols contra / 0 gols pró |
 | | Gols Marcados/Sofridos 1º Tempo | Placar do intervalo |
 | | Gols Marcados/Sofridos 2º Tempo | Placar final − placar do intervalo |
+| | Gols Marcados/Sofridos por Tempo | O tempo da tabela de apoio `Tempo de Jogo` (sem relação); sem tempo no contexto, o total |
 | 4. Mando e Turno | Aproveitamento como Mandante / Visitante | Aproveitamento filtrado por `mando` |
 | | Aproveitamento 1º / 2º Turno | Aproveitamento filtrado por `dim_rodada[turno]` (rodadas 1–19 e 20–38) |
 | 5. Intervalo | Jogos Vencendo / Empatando / Perdendo no Intervalo | Comparação do placar do 1º tempo. **Não** é "marcar/sofrer o primeiro gol", que exige eventos (indisponíveis em 2025–2026) |
@@ -35,6 +37,7 @@
 | | Variação Aproveitamento vs Anterior | Diferença em pontos percentuais. BLANK se faltar um dos lados |
 | | Aproveitamento Médio da Liga · Média de Gols Marcados/Sofridos da Liga | Mesmo contexto (temporada, rodada, mando, intervalo) sem os filtros de clube e de adversário |
 | | Pontos Médios por Clube da Liga | Pontos de todos os clubes ÷ clubes por temporada |
+| 9. Títulos | Título Posição · Título Turno · Título Gols por Tempo · Título Reação · Título Histórico | Texto dos títulos dos gráficos, calculado no contexto (BI-004). Sem dados no contexto, um título fixo |
 
 ### Evolução por rodada × evolução cronológica
 - **Por rodada:** eixo `dim_rodada[rodada]` com as medidas semiaditivas. Os jogos remarcados contam na rodada original, como na Gold.
@@ -54,6 +57,10 @@
 | Clube × data de jogo (3.040 linhas) | `03_medidas_forma.sql` | Pontos e Aproveitamento Últimos 5 Jogos | Conferem |
 | Temporada × mando (8 linhas) | `04_liga_por_mando.sql` | Medidas da liga | Conferem |
 | Turno (amostra) | — | Pontos × Pontos Acumulados; Posição Compartilhada | No 2º turno, Pontos = pontos do turno e Pontos Acumulados = tabela da rodada 38; a posição compartilhada só aparece em Grêmio e Mirassol na rodada 38 de 2026 |
+
+| Clube × temporada × situação no intervalo × resultado | recálculo a partir de `fato_partidas` | Coluna `situacao_intervalo` + Jogos | Checksum igual (BI-004) |
+| Cruzeiro × temporada × tempo de jogo | `01_medidas_clube_temporada.sql` | Gols Marcados/Sofridos por Tempo | Conferem nas 4 temporadas (BI-004) |
+| Cruzeiro × temporada | `fato_classificacao` e medidas validadas | Textos dos 5 títulos | Valores conferem (números no relatório local, fora do Git) |
 
 **A posição no SQL** usa pontos, vitórias, saldo e gols pró, sem o confronto direto. Ela coincidiu nas 80 linhas, porque nenhuma tabela final teve empate decidido pelo confronto direto.
 

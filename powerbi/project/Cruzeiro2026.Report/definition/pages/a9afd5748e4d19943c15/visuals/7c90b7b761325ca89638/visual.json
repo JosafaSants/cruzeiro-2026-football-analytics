@@ -6,7 +6,7 @@
     "y": 360,
     "z": 12000,
     "height": 650,
-    "width": 930,
+    "width": 455,
     "tabOrder": 12000
   },
   "visual": {
@@ -42,34 +42,6 @@
               },
               "queryRef": "_Medidas.Média de Gols Marcados da Liga",
               "nativeQueryRef": "Média de Gols Marcados da Liga"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Média de Gols Sofridos"
-                }
-              },
-              "queryRef": "_Medidas.Média de Gols Sofridos",
-              "nativeQueryRef": "Média de Gols Sofridos"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Média de Gols Sofridos da Liga"
-                }
-              },
-              "queryRef": "_Medidas.Média de Gols Sofridos da Liga",
-              "nativeQueryRef": "Média de Gols Sofridos da Liga"
             }
           ]
         }
@@ -90,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Média por jogo: clube × liga'"
+                  "Value": "'Gols marcados por jogo: clube × liga'"
                 }
               }
             }

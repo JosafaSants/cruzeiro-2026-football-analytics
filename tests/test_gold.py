@@ -64,6 +64,14 @@ def test_round_has_turn(tmp_path: Path, silver: Settings) -> None:
     assert sorted(duckdb.sql(sql).fetchall()) == [(1, 1), (2, 1), (3, 1)]
 
 
+def test_performance_has_halftime_situation(tmp_path: Path, silver: Settings) -> None:
+    build_gold(silver)
+    arquivo = (tmp_path / "gold" / "fato_desempenho_clube.parquet").as_posix()
+    sql = f"SELECT DISTINCT situacao_intervalo FROM '{arquivo}'"
+    # A Bronze sintética tem 0 x 0 no intervalo em todos os jogos.
+    assert duckdb.sql(sql).fetchall() == [("Empatando",)]
+
+
 def test_head_to_head_breaks_tie_between_two_clubs(tmp_path: Path, silver: Settings) -> None:
     build_gold(silver)
     # Clubes 1 e 3: 6 pts, 2 vitórias, saldo 2, 3 gols pró; o 3 venceu o confronto direto.

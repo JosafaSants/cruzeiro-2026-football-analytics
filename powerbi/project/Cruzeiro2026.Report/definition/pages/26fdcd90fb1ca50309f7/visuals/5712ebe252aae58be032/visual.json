@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "5712ebe252aae58be032",
   "position": {
     "x": 20,
@@ -13,26 +13,6 @@
     "visualType": "lineChart",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_rodada"
-                    }
-                  },
-                  "Property": "rodada"
-                }
-              },
-              "queryRef": "dim_rodada.rodada",
-              "nativeQueryRef": "rodada",
-              "active": true,
-              "displayName": "Rodada"
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
@@ -48,6 +28,25 @@
               },
               "queryRef": "_Medidas.Pontos Acumulados",
               "nativeQueryRef": "Pontos Acumulados"
+            }
+          ]
+        },
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_rodada"
+                    }
+                  },
+                  "Property": "rodada"
+                }
+              },
+              "queryRef": "dim_rodada.rodada",
+              "nativeQueryRef": "rodada",
+              "displayName": "Rodada"
             }
           ]
         }
@@ -71,6 +70,7 @@
         "isDefaultSort": true
       }
     },
+    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -92,7 +92,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

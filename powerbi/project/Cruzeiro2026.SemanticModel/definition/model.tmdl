@@ -24,6 +24,7 @@ ref table fato_partidas
 ref table fato_desempenho_clube
 ref table fato_classificacao
 ref table _Medidas
+ref table 'Tempo de Jogo'
 
 ref cultureInfo pt-BR
 

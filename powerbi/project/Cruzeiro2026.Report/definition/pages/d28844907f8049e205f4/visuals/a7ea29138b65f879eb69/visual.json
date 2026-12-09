@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "a7ea29138b65f879eb69",
   "position": {
     "x": 1190,
@@ -13,26 +13,6 @@
     "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_rodada"
-                    }
-                  },
-                  "Property": "turno"
-                }
-              },
-              "queryRef": "dim_rodada.turno",
-              "nativeQueryRef": "turno",
-              "active": true,
-              "displayName": "Turno"
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
@@ -64,6 +44,25 @@
               "nativeQueryRef": "Aproveitamento Médio da Liga"
             }
           ]
+        },
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_rodada"
+                    }
+                  },
+                  "Property": "turno"
+                }
+              },
+              "queryRef": "dim_rodada.turno",
+              "nativeQueryRef": "turno",
+              "displayName": "Turno"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -85,6 +84,7 @@
         "isDefaultSort": true
       }
     },
+    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -98,15 +98,19 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Aproveitamento por turno: clube × média da liga'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título Turno"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "830169887e11405e6c60",
   "position": {
     "x": 20,
@@ -13,26 +13,6 @@
     "visualType": "lineChart",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_rodada"
-                    }
-                  },
-                  "Property": "rodada"
-                }
-              },
-              "queryRef": "dim_rodada.rodada",
-              "nativeQueryRef": "rodada",
-              "active": true,
-              "displayName": "Rodada"
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
@@ -48,6 +28,25 @@
               },
               "queryRef": "_Medidas.Posição",
               "nativeQueryRef": "Posição"
+            }
+          ]
+        },
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_rodada"
+                    }
+                  },
+                  "Property": "rodada"
+                }
+              },
+              "queryRef": "dim_rodada.rodada",
+              "nativeQueryRef": "rodada",
+              "displayName": "Rodada"
             }
           ]
         }
@@ -71,6 +70,22 @@
         "isDefaultSort": true
       }
     },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "invertAxis": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -84,15 +99,19 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Posição na tabela por rodada (1 = líder)'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título Posição"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

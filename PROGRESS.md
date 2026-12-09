@@ -121,6 +121,12 @@
 - Conferência no Desktop: os valores batem com a validação DAX × SQL (inclusive os 38 jogos no total por situação no intervalo).
 - Pendente: capturas de tela reais para a documentação.
 
+### 2026-12-09 — BI-004: polimento visual P1
+- Gold: coluna `situacao_intervalo` (Vencendo, Empatando, Perdendo) em `fato_desempenho_clube`, com teste escrito antes (51 testes passam).
+- Modelo: tabela de apoio `Tempo de Jogo`, medidas Gols Marcados/Sofridos por Tempo e 5 títulos dinâmicos (pasta "9. Títulos"); 48 medidas no total.
+- Validação × SQL: gols por tempo nas 4 temporadas, situação × resultado por clube e temporada (checksum igual) e os valores dos títulos (pior posição, turnos, reação).
+- Páginas: eixo de posição invertido, linhas retas, sem subtítulos automáticos; Ataque e Defesa com gols por tempo; Capacidade de Reação com resultado final por situação no intervalo. 68 visuais, conferidos no Desktop.
+
 ### 2026-12-09 — Fechamento do Gate 06
 - Aprovado pelo autor: modelo semântico, 41 medidas DAX validadas contra SQL, tema e 6 páginas conferidas no Power BI Desktop.
 - O Gate 05 continua em validação até a conferência manual da classificação com a CBF.

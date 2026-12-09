@@ -23,11 +23,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Gols Marcados 1º Tempo"
+                  "Property": "Gols Marcados por Tempo"
                 }
               },
-              "queryRef": "_Medidas.Gols Marcados 1º Tempo",
-              "nativeQueryRef": "Gols Marcados 1º Tempo"
+              "queryRef": "_Medidas.Gols Marcados por Tempo",
+              "nativeQueryRef": "Gols Marcados por Tempo"
             },
             {
               "field": {
@@ -37,42 +37,51 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Gols Marcados 2º Tempo"
+                  "Property": "Gols Sofridos por Tempo"
                 }
               },
-              "queryRef": "_Medidas.Gols Marcados 2º Tempo",
-              "nativeQueryRef": "Gols Marcados 2º Tempo"
-            },
+              "queryRef": "_Medidas.Gols Sofridos por Tempo",
+              "nativeQueryRef": "Gols Sofridos por Tempo"
+            }
+          ]
+        },
+        "Category": {
+          "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Medidas"
+                      "Entity": "Tempo de Jogo"
                     }
                   },
-                  "Property": "Gols Sofridos 1º Tempo"
+                  "Property": "Tempo"
                 }
               },
-              "queryRef": "_Medidas.Gols Sofridos 1º Tempo",
-              "nativeQueryRef": "Gols Sofridos 1º Tempo"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Gols Sofridos 2º Tempo"
-                }
-              },
-              "queryRef": "_Medidas.Gols Sofridos 2º Tempo",
-              "nativeQueryRef": "Gols Sofridos 2º Tempo"
+              "queryRef": "Tempo de Jogo.Tempo",
+              "nativeQueryRef": "Tempo",
+              "displayName": "Tempo de jogo"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Tempo de Jogo"
+                  }
+                },
+                "Property": "Tempo"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "drillFilterOtherVisuals": true,
@@ -89,8 +98,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Gols por tempo de jogo'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título Gols por Tempo"
                 }
               }
             }

@@ -279,6 +279,59 @@ table _Medidas
 		displayFolder: 8. Comparações
 		lineageTag: 595ab7fa-be8c-4ced-9195-7a03de3bffb1
 
+	/// Gols marcados no tempo de jogo do contexto ('Tempo de Jogo'). Sem tempo selecionado, o total.
+	measure 'Gols Marcados por Tempo' = SWITCH ( SELECTEDVALUE ( 'Tempo de Jogo'[Ordem] ), 1, [Gols Marcados 1º Tempo], 2, [Gols Marcados 2º Tempo], [Gols Marcados] )
+		formatString: 0
+		displayFolder: 3. Gols
+		lineageTag: c9b8fcae-4574-4b53-8016-cee2b1cf3b93
+
+	/// Gols sofridos no tempo de jogo do contexto ('Tempo de Jogo'). Sem tempo selecionado, o total.
+	measure 'Gols Sofridos por Tempo' = SWITCH ( SELECTEDVALUE ( 'Tempo de Jogo'[Ordem] ), 1, [Gols Sofridos 1º Tempo], 2, [Gols Sofridos 2º Tempo], [Gols Sofridos] )
+		formatString: 0
+		displayFolder: 3. Gols
+		lineageTag: 890e5ea7-8468-4cd9-85e4-751b4c95148f
+
+	/// Título dinâmico do gráfico de posição por rodada: pior e posição final no contexto.
+	measure 'Título Posição' =
+			VAR final = [Posição]
+			VAR pior = MAX ( fato_classificacao[posicao] )
+			RETURN IF ( ISBLANK ( final ), "Posição por rodada (selecione 1 clube e 1 temporada)", "Posição por rodada: pior " & pior & "º, final " & final & "º (1 = líder)" )
+		displayFolder: 9. Títulos
+		lineageTag: 06241a38-e9b3-4bcb-aef2-5e5adaf50cc6
+
+	/// Título dinâmico do gráfico de aproveitamento por turno.
+	measure 'Título Turno' =
+			VAR t1 = [Aproveitamento 1º Turno]
+			VAR t2 = [Aproveitamento 2º Turno]
+			RETURN IF ( ISBLANK ( t1 ) || ISBLANK ( t2 ), "Aproveitamento por turno: clube × média da liga", "Aproveitamento: " & FORMAT ( t1, "0.0%" ) & " no 1º turno e " & FORMAT ( t2, "0.0%" ) & " no 2º (clube × média da liga)" )
+		displayFolder: 9. Títulos
+		lineageTag: 29e7af68-4ec2-46fb-b33a-1e40325d71de
+
+	/// Título dinâmico do gráfico de gols por tempo de jogo.
+	measure 'Título Gols por Tempo' = IF ( ISBLANK ( [Jogos] ), "Gols por tempo de jogo", "Gols marcados: " & [Gols Marcados 1º Tempo] & " no 1º tempo e " & [Gols Marcados 2º Tempo] & " no 2º · sofridos: " & [Gols Sofridos 1º Tempo] & " e " & [Gols Sofridos 2º Tempo] )
+		displayFolder: 9. Títulos
+		lineageTag: d0f5e565-26a5-4a56-a36f-3dc4b0a99fc9
+
+	/// Título dinâmico do gráfico de resultado final por situação no intervalo.
+	measure 'Título Reação' =
+			VAR perdendo = [Jogos Perdendo no Intervalo]
+			VAR viradas = CALCULATE ( [Vitórias], KEEPFILTERS ( fato_desempenho_clube[situacao_intervalo] = "Perdendo" ) )
+			VAR empates = CALCULATE ( [Empates], KEEPFILTERS ( fato_desempenho_clube[situacao_intervalo] = "Perdendo" ) )
+			VAR pontos = [Pontos após Perder no Intervalo]
+			RETURN IF ( ISBLANK ( [Jogos] ), "Resultado final por situação no intervalo", "Perdendo no intervalo em " & perdendo & IF ( perdendo = 1, " jogo: ", " jogos: " ) & viradas & IF ( viradas = 1, " vitória e ", " vitórias e " ) & empates & IF ( empates = 1, " empate no fim (", " empates no fim (" ) & pontos & IF ( pontos = 1, " ponto)", " pontos)" ) )
+		displayFolder: 9. Títulos
+		lineageTag: c7b83283-1568-4676-a705-6a0e6f0deb86
+
+	/// Título dinâmico do aproveitamento por temporada: primeira e última temporada com jogos no contexto.
+	measure 'Título Histórico' =
+			VAR a = MIN ( fato_desempenho_clube[temporada] )
+			VAR b = MAX ( fato_desempenho_clube[temporada] )
+			VAR pa = CALCULATE ( [Aproveitamento], dim_temporada[temporada] = a )
+			VAR pb = CALCULATE ( [Aproveitamento], dim_temporada[temporada] = b )
+			RETURN IF ( ISBLANK ( a ) || a = b, "Aproveitamento por temporada: clube × média da liga", "Aproveitamento de " & FORMAT ( pa, "0.0%" ) & " em " & a & " para " & FORMAT ( pb, "0.0%" ) & " em " & b & " (clube × média da liga)" )
+		displayFolder: 9. Títulos
+		lineageTag: bfd0e0d7-5b1e-44ec-9c4a-78de1c4debe5
+
 	column Medidas
 		dataType: string
 		isHidden

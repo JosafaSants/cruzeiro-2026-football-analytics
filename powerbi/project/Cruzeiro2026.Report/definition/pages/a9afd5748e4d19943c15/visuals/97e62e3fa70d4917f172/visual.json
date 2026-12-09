@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "97e62e3fa70d4917f172",
   "position": {
     "x": 1500,
@@ -28,7 +28,6 @@
               },
               "queryRef": "dim_clube.nome_curto",
               "nativeQueryRef": "nome_curto",
-              "active": true,
               "displayName": "Clube"
             }
           ]
@@ -70,7 +69,7 @@
                 "Version": 2,
                 "From": [
                   {
-                    "Name": "s",
+                    "Name": "d",
                     "Entity": "dim_clube",
                     "Type": 0
                   }
@@ -84,7 +83,7 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Source": "s"
+                                  "Source": "d"
                                 }
                               },
                               "Property": "nome_curto"
@@ -110,11 +109,11 @@
         }
       ]
     },
+    "drillFilterOtherVisuals": true,
     "syncGroup": {
       "groupName": "clube",
       "fieldChanges": true,
       "filterChanges": true
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

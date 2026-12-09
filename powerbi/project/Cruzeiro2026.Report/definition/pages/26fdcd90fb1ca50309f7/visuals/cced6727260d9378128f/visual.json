@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "cced6727260d9378128f",
   "position": {
     "x": 20,
@@ -13,26 +13,6 @@
     "visualType": "lineChart",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_calendario"
-                    }
-                  },
-                  "Property": "data"
-                }
-              },
-              "queryRef": "dim_calendario.data",
-              "nativeQueryRef": "data",
-              "active": true,
-              "displayName": "Data"
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
@@ -48,6 +28,25 @@
               },
               "queryRef": "_Medidas.Aproveitamento Últimos 5 Jogos",
               "nativeQueryRef": "Aproveitamento Últimos 5 Jogos"
+            }
+          ]
+        },
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_calendario"
+                    }
+                  },
+                  "Property": "data"
+                }
+              },
+              "queryRef": "dim_calendario.data",
+              "nativeQueryRef": "data",
+              "displayName": "Data"
             }
           ]
         }
@@ -71,6 +70,7 @@
         "isDefaultSort": true
       }
     },
+    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -92,7 +92,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

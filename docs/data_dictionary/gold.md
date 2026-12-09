@@ -106,6 +106,7 @@ Só jogadores dos jogos do Cruzeiro detalhados pela API-Football (2023–2024), 
 | gols_pro_intervalo, gols_contra_intervalo | BIGINT | Placar do 1º tempo do ponto de vista do clube |
 | resultado | VARCHAR | `V`, `E` ou `D` |
 | pontos | INTEGER | 3, 1 ou 0 |
+| situacao_intervalo | VARCHAR | `Vencendo`, `Empatando` ou `Perdendo` no placar do 1º tempo; nulo se faltar o placar do intervalo. Não equivale a marcar/sofrer o primeiro gol |
 
 ### fato_classificacao — 3.040 linhas · chave `rodada_id` × `clube_id`
 Tabela de cada rodada, acumulada pelo número da rodada. Regra completa em `docs/business_rules/classificacao.md`.

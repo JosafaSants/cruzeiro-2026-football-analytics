@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "9863de27fc55b6449b7f",
   "position": {
     "x": 20,
@@ -13,26 +13,6 @@
     "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_temporada"
-                    }
-                  },
-                  "Property": "temporada"
-                }
-              },
-              "queryRef": "dim_temporada.temporada",
-              "nativeQueryRef": "temporada",
-              "active": true,
-              "displayName": "Temporada"
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
@@ -64,6 +44,25 @@
               "nativeQueryRef": "Aproveitamento Médio da Liga"
             }
           ]
+        },
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_temporada"
+                    }
+                  },
+                  "Property": "temporada"
+                }
+              },
+              "queryRef": "dim_temporada.temporada",
+              "nativeQueryRef": "temporada",
+              "displayName": "Temporada"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -85,6 +84,7 @@
         "isDefaultSort": true
       }
     },
+    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -98,15 +98,19 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Aproveitamento por temporada: clube × média da liga'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título Histórico"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }
